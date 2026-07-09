@@ -3,8 +3,7 @@ import { useRef } from 'react';
 import { Mail, ArrowUpRight, MessageSquare } from 'lucide-react';
 import { GithubIcon, LinkedinIcon } from './Icons';
 import MagneticButton from './MagneticButton';
-import TextReveal from './TextReveal';
-import TextScramble from './TextScramble';
+import SectionHeading from './SectionHeading';
 
 const contactLinks = [
   {
@@ -24,7 +23,7 @@ const contactLinks = [
   {
     icon: LinkedinIcon,
     label: 'LinkedIn',
-    value: 'linkedin.com/in/beau-garrett',
+    value: 'linkedin.com/in/beau-garrett-42675832b',
     href: 'https://www.linkedin.com/in/beau-garrett-42675832b/',
     description: 'Professional background and connections.',
   },
@@ -37,84 +36,78 @@ export default function Contact() {
     offset: ['start end', 'end start'],
   });
 
-  const headingY = useTransform(scrollYProgress, [0, 1], ['5%', '-5%']);
+  const headingY = useTransform(scrollYProgress, [0, 1], ['4%', '-4%']);
   const smoothHeadingY = useSpring(headingY, { stiffness: 60, damping: 20 });
 
   return (
-    <section ref={sectionRef} id="contact" className="relative py-32 sm:py-40 overflow-hidden">
-      {/* Vibrant gradient background with parallax scale */}
-      <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[900px] h-[700px] bg-gradient-to-r from-indigo-500/[0.06] via-violet-500/[0.05] to-cyan-500/[0.06] rounded-full blur-[150px]" />
+    <section ref={sectionRef} id="contact" className="relative py-32 sm:py-44 overflow-hidden">
+      {/* Final dawn — the page ends where the light gathers */}
+      <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
+        <div
+          className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[120vw] h-[70vh]"
+          style={{
+            background:
+              'radial-gradient(ellipse 55% 60% at 50% 100%, rgba(224,118,79,0.06) 0%, rgba(217,144,131,0.02) 50%, transparent 75%)',
+          }}
+        />
       </div>
-      <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-white/5 to-transparent" />
+      <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-[rgba(236,229,218,0.07)] to-transparent" />
 
-      <div className="max-w-7xl mx-auto px-6 relative">
+      <div className="max-w-6xl mx-auto px-6 relative">
         <motion.div style={{ y: smoothHeadingY }} className="text-center mb-20">
-          <motion.span
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true }}
-            className="text-[10px] font-mono text-indigo-400 uppercase tracking-[0.3em] block mb-6"
-          >
-            <TextScramble text="05 — Connect" duration={1200} />
-          </motion.span>
-
-          <TextReveal>
-            <h2 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight leading-[0.95]">
-              <span className="text-white">Let&apos;s Build</span>
-              <br />
-              <span className="text-gradient-hero">Something</span>
-            </h2>
-          </TextReveal>
-
-          <motion.div
-            initial={{ scaleX: 0 }}
-            whileInView={{ scaleX: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.3 }}
-            className="w-24 h-[2px] bg-gradient-to-r from-indigo-500 via-violet-500 to-cyan-500 mx-auto mt-8"
-          />
+          <SectionHeading index="05" label="Connect" title="Let's build" accent="something" align="center" />
 
           <motion.p
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8, delay: 0.4 }}
-            className="text-text-dim mt-8 max-w-lg mx-auto text-lg"
+            className="text-[color:var(--color-text-muted)] mt-10 max-w-lg mx-auto text-lg font-light"
           >
-            I&apos;m always open to discussing new projects, research collaborations, or opportunities in AI and software engineering.
+            I&apos;m always open to discussing new projects, research collaborations, or
+            opportunities in AI and software engineering.
           </motion.p>
         </motion.div>
 
-        {/* Contact cards with parallax */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-5 max-w-4xl mx-auto mb-16 px-2 sm:px-0">
+        {/* Channel ledger */}
+        <div className="max-w-3xl mx-auto mb-20 border-t border-[color:var(--color-line)]">
           {contactLinks.map((link, i) => (
             <motion.a
               key={link.label}
               href={link.href}
               target={link.href.startsWith('http') ? '_blank' : undefined}
               rel={link.href.startsWith('http') ? 'noopener noreferrer' : undefined}
-              initial={{ opacity: 0, y: 30 }}
+              initial={{ opacity: 0, y: 22 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: i * 0.12 }}
-              className="group glass p-7 rounded-2xl border border-white/[0.06] text-left transition-all hover:border-indigo-500/20 hover:bg-white/[0.03] hover:shadow-[0_0_40px_-12px_rgba(99,102,241,0.15)]"
+              transition={{ duration: 0.6, delay: i * 0.1 }}
+              className="group relative grid grid-cols-[1fr_auto] sm:grid-cols-[140px_1fr_auto] gap-x-6 gap-y-1 items-center py-6 sm:py-7 border-b border-[color:var(--color-line)] transition-colors duration-500 hover:bg-[rgba(224,118,79,0.025)]"
             >
-              <div className="flex items-start justify-between mb-5">
-                <div className="w-11 h-11 rounded-xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center transition-transform group-hover:scale-110">
-                  <link.icon className="w-5 h-5 text-indigo-400" />
-                </div>
-                <ArrowUpRight className="w-5 h-5 text-text-muted group-hover:text-white transition-colors" />
+              <span className="absolute left-0 top-0 h-px w-0 bg-gradient-to-r from-[color:var(--color-ember)] to-transparent transition-all duration-700 group-hover:w-full" />
+
+              <div className="flex items-center gap-3">
+                <link.icon className="w-4 h-4 text-[color:var(--color-text-muted)] group-hover:text-[color:var(--color-ember-bright)] transition-colors shrink-0" />
+                <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-[color:var(--color-text-dim)]">
+                  {link.label}
+                </span>
               </div>
-              <h3 className="text-white font-semibold text-lg mb-1">{link.label}</h3>
-              <p className="text-sm text-indigo-300 font-mono mb-3 break-words">{link.value}</p>
-              <p className="text-xs text-text-muted">{link.description}</p>
+
+              <div className="col-span-2 sm:col-span-1 order-3 sm:order-none pl-7 sm:pl-0">
+                <span className="block text-[15px] text-[color:var(--color-text)] font-light break-all sm:break-normal">
+                  {link.value}
+                </span>
+                <span className="block text-xs text-[color:var(--color-text-muted)] mt-0.5">
+                  {link.description}
+                </span>
+              </div>
+
+              <ArrowUpRight className="w-4 h-4 text-[color:var(--color-text-muted)] group-hover:text-[color:var(--color-ember-bright)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
             </motion.a>
           ))}
         </div>
 
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8 }}
@@ -123,12 +116,10 @@ export default function Contact() {
           <MagneticButton strength={0.15}>
             <a
               href="mailto:garrett.ai.automation@gmail.com"
-              className="group inline-flex items-center gap-3 px-10 py-5 rounded-2xl bg-gradient-to-r from-indigo-500 via-violet-500 to-cyan-500 hover:from-indigo-400 hover:via-violet-400 hover:to-cyan-400 text-white font-bold text-sm transition-all shadow-2xl shadow-indigo-500/20 hover:shadow-indigo-500/40 relative overflow-hidden"
+              className="inline-flex items-center gap-3 px-10 py-5 bg-[color:var(--color-ember)] hover:bg-[color:var(--color-ember-bright)] text-[#140a06] font-medium text-sm tracking-wide transition-colors rounded-sm"
             >
-              <span className="relative z-10 flex items-center gap-3">
-                <MessageSquare className="w-5 h-5" />
-                Start a Conversation
-              </span>
+              <MessageSquare className="w-4 h-4" />
+              Start a Conversation
             </a>
           </MagneticButton>
         </motion.div>

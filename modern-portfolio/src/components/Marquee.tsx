@@ -18,7 +18,7 @@ export default function Marquee({ children, speed = 30, direction = 'left', clas
         }}
       >
         <div className="flex shrink-0">{children}</div>
-        <div className="flex shrink-0">{children}</div>
+        <div className="flex shrink-0" aria-hidden="true">{children}</div>
       </div>
       <style>{`
         @keyframes marquee-left {

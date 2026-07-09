@@ -1,3 +1,4 @@
+import { MotionConfig } from 'motion/react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import About from './components/About';
@@ -6,26 +7,28 @@ import Skills from './components/Skills';
 import Resume from './components/Resume';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
-import ParticleBackground from './components/ParticleBackground';
+import Atmosphere from './components/Atmosphere';
 import CursorGlow from './components/CursorGlow';
 import ScrollProgress from './components/ScrollProgress';
 
 export default function App() {
   return (
-    <div className="min-h-screen bg-[#020204] text-gray-100 antialiased selection:bg-indigo-500/30 selection:text-white">
-      <ParticleBackground />
-      <CursorGlow />
-      <ScrollProgress />
-      <Navbar />
-      <main className="relative z-10">
-        <Hero />
-        <About />
-        <Projects />
-        <Skills />
-        <Resume />
-        <Contact />
-      </main>
-      <Footer />
-    </div>
+    <MotionConfig reducedMotion="user">
+      <div className="min-h-screen text-[color:var(--color-text)] antialiased">
+        <Atmosphere />
+        <CursorGlow />
+        <ScrollProgress />
+        <Navbar />
+        <main className="relative z-10">
+          <Hero />
+          <About />
+          <Projects />
+          <Skills />
+          <Resume />
+          <Contact />
+        </main>
+        <Footer />
+      </div>
+    </MotionConfig>
   );
 }

@@ -6,9 +6,10 @@ interface ParallaxImageProps {
   alt: string;
   className?: string;
   speed?: number;
+  loading?: 'lazy' | 'eager';
 }
 
-export default function ParallaxImage({ src, alt, className = '', speed = 0.3 }: ParallaxImageProps) {
+export default function ParallaxImage({ src, alt, className = '', speed = 0.3, loading = 'lazy' }: ParallaxImageProps) {
   const ref = useRef<HTMLDivElement>(null);
 
   const { scrollYProgress } = useScroll({
@@ -27,6 +28,8 @@ export default function ParallaxImage({ src, alt, className = '', speed = 0.3 }:
       <motion.img
         src={src}
         alt={alt}
+        loading={loading}
+        decoding="async"
         className="w-full h-full object-cover"
         style={{ y: smoothY, scale: smoothScale }}
       />

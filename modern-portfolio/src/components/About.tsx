@@ -1,46 +1,32 @@
 import { motion, useScroll, useTransform, useSpring } from 'motion/react';
 import { useRef } from 'react';
 import { Cpu, Brain, Code2, Zap } from 'lucide-react';
-import TiltCard from './TiltCard';
-import TextReveal from './TextReveal';
-import TextScramble from './TextScramble';
+import SectionHeading from './SectionHeading';
 
 const highlights = [
   {
     icon: Brain,
+    index: 'A',
     title: 'AI & Machine Learning',
     desc: 'Neural networks, predictive modeling, and data pipelines from research to production.',
-    color: 'text-violet-400',
-    bg: 'bg-violet-500/10',
-    border: 'border-violet-500/20',
-    glow: 'rgba(192, 132, 252, 0.12)',
-  },
-  {
-    icon: Code2,
-    title: 'Software Engineering',
-    desc: 'Full-stack systems with React, Node.js, Python, and Rust — built for scale.',
-    color: 'text-indigo-400',
-    bg: 'bg-indigo-500/10',
-    border: 'border-indigo-500/20',
-    glow: 'rgba(129, 140, 248, 0.12)',
   },
   {
     icon: Cpu,
+    index: 'B',
     title: 'Agentic Systems',
     desc: 'Autonomous coding agents, multi-agent orchestration, and benchmark optimization.',
-    color: 'text-cyan-400',
-    bg: 'bg-cyan-500/10',
-    border: 'border-cyan-500/20',
-    glow: 'rgba(6, 182, 212, 0.12)',
+  },
+  {
+    icon: Code2,
+    index: 'C',
+    title: 'Software Engineering',
+    desc: 'Full-stack systems with React, Node.js, Python, and Rust — built for scale.',
   },
   {
     icon: Zap,
+    index: 'D',
     title: 'Automation',
     desc: 'Workflow automation, CI/CD pipelines, and cloud infrastructure with AWS & Power Automate.',
-    color: 'text-amber-400',
-    bg: 'bg-amber-500/10',
-    border: 'border-amber-500/20',
-    glow: 'rgba(251, 191, 36, 0.12)',
   },
 ];
 
@@ -51,89 +37,66 @@ export default function About() {
     offset: ['start end', 'end start'],
   });
 
-  const headingY = useTransform(scrollYProgress, [0, 1], ['0%', '-15%']);
-  const cardParallax = [0.1, 0.15, 0.08, 0.12];
-
+  const headingY = useTransform(scrollYProgress, [0, 1], ['0%', '-12%']);
   const smoothHeadingY = useSpring(headingY, { stiffness: 60, damping: 20 });
 
   return (
-    <section ref={sectionRef} id="about" className="relative py-32 sm:py-40 aurora-copper grid-bg-dense overflow-hidden">
-      {/* Background orb */}
-      <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-orange-500/[0.03] rounded-full blur-[150px] pointer-events-none animate-breathe"
+    <section ref={sectionRef} id="about" className="relative py-32 sm:py-44 overflow-hidden">
+      {/* Warm side light */}
+      <div
+        className="absolute top-[10%] right-[-10%] w-[45vw] h-[45vw] max-w-[640px] max-h-[640px] rounded-full pointer-events-none drift-a"
+        style={{
+          background: 'radial-gradient(circle, rgba(224,118,79,0.035) 0%, transparent 65%)',
+          filter: 'blur(50px)',
+        }}
       />
 
-      <div className="max-w-7xl mx-auto px-6 relative">
-        <div className="grid lg:grid-cols-12 gap-16 items-start">
-          {/* Left - Large typography with parallax */}
+      <div className="max-w-6xl mx-auto px-6 relative">
+        <div className="grid lg:grid-cols-12 gap-16 lg:gap-20 items-start">
+          {/* Left — editorial column */}
           <motion.div style={{ y: smoothHeadingY }} className="lg:col-span-5">
-            <motion.span
-              initial={{ opacity: 0 }}
-              whileInView={{ opacity: 1 }}
-              viewport={{ once: true }}
-              className="text-[10px] font-mono text-orange-400 uppercase tracking-[0.3em] block mb-6"
-            >
-              <TextScramble text="01 — About" duration={1200} />
-            </motion.span>
-
-            <TextReveal>
-              <h2 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight leading-[0.95]">
-                <span className="text-white">Who</span>
-                <br />
-                <span className="text-gradient-copper">I Am</span>
-              </h2>
-            </TextReveal>
-
-            <motion.div
-              initial={{ scaleX: 0 }}
-              whileInView={{ scaleX: 1 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: 0.3 }}
-              className="w-24 h-[2px] bg-gradient-to-r from-orange-500 to-amber-500 mt-8 origin-left"
-            />
+            <SectionHeading index="01" label="About" title="Who" accent="I am" />
 
             <motion.p
-              initial={{ opacity: 0, y: 30 }}
+              initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.8, delay: 0.4 }}
-              className="text-lg text-text-dim leading-relaxed mt-10"
+              transition={{ duration: 0.8, delay: 0.35 }}
+              className="text-lg text-[color:var(--color-text-dim)] leading-relaxed mt-12"
             >
               I hold a degree in Computer Science from{' '}
-              <span className="text-white font-medium">Clemson University</span> with deep expertise in artificial intelligence, machine learning, and software engineering.
+              <span className="text-[color:var(--color-text)]">Clemson University</span> with deep
+              expertise in artificial intelligence, machine learning, and software engineering.
             </motion.p>
 
             <motion.p
-              initial={{ opacity: 0, y: 30 }}
+              initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.8, delay: 0.5 }}
-              className="text-lg text-text-muted leading-relaxed mt-6"
+              transition={{ duration: 0.8, delay: 0.45 }}
+              className="text-lg text-[color:var(--color-text-muted)] leading-relaxed mt-6"
             >
-              My work lives at the boundary between research and shipped product — from training neural networks to architecting multi-agent coding systems.
+              My work lives at the boundary between research and shipped product — from training
+              neural networks to architecting multi-agent coding systems.
             </motion.p>
 
             <motion.p
-              initial={{ opacity: 0, y: 30 }}
+              initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.8, delay: 0.6 }}
-              className="text-lg text-text-muted leading-relaxed mt-6"
+              transition={{ duration: 0.8, delay: 0.55 }}
+              className="text-lg text-[color:var(--color-text-muted)] leading-relaxed mt-6"
             >
-              I&apos;m drawn to hard problems: autonomous agents, data-driven decision making, and systems that make developers more productive.
+              I&apos;m drawn to hard problems: autonomous agents, data-driven decision making, and
+              systems that make developers more productive.
             </motion.p>
           </motion.div>
 
-          {/* Right - Highlight cards with individual parallax */}
-          <div className="lg:col-span-7">
-            <div className="grid sm:grid-cols-2 gap-4">
+          {/* Right — capability ledger */}
+          <div className="lg:col-span-7 lg:pt-24">
+            <div className="border-t border-[color:var(--color-line)]">
               {highlights.map((item, i) => (
-                <ParallaxCard
-                  key={item.title}
-                  item={item}
-                  index={i}
-                  speed={cardParallax[i]}
-                  offset={i % 2 === 1}
-                />
+                <LedgerRow key={item.title} item={item} index={i} />
               ))}
             </div>
           </div>
@@ -143,45 +106,34 @@ export default function About() {
   );
 }
 
-function ParallaxCard({
-  item,
-  index,
-  speed,
-  offset,
-}: {
-  item: (typeof highlights)[0];
-  index: number;
-  speed: number;
-  offset: boolean;
-}) {
-  const ref = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ['start end', 'end start'],
-  });
-
-  const y = useTransform(scrollYProgress, [0, 1], [60 * speed, -60 * speed]);
-  const smoothY = useSpring(y, { stiffness: 100, damping: 30 });
-
+function LedgerRow({ item, index }: { item: (typeof highlights)[0]; index: number }) {
   return (
     <motion.div
-      ref={ref}
-      style={{ y: smoothY }}
-      initial={{ opacity: 0, y: 40 }}
+      initial={{ opacity: 0, y: 26 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.7, delay: index * 0.15 }}
-      className={offset ? 'mt-0 sm:mt-8' : ''}
+      viewport={{ once: true, margin: '-40px' }}
+      transition={{ duration: 0.7, delay: index * 0.12 }}
+      className="group relative border-b border-[color:var(--color-line)] py-7 sm:py-8 grid grid-cols-[auto_1fr] sm:grid-cols-[56px_240px_1fr] gap-x-6 gap-y-2 items-start transition-colors duration-500 hover:bg-[rgba(224,118,79,0.025)]"
     >
-      <TiltCard glowColor={item.glow} className="h-full">
-        <div className={`glass p-7 rounded-2xl h-full border ${item.border} card-hover group`}>
-          <div className={`w-12 h-12 rounded-xl ${item.bg} border ${item.border} flex items-center justify-center mb-5 transition-transform group-hover:scale-110`}>
-            <item.icon className={`w-6 h-6 ${item.color}`} />
-          </div>
-          <h3 className="text-white font-semibold text-lg mb-2">{item.title}</h3>
-          <p className="text-sm text-text-muted leading-relaxed">{item.desc}</p>
-        </div>
-      </TiltCard>
+      {/* Ember rule that grows on hover */}
+      <span className="absolute left-0 top-0 h-px w-0 bg-gradient-to-r from-[color:var(--color-ember)] to-transparent transition-all duration-700 group-hover:w-full" />
+
+      <div className="flex items-center gap-4 sm:gap-0 sm:block">
+        <span className="font-mono text-[10px] text-[color:var(--color-text-muted)] group-hover:text-[color:var(--color-ember)] transition-colors">
+          /{item.index}
+        </span>
+      </div>
+
+      <div className="flex items-center gap-3">
+        <item.icon className="w-4 h-4 text-[color:var(--color-text-muted)] group-hover:text-[color:var(--color-ember-bright)] transition-colors shrink-0" />
+        <h3 className="text-[color:var(--color-text)] font-normal text-base sm:text-lg font-display tracking-wide">
+          {item.title}
+        </h3>
+      </div>
+
+      <p className="col-span-2 sm:col-span-1 text-sm text-[color:var(--color-text-muted)] leading-relaxed group-hover:text-[color:var(--color-text-dim)] transition-colors">
+        {item.desc}
+      </p>
     </motion.div>
   );
 }

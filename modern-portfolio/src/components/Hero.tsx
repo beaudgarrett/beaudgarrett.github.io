@@ -1,25 +1,24 @@
 import { motion, useScroll, useTransform, useSpring } from 'motion/react';
 import { useRef } from 'react';
-import { Mail, ChevronDown, FileText } from 'lucide-react';
+import { Mail, FileText, ArrowDown } from 'lucide-react';
 import { GithubIcon, LinkedinIcon } from './Icons';
-import Typewriter from './Typewriter';
 import MagneticButton from './MagneticButton';
+import Marquee from './Marquee';
 
-function ParallaxOrb({ className, speed, style }: { className: string; speed: number; style?: React.CSSProperties }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ['start start', 'end start'],
-  });
-  const y = useTransform(scrollYProgress, [0, 1], [0, 200 * speed]);
-  const smoothY = useSpring(y, { stiffness: 100, damping: 30 });
+const roles = ['AI Engineering', 'Agentic Systems', 'Data Engineering', 'Software'];
 
-  return (
-    <div ref={ref} className="absolute">
-      <motion.div style={{ y: smoothY, ...style }} className={className} />
-    </div>
-  );
-}
+const tickerTerms = [
+  'autonomous execution',
+  'verifier loops',
+  'repair passes',
+  'hot logs',
+  'execution traces',
+  'terminal workflows',
+  'benchmark runs',
+  'neural networks',
+  'data pipelines',
+  'multi-agent orchestration',
+];
 
 export default function Hero() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -28,188 +27,220 @@ export default function Hero() {
     offset: ['start start', 'end start'],
   });
 
-  const heroTextY = useTransform(scrollYProgress, [0, 1], [0, 150]);
-  const heroOpacity = useTransform(scrollYProgress, [0, 0.8], [1, 0]);
-  const imageY = useTransform(scrollYProgress, [0, 1], [0, 60]);
+  const heroTextY = useTransform(scrollYProgress, [0, 1], [0, 130]);
+  const heroOpacity = useTransform(scrollYProgress, [0, 0.75], [1, 0]);
+  const imageY = useTransform(scrollYProgress, [0, 1], [0, 55]);
 
   const smoothTextY = useSpring(heroTextY, { stiffness: 80, damping: 25 });
   const smoothImageY = useSpring(imageY, { stiffness: 80, damping: 25 });
 
   return (
-    <section ref={sectionRef} className="relative min-h-screen flex items-center justify-center overflow-hidden aurora-hero grid-bg">
-      {/* Single background orb for parallax */}
-      <ParallaxOrb
-        speed={0.5}
-        className="top-[10%] left-[5%] w-[600px] h-[600px] bg-indigo-500/[0.08] rounded-full blur-[150px] animate-breathe"
-      />
+    <section ref={sectionRef} className="relative min-h-screen flex flex-col overflow-hidden">
+      {/* Horizon light — a thin dawn line low in the hero */}
+      <div className="absolute bottom-[88px] left-0 right-0 pointer-events-none" aria-hidden="true">
+        <div className="h-px bg-gradient-to-r from-transparent via-[rgba(224,118,79,0.35)] to-transparent" />
+        <div className="h-24 bg-gradient-to-b from-[rgba(224,118,79,0.03)] to-transparent" />
+      </div>
 
-      <motion.div
-        style={{ y: smoothTextY, opacity: heroOpacity }}
-        className="relative z-10 max-w-7xl mx-auto px-6 py-32"
-      >
-        <div className="grid lg:grid-cols-12 gap-8 items-center">
-          {/* Left column - Typography */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 1 }}
-            className="lg:col-span-7 text-center lg:text-left"
-          >
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.2 }}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass text-xs font-mono text-indigo-300 mb-8 border border-indigo-500/15"
-            >
-              <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-400" />
-              </span>
-              <Typewriter text="Computer Science & AI · Clemson University" speed={35} delay={600} />
-            </motion.div>
-
-            <div className="overflow-hidden mb-2">
-              <motion.h1
-                initial={{ y: '100%' }}
-                animate={{ y: 0 }}
-                transition={{ duration: 0.9, delay: 0.3, ease: [0.23, 1, 0.32, 1] }}
-                className="text-7xl sm:text-8xl lg:text-9xl font-bold tracking-tighter leading-[0.85]"
+      <div className="flex-1 flex items-center">
+        <motion.div
+          style={{ y: smoothTextY, opacity: heroOpacity }}
+          className="relative z-10 max-w-6xl mx-auto px-6 pt-32 pb-20 w-full"
+        >
+          <div className="grid lg:grid-cols-12 gap-12 items-center">
+            {/* Left — typography */}
+            <div className="lg:col-span-8 text-center lg:text-left">
+              <motion.div
+                initial={{ opacity: 0, y: 14 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.8, delay: 0.15 }}
+                className="flex items-center gap-3 justify-center lg:justify-start mb-10"
               >
-                <span className="text-white block">Beau</span>
-              </motion.h1>
-            </div>
+                <span className="w-1.5 h-1.5 rounded-full bg-[color:var(--color-moss)] pulse-dot" />
+                <span className="eyebrow !text-[color:var(--color-text-dim)]">
+                  Computer Science &amp; AI · Clemson University
+                </span>
+              </motion.div>
 
-            <div className="overflow-hidden mb-8">
-              <motion.h1
-                initial={{ y: '100%' }}
-                animate={{ y: 0 }}
-                transition={{ duration: 0.9, delay: 0.45, ease: [0.23, 1, 0.32, 1] }}
-                className="text-7xl sm:text-8xl lg:text-9xl font-bold tracking-tighter leading-[0.85]"
-              >
-                <span className="text-shimmer block">Garrett</span>
-              </motion.h1>
-            </div>
-
-            <motion.div
-              initial={{ opacity: 0, scaleX: 0 }}
-              animate={{ opacity: 1, scaleX: 1 }}
-              transition={{ delay: 0.8, duration: 0.6 }}
-              className="w-32 h-[2px] bg-gradient-to-r from-indigo-500 via-violet-500 to-cyan-500 mx-auto lg:mx-0 mb-6 origin-left"
-            />
-
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.85, duration: 0.6 }}
-              className="flex items-center gap-2 mb-10 justify-center lg:justify-start"
-            >
-              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-              <span className="text-xs font-mono text-text-dim">Open to opportunities</span>
-            </motion.div>
-
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.9, duration: 0.8 }}
-              className="text-xl sm:text-2xl text-text-dim max-w-lg mx-auto lg:mx-0 mb-12 leading-relaxed font-light"
-            >
-              Building intelligent systems at the intersection of{' '}
-              <span className="text-white font-medium">AI</span>,{' '}
-              <span className="text-white font-medium">software engineering</span>, and{' '}
-              <span className="text-white font-medium">automation</span>.
-            </motion.p>
-
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 1.1, duration: 0.8 }}
-              className="flex flex-wrap gap-4 justify-center lg:justify-start mb-10"
-            >
-              <MagneticButton strength={0.2}>
-                <a
-                  href="#projects"
-                  className="px-8 py-4 rounded-xl bg-gradient-to-r from-indigo-500 to-violet-500 hover:from-indigo-400 hover:to-violet-400 text-white font-semibold text-sm transition-all shadow-xl shadow-indigo-500/20 hover:shadow-indigo-500/40 relative overflow-hidden inline-flex items-center"
-                >
-                  <span className="relative z-10">View Projects</span>
-                </a>
-              </MagneticButton>
-
-              <MagneticButton strength={0.2}>
-                <a
-                  href="/resume.pdf"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="px-8 py-4 rounded-xl glass text-white font-medium text-sm transition-all hover:bg-white/[0.08] flex items-center gap-2 border border-white/[0.06]"
-                >
-                  <FileText className="w-4 h-4" />
-                  Resume
-                </a>
-              </MagneticButton>
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 1.3, duration: 0.8 }}
-              className="flex gap-3 justify-center lg:justify-start"
-            >
-              {[
-                { icon: GithubIcon, href: 'https://github.com/beaudgarrett', label: 'GitHub' },
-                { icon: LinkedinIcon, href: 'https://www.linkedin.com/in/beau-garrett-42675832b/', label: 'LinkedIn' },
-                { icon: Mail, href: 'mailto:garrett.ai.automation@gmail.com', label: 'Email' },
-              ].map((link) => (
-                <MagneticButton key={link.label} strength={0.4}>
-                  <a
-                    href={link.href}
-                    target={link.href.startsWith('http') ? '_blank' : undefined}
-                    rel={link.href.startsWith('http') ? 'noopener noreferrer' : undefined}
-                    className="w-12 h-12 rounded-xl glass flex items-center justify-center text-text-dim hover:text-white hover:bg-white/[0.08] transition-all border border-white/[0.04]"
-                    aria-label={link.label}
+              <h1 className="mb-10">
+                <span className="block overflow-hidden">
+                  <motion.span
+                    initial={{ y: '105%' }}
+                    animate={{ y: 0 }}
+                    transition={{ duration: 1, delay: 0.3, ease: [0.23, 1, 0.32, 1] }}
+                    className="block font-display text-[17vw] sm:text-8xl lg:text-9xl xl:text-[9rem] leading-[0.9] tracking-[-0.02em] text-[color:var(--color-text)]"
                   >
-                    <link.icon className="w-4 h-4" />
+                    Beau
+                  </motion.span>
+                </span>
+                <span className="block overflow-hidden">
+                  <motion.span
+                    initial={{ y: '105%' }}
+                    animate={{ y: 0 }}
+                    transition={{ duration: 1, delay: 0.45, ease: [0.23, 1, 0.32, 1] }}
+                    className="block font-display italic text-[17vw] sm:text-8xl lg:text-9xl xl:text-[9rem] leading-[0.9] tracking-[-0.02em] text-ember-sheen pr-3"
+                  >
+                    Garrett
+                  </motion.span>
+                </span>
+              </h1>
+
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ delay: 0.85, duration: 0.7 }}
+                className="flex flex-wrap items-center gap-x-3 gap-y-2 mb-8 justify-center lg:justify-start"
+              >
+                {roles.map((role, i) => (
+                  <span key={role} className="flex items-center gap-3">
+                    <span className="font-mono text-[11px] sm:text-xs uppercase tracking-[0.22em] text-[color:var(--color-text-dim)]">
+                      {role}
+                    </span>
+                    {i < roles.length - 1 && (
+                      <span className="text-[color:var(--color-ember)] text-[10px]">·</span>
+                    )}
+                  </span>
+                ))}
+              </motion.div>
+
+              <motion.p
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.95, duration: 0.8 }}
+                className="text-lg sm:text-xl text-[color:var(--color-text-muted)] max-w-xl mx-auto lg:mx-0 mb-12 leading-relaxed font-light"
+              >
+                Building intelligent systems at the intersection of{' '}
+                <span className="text-[color:var(--color-text)]">AI</span>,{' '}
+                <span className="text-[color:var(--color-text)]">software engineering</span>, and{' '}
+                <span className="text-[color:var(--color-text)]">automation</span>.
+              </motion.p>
+
+              <motion.div
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 1.1, duration: 0.8 }}
+                className="flex flex-wrap gap-4 justify-center lg:justify-start mb-12"
+              >
+                <MagneticButton strength={0.2}>
+                  <a
+                    href="#projects"
+                    className="inline-flex items-center gap-2.5 px-8 py-4 bg-[color:var(--color-ember)] hover:bg-[color:var(--color-ember-bright)] text-[#140a06] font-medium text-sm tracking-wide transition-colors rounded-sm"
+                  >
+                    View Work
+                    <ArrowDown className="w-3.5 h-3.5" />
                   </a>
                 </MagneticButton>
-              ))}
-            </motion.div>
-          </motion.div>
 
-          {/* Right column - Image with parallax */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.85 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 1.2, delay: 0.4, ease: [0.23, 1, 0.32, 1] }}
-            className="lg:col-span-5 flex justify-center lg:justify-end"
-          >
+                <MagneticButton strength={0.2}>
+                  <a
+                    href="/resume.pdf"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2.5 px-8 py-4 border border-[color:var(--color-line)] hover:border-[rgba(224,118,79,0.4)] text-[color:var(--color-text)] font-medium text-sm tracking-wide transition-colors rounded-sm"
+                  >
+                    <FileText className="w-4 h-4 text-[color:var(--color-text-dim)]" />
+                    Resume
+                  </a>
+                </MagneticButton>
+              </motion.div>
+
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ delay: 1.3, duration: 0.8 }}
+                className="flex gap-3 justify-center lg:justify-start"
+              >
+                {[
+                  { icon: GithubIcon, href: 'https://github.com/beaudgarrett', label: 'GitHub' },
+                  { icon: LinkedinIcon, href: 'https://www.linkedin.com/in/beau-garrett-42675832b/', label: 'LinkedIn' },
+                  { icon: Mail, href: 'mailto:garrett.ai.automation@gmail.com', label: 'Email' },
+                ].map((link) => (
+                  <MagneticButton key={link.label} strength={0.4}>
+                    <a
+                      href={link.href}
+                      target={link.href.startsWith('http') ? '_blank' : undefined}
+                      rel={link.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+                      className="w-11 h-11 rounded-sm border border-[color:var(--color-line-soft)] flex items-center justify-center text-[color:var(--color-text-muted)] hover:text-[color:var(--color-ember-bright)] hover:border-[rgba(224,118,79,0.35)] transition-colors"
+                      aria-label={link.label}
+                    >
+                      <link.icon className="w-4 h-4" />
+                    </a>
+                  </MagneticButton>
+                ))}
+              </motion.div>
+            </div>
+
+            {/* Right — portrait, framed like an artifact */}
             <motion.div
-              style={{ y: smoothImageY }}
-              className="relative"
+              initial={{ opacity: 0, scale: 0.92 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 1.2, delay: 0.5, ease: [0.23, 1, 0.32, 1] }}
+              className="lg:col-span-4 flex justify-center lg:justify-end"
             >
-              <div className="absolute inset-0 bg-gradient-to-tr from-indigo-500/20 via-violet-500/15 to-cyan-500/10 rounded-[2.5rem] blur-3xl" />
-
-              <div className="relative w-64 h-72 sm:w-72 sm:h-80 lg:w-80 lg:h-[22rem] xl:w-96 xl:h-[26rem] rounded-[2.5rem] overflow-hidden border border-white/[0.06] shadow-2xl animate-float mx-auto">
-                <img
-                  src="/images/headshot.png"
-                  alt="Beau Garrett"
-                  className="w-full h-full object-cover"
+              <motion.div style={{ y: smoothImageY }} className="relative animate-float-soft">
+                <div
+                  className="absolute -inset-8 pointer-events-none"
+                  style={{
+                    background:
+                      'radial-gradient(ellipse 60% 55% at 50% 45%, rgba(224,118,79,0.09) 0%, transparent 70%)',
+                    filter: 'blur(24px)',
+                  }}
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
-                <div className="absolute inset-0 bg-gradient-to-br from-indigo-500/10 to-violet-500/10" />
-              </div>
+                <div className="ticks relative w-60 sm:w-64 lg:w-72">
+                  <span className="tick tick-tl" /><span className="tick tick-tr" />
+                  <span className="tick tick-bl" /><span className="tick tick-br" />
+                  <div className="relative overflow-hidden border border-[color:var(--color-line)]">
+                    <img
+                      src="/images/headshot.webp"
+                      alt="Beau Garrett"
+                      width={720}
+                      height={864}
+                      decoding="async"
+                      className="w-full aspect-[5/6] object-cover"
+                      style={{ filter: 'saturate(0.92) contrast(1.03)' }}
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[rgba(8,6,6,0.55)] via-transparent to-transparent" />
+                    <div className="absolute inset-0 bg-[rgba(224,118,79,0.05)] mix-blend-overlay" />
+                  </div>
+                  <div className="flex items-center justify-between border border-t-0 border-[color:var(--color-line)] px-3.5 py-2.5">
+                    <span className="font-mono text-[9px] uppercase tracking-[0.24em] text-[color:var(--color-text-muted)]">
+                      B.S. Computer Science &amp; AI
+                    </span>
+                    <span className="font-mono text-[9px] text-[color:var(--color-ember)]">BG–01</span>
+                  </div>
+                </div>
+              </motion.div>
             </motion.div>
-          </motion.div>
-        </div>
-      </motion.div>
+          </div>
+        </motion.div>
+      </div>
 
+      {/* Bottom strip — system ticker */}
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ delay: 2.2 }}
-        style={{ opacity: heroOpacity }}
-        className="absolute bottom-10 left-1/2 -translate-x-1/2"
+        transition={{ delay: 1.7, duration: 1 }}
+        className="relative z-10 h-[88px] flex items-center"
       >
-        <a href="#about" className="flex flex-col items-center gap-2 text-text-muted hover:text-text-dim transition-colors group">
-          <span className="text-[10px] font-mono uppercase tracking-[0.3em]">Scroll</span>
-          <ChevronDown className="w-4 h-4 animate-bounce" />
+        <div className="w-full" aria-hidden="true">
+          <Marquee speed={55}>
+            {tickerTerms.map((term, i) => (
+              <span key={`${term}-${i}`} className="inline-flex items-center mx-6 gap-6">
+                <span className="font-mono text-[10px] uppercase tracking-[0.28em] text-[color:var(--color-text-muted)] opacity-60 whitespace-nowrap">
+                  {term}
+                </span>
+                <span className="text-[color:var(--color-ember)] opacity-40 text-[8px]">◆</span>
+              </span>
+            ))}
+          </Marquee>
+        </div>
+        <a
+          href="#about"
+          aria-label="Scroll to about"
+          className="absolute right-6 bottom-6 hidden lg:flex flex-col items-center gap-2 text-[color:var(--color-text-muted)] hover:text-[color:var(--color-text-dim)] transition-colors"
+        >
+          <span className="font-mono text-[9px] uppercase tracking-[0.3em]">Scroll</span>
+          <ArrowDown className="w-3.5 h-3.5 animate-bounce" />
         </a>
       </motion.div>
     </section>

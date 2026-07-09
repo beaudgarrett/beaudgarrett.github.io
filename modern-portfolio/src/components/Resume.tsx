@@ -1,9 +1,8 @@
 import { motion, useScroll, useTransform, useSpring } from 'motion/react';
 import { useRef } from 'react';
-import { FileText, Download, ExternalLink } from 'lucide-react';
+import { Download, ExternalLink } from 'lucide-react';
 import MagneticButton from './MagneticButton';
-import TextReveal from './TextReveal';
-import TextScramble from './TextScramble';
+import SectionHeading from './SectionHeading';
 
 export default function Resume() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -12,100 +11,96 @@ export default function Resume() {
     offset: ['start end', 'end start'],
   });
 
-  const cardY = useTransform(scrollYProgress, [0, 1], ['10%', '-10%']);
-  const headingY = useTransform(scrollYProgress, [0, 1], ['0%', '-8%']);
+  const cardY = useTransform(scrollYProgress, [0, 1], ['8%', '-8%']);
+  const headingY = useTransform(scrollYProgress, [0, 1], ['0%', '-6%']);
 
   const smoothCardY = useSpring(cardY, { stiffness: 60, damping: 20 });
   const smoothHeadingY = useSpring(headingY, { stiffness: 60, damping: 20 });
 
   return (
-    <section ref={sectionRef} id="resume" className="relative py-32 sm:py-40 overflow-hidden">
-      <div className="max-w-7xl mx-auto px-6">
+    <section ref={sectionRef} id="resume" className="relative py-32 sm:py-44 overflow-hidden">
+      <div className="max-w-6xl mx-auto px-6">
         <div className="grid lg:grid-cols-12 gap-16 items-center">
-          {/* Left - Text with parallax */}
+          {/* Left — text */}
           <motion.div style={{ y: smoothHeadingY }} className="lg:col-span-5">
-            <motion.span
-              initial={{ opacity: 0 }}
-              whileInView={{ opacity: 1 }}
-              viewport={{ once: true }}
-              className="text-[10px] font-mono text-indigo-400 uppercase tracking-[0.3em] block mb-6"
-            >
-              <TextScramble text="04 — Credentials" duration={1200} />
-            </motion.span>
-
-            <TextReveal>
-              <h2 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight leading-[0.95]">
-                <span className="text-white">My</span>
-                <br />
-                <span className="text-gradient">Resume</span>
-              </h2>
-            </TextReveal>
-
-            <motion.div
-              initial={{ scaleX: 0 }}
-              whileInView={{ scaleX: 1 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: 0.3 }}
-              className="w-24 h-[2px] bg-gradient-to-r from-indigo-500 to-violet-500 mt-8 origin-left"
-            />
+            <SectionHeading index="04" label="Credentials" title="My" accent="Resume" />
 
             <motion.p
-              initial={{ opacity: 0, y: 30 }}
+              initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.8, delay: 0.4 }}
-              className="text-lg text-text-dim leading-relaxed mt-10"
+              transition={{ duration: 0.8, delay: 0.35 }}
+              className="text-lg text-[color:var(--color-text-dim)] leading-relaxed mt-12"
             >
-              Computer Science & AI professional with experience in machine learning research, full-stack development, automation engineering, and agentic system design.
+              Computer Science &amp; AI professional with experience in machine learning research,
+              full-stack development, automation engineering, and agentic system design.
             </motion.p>
           </motion.div>
 
-          {/* Right - Resume card with parallax rotation */}
+          {/* Right — dossier panel */}
           <motion.div
             style={{ y: smoothCardY }}
-            initial={{ opacity: 0, y: 40 }}
+            initial={{ opacity: 0, y: 36 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8, delay: 0.2 }}
             className="lg:col-span-7"
           >
-            <div className="glow-border rounded-3xl p-[1px]">
-              <div className="bg-[#0a0a0f] rounded-3xl p-10 sm:p-14 text-center relative overflow-hidden">
-                <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-indigo-500/20 to-transparent" />
-                <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-violet-500/20 to-transparent" />
+            <div className="ticks relative">
+              <span className="tick tick-tl" /><span className="tick tick-tr" />
+              <span className="tick tick-bl" /><span className="tick tick-br" />
 
-                <div className="w-20 h-20 rounded-2xl bg-gradient-to-br from-indigo-500/20 to-violet-500/20 border border-indigo-500/20 flex items-center justify-center mx-auto mb-8">
-                  <FileText className="w-10 h-10 text-indigo-400" />
+              <div className="panel rounded-sm relative overflow-hidden">
+                {/* Dawn light inside the panel */}
+                <div
+                  className="absolute inset-0 pointer-events-none"
+                  style={{
+                    background:
+                      'radial-gradient(ellipse 70% 60% at 50% 0%, rgba(224,118,79,0.05) 0%, transparent 60%)',
+                  }}
+                />
+
+                <div className="flex items-center justify-between px-5 sm:px-8 py-3.5 border-b border-[color:var(--color-line-soft)]">
+                  <span className="font-mono text-[10px] uppercase tracking-[0.28em] text-[color:var(--color-text-muted)]">
+                    Dossier — BG/04
+                  </span>
+                  <span className="font-mono text-[10px] uppercase tracking-[0.28em] text-[color:var(--color-ember)]">
+                    PDF
+                  </span>
                 </div>
 
-                <h3 className="text-2xl font-bold text-white mb-3">Beau Garrett</h3>
-                <p className="text-sm text-text-muted font-mono mb-10">
-                  Clemson University · B.S. Computer Science & AI
-                </p>
+                <div className="p-10 sm:p-14 text-center relative">
+                  <h3 className="font-display text-4xl sm:text-5xl text-[color:var(--color-text)] mb-3">
+                    Beau Garrett
+                  </h3>
+                  <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[color:var(--color-text-muted)] mb-12">
+                    Clemson University · B.S. Computer Science &amp; AI
+                  </p>
 
-                <div className="flex flex-wrap gap-3 justify-center">
-                  <MagneticButton strength={0.2}>
-                    <a
-                      href="/resume.pdf"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 px-8 py-4 rounded-xl bg-gradient-to-r from-indigo-500 to-violet-500 hover:from-indigo-400 hover:to-violet-400 text-white font-semibold text-sm transition-all shadow-xl shadow-indigo-500/20"
-                    >
-                      <ExternalLink className="w-4 h-4" />
-                      View Resume
-                    </a>
-                  </MagneticButton>
+                  <div className="flex flex-wrap gap-4 justify-center">
+                    <MagneticButton strength={0.2}>
+                      <a
+                        href="/resume.pdf"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2.5 px-8 py-4 bg-[color:var(--color-ember)] hover:bg-[color:var(--color-ember-bright)] text-[#140a06] font-medium text-sm tracking-wide transition-colors rounded-sm"
+                      >
+                        <ExternalLink className="w-4 h-4" />
+                        View Resume
+                      </a>
+                    </MagneticButton>
 
-                  <MagneticButton strength={0.2}>
-                    <a
-                      href="/resume.pdf"
-                      download
-                      className="inline-flex items-center gap-2 px-8 py-4 rounded-xl glass text-white font-medium text-sm transition-all hover:bg-white/[0.08] border border-white/[0.06]"
-                    >
-                      <Download className="w-4 h-4" />
-                      Download PDF
-                    </a>
-                  </MagneticButton>
+                    <MagneticButton strength={0.2}>
+                      <a
+                        href="/resume.pdf"
+                        download
+                        className="inline-flex items-center gap-2.5 px-8 py-4 border border-[color:var(--color-line)] hover:border-[rgba(224,118,79,0.4)] text-[color:var(--color-text)] font-medium text-sm tracking-wide transition-colors rounded-sm"
+                      >
+                        <Download className="w-4 h-4 text-[color:var(--color-text-dim)]" />
+                        Download PDF
+                      </a>
+                    </MagneticButton>
+                  </div>
                 </div>
               </div>
             </div>
