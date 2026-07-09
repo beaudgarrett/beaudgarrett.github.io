@@ -79,7 +79,7 @@ export default function Skills() {
               <span className="font-mono text-[10px] uppercase tracking-[0.28em] text-[color:var(--color-text-muted)]">
                 System Map — Technical Stack
               </span>
-              <span className="font-mono text-[10px] text-[color:var(--color-ember)] hidden sm:block">
+              <span className="font-mono text-[10px] text-[color:var(--color-accent)] hidden sm:block">
                 {domains.length} domains
               </span>
             </div>
@@ -92,7 +92,7 @@ export default function Skills() {
 
             {/* Language strip */}
             <div className="border-t border-[color:var(--color-line-soft)] px-5 sm:px-8 py-4 flex flex-wrap items-center gap-x-6 gap-y-2">
-              <span className="font-mono text-[9px] uppercase tracking-[0.28em] text-[color:var(--color-ember)]">
+              <span className="font-mono text-[9px] uppercase tracking-[0.28em] text-[color:var(--color-accent)]">
                 Languages
               </span>
               {languages.map((lang) => (
@@ -118,10 +118,10 @@ function DomainCell({ domain, index }: { domain: (typeof domains)[0]; index: num
       whileInView={{ opacity: 1 }}
       viewport={{ once: true }}
       transition={{ duration: 0.6, delay: index * 0.08 }}
-      className="group relative p-6 sm:p-8 bg-[#0e0b0a] transition-colors duration-500 hover:bg-[#131009]"
+      className="group relative p-6 sm:p-8 bg-[#0d0e0b] transition-colors duration-500 hover:bg-[#11140e]"
     >
       <div className="flex items-center justify-between mb-5">
-        <h3 className="font-mono text-[11px] uppercase tracking-[0.2em] text-[color:var(--color-text-dim)] group-hover:text-[color:var(--color-ember-bright)] transition-colors">
+        <h3 className="font-mono text-[11px] uppercase tracking-[0.2em] text-[color:var(--color-text-dim)] group-hover:text-[color:var(--color-accent-bright)] transition-colors">
           {domain.title}
         </h3>
         <span aria-hidden="true" className="font-mono text-[9px] text-[color:var(--color-text-muted)] opacity-70">
@@ -131,7 +131,7 @@ function DomainCell({ domain, index }: { domain: (typeof domains)[0]; index: num
       <ul className="space-y-2">
         {domain.items.map((item) => (
           <li key={item} className="flex items-center gap-2.5">
-            <span className="w-[3px] h-[3px] bg-[color:var(--color-text-muted)] rotate-45 group-hover:bg-[color:var(--color-ember)] transition-colors shrink-0" />
+            <span className="w-[3px] h-[3px] bg-[color:var(--color-text-muted)] rotate-45 group-hover:bg-[color:var(--color-accent)] transition-colors shrink-0" />
             <span className="text-[13px] text-[color:var(--color-text-muted)] group-hover:text-[color:var(--color-text-dim)] transition-colors font-light">
               {item}
             </span>

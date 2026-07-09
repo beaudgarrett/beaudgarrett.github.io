@@ -38,8 +38,8 @@ export default function Hero() {
     <section ref={sectionRef} className="relative min-h-screen flex flex-col overflow-hidden">
       {/* Horizon light — a thin dawn line low in the hero */}
       <div className="absolute bottom-[88px] left-0 right-0 pointer-events-none" aria-hidden="true">
-        <div className="h-px bg-gradient-to-r from-transparent via-[rgba(224,118,79,0.35)] to-transparent" />
-        <div className="h-24 bg-gradient-to-b from-[rgba(224,118,79,0.03)] to-transparent" />
+        <div className="h-px bg-gradient-to-r from-transparent via-[rgba(148,180,135,0.35)] to-transparent" />
+        <div className="h-24 bg-gradient-to-b from-[rgba(148,180,135,0.03)] to-transparent" />
       </div>
 
       <div className="flex-1 flex items-center">
@@ -78,7 +78,7 @@ export default function Hero() {
                     initial={{ y: '105%' }}
                     animate={{ y: 0 }}
                     transition={{ duration: 1, delay: 0.45, ease: [0.23, 1, 0.32, 1] }}
-                    className="block font-display italic text-[17vw] sm:text-8xl lg:text-9xl xl:text-[9rem] leading-[0.9] tracking-[-0.02em] text-ember-sheen pr-3"
+                    className="block font-display italic text-[17vw] sm:text-8xl lg:text-9xl xl:text-[9rem] leading-[0.9] tracking-[-0.02em] text-accent-sheen pr-3"
                   >
                     Garrett
                   </motion.span>
@@ -97,7 +97,7 @@ export default function Hero() {
                       {role}
                     </span>
                     {i < roles.length - 1 && (
-                      <span className="text-[color:var(--color-ember)] text-[10px]">·</span>
+                      <span className="text-[color:var(--color-accent)] text-[10px]">·</span>
                     )}
                   </span>
                 ))}
@@ -124,7 +124,7 @@ export default function Hero() {
                 <MagneticButton strength={0.2}>
                   <a
                     href="#projects"
-                    className="inline-flex items-center gap-2.5 px-8 py-4 bg-[color:var(--color-ember)] hover:bg-[color:var(--color-ember-bright)] text-[#140a06] font-medium text-sm tracking-wide transition-colors rounded-sm"
+                    className="inline-flex items-center gap-2.5 px-8 py-4 bg-[color:var(--color-accent)] hover:bg-[color:var(--color-accent-bright)] text-[#0b1207] font-medium text-sm tracking-wide transition-colors rounded-sm"
                   >
                     View Work
                     <ArrowDown className="w-3.5 h-3.5" />
@@ -136,7 +136,7 @@ export default function Hero() {
                     href="/resume.pdf"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2.5 px-8 py-4 border border-[color:var(--color-line)] hover:border-[rgba(224,118,79,0.4)] text-[color:var(--color-text)] font-medium text-sm tracking-wide transition-colors rounded-sm"
+                    className="inline-flex items-center gap-2.5 px-8 py-4 border border-[color:var(--color-line)] hover:border-[rgba(148,180,135,0.4)] text-[color:var(--color-text)] font-medium text-sm tracking-wide transition-colors rounded-sm"
                   >
                     <FileText className="w-4 h-4 text-[color:var(--color-text-dim)]" />
                     Resume
@@ -160,7 +160,7 @@ export default function Hero() {
                       href={link.href}
                       target={link.href.startsWith('http') ? '_blank' : undefined}
                       rel={link.href.startsWith('http') ? 'noopener noreferrer' : undefined}
-                      className="w-11 h-11 rounded-sm border border-[color:var(--color-line-soft)] flex items-center justify-center text-[color:var(--color-text-muted)] hover:text-[color:var(--color-ember-bright)] hover:border-[rgba(224,118,79,0.35)] transition-colors"
+                      className="w-11 h-11 rounded-sm border border-[color:var(--color-line-soft)] flex items-center justify-center text-[color:var(--color-text-muted)] hover:text-[color:var(--color-accent-bright)] hover:border-[rgba(148,180,135,0.35)] transition-colors"
                       aria-label={link.label}
                     >
                       <link.icon className="w-4 h-4" />
@@ -182,7 +182,7 @@ export default function Hero() {
                   className="absolute -inset-8 pointer-events-none"
                   style={{
                     background:
-                      'radial-gradient(ellipse 60% 55% at 50% 45%, rgba(224,118,79,0.09) 0%, transparent 70%)',
+                      'radial-gradient(ellipse 60% 55% at 50% 45%, rgba(148,180,135,0.09) 0%, transparent 70%)',
                     filter: 'blur(24px)',
                   }}
                 />
@@ -199,14 +199,14 @@ export default function Hero() {
                       className="w-full aspect-[5/6] object-cover"
                       style={{ filter: 'saturate(0.92) contrast(1.03)' }}
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[rgba(8,6,6,0.55)] via-transparent to-transparent" />
-                    <div className="absolute inset-0 bg-[rgba(224,118,79,0.05)] mix-blend-overlay" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[rgba(6,7,6,0.55)] via-transparent to-transparent" />
+                    <div className="absolute inset-0 bg-[rgba(148,180,135,0.05)] mix-blend-overlay" />
                   </div>
                   <div className="flex items-center justify-between border border-t-0 border-[color:var(--color-line)] px-3.5 py-2.5">
                     <span className="font-mono text-[9px] uppercase tracking-[0.24em] text-[color:var(--color-text-muted)]">
                       B.S. Computer Science &amp; AI
                     </span>
-                    <span className="font-mono text-[9px] text-[color:var(--color-ember)]">BG–01</span>
+                    <span className="font-mono text-[9px] text-[color:var(--color-accent)]">BG–01</span>
                   </div>
                 </div>
               </motion.div>
@@ -229,7 +229,7 @@ export default function Hero() {
                 <span className="font-mono text-[10px] uppercase tracking-[0.28em] text-[color:var(--color-text-muted)] opacity-60 whitespace-nowrap">
                   {term}
                 </span>
-                <span className="text-[color:var(--color-ember)] opacity-40 text-[8px]">◆</span>
+                <span className="text-[color:var(--color-accent)] opacity-40 text-[8px]">◆</span>
               </span>
             ))}
           </Marquee>

@@ -13,17 +13,17 @@ interface Mote {
 /**
  * Layered atmospheric background: a deep vertical fade, soft radial
  * dawn lighting, two slow-drifting ambient shapes, and a sparse field
- * of rising ember motes. No grids, no networks.
+ * of rising light motes. No grids, no networks.
  */
 export default function Atmosphere() {
   return (
     <div className="fixed inset-0 z-0 pointer-events-none overflow-hidden" aria-hidden="true">
-      {/* Base vertical fade — warm charcoal into black */}
+      {/* Base vertical fade — forest charcoal into black */}
       <div
         className="absolute inset-0"
         style={{
           background:
-            'linear-gradient(180deg, #0b0807 0%, #080606 34%, #070505 70%, #050404 100%)',
+            'linear-gradient(180deg, #0a0b08 0%, #070806 34%, #050604 70%, #040503 100%)',
         }}
       />
 
@@ -32,16 +32,16 @@ export default function Atmosphere() {
         className="absolute -top-[30%] left-1/2 -translate-x-1/2 w-[140vw] h-[90vh]"
         style={{
           background:
-            'radial-gradient(ellipse 50% 55% at 50% 45%, rgba(224, 118, 79, 0.07) 0%, rgba(217, 144, 131, 0.03) 45%, transparent 72%)',
+            'radial-gradient(ellipse 50% 55% at 50% 45%, rgba(148, 180, 135, 0.07) 0%, rgba(146, 167, 184, 0.03) 45%, transparent 72%)',
         }}
       />
 
-      {/* Drifting ember mass — upper right */}
+      {/* Drifting sage mass — upper right */}
       <div
         className="drift-a absolute top-[6%] right-[-12%] w-[55vw] h-[55vw] max-w-[820px] max-h-[820px] rounded-full"
         style={{
           background:
-            'radial-gradient(circle at 40% 40%, rgba(224, 118, 79, 0.04) 0%, transparent 65%)',
+            'radial-gradient(circle at 40% 40%, rgba(148, 180, 135, 0.04) 0%, transparent 65%)',
           filter: 'blur(60px)',
         }}
       />
@@ -127,7 +127,7 @@ function MoteField() {
         ctx.beginPath();
         ctx.arc(m.x, m.y, m.size, 0, Math.PI * 2);
         ctx.fillStyle = m.warm
-          ? `rgba(240, 149, 108, ${m.opacity})`
+          ? `rgba(179, 211, 164, ${m.opacity})`
           : `rgba(180, 198, 212, ${m.opacity * 0.8})`;
         ctx.fill();
       }

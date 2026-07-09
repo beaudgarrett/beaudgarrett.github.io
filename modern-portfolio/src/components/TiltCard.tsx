@@ -16,7 +16,7 @@ interface TiltCardProps {
 export default function TiltCard({
   children,
   className = '',
-  glowColor = 'rgba(224, 118, 79, 0.09)',
+  glowColor = 'rgba(148, 180, 135, 0.09)',
   maxTilt = 3,
 }: TiltCardProps) {
   const cardRef = useRef<HTMLDivElement>(null);

@@ -47,7 +47,7 @@ export default function Contact() {
           className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[120vw] h-[70vh]"
           style={{
             background:
-              'radial-gradient(ellipse 55% 60% at 50% 100%, rgba(224,118,79,0.06) 0%, rgba(217,144,131,0.02) 50%, transparent 75%)',
+              'radial-gradient(ellipse 55% 60% at 50% 100%, rgba(148,180,135,0.06) 0%, rgba(146,167,184,0.02) 50%, transparent 75%)',
           }}
         />
       </div>
@@ -81,12 +81,12 @@ export default function Contact() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: i * 0.1 }}
-              className="group relative grid grid-cols-[1fr_auto] sm:grid-cols-[140px_1fr_auto] gap-x-6 gap-y-1 items-center py-6 sm:py-7 border-b border-[color:var(--color-line)] transition-colors duration-500 hover:bg-[rgba(224,118,79,0.025)]"
+              className="group relative grid grid-cols-[1fr_auto] sm:grid-cols-[140px_1fr_auto] gap-x-6 gap-y-1 items-center py-6 sm:py-7 border-b border-[color:var(--color-line)] transition-colors duration-500 hover:bg-[rgba(148,180,135,0.025)]"
             >
-              <span className="absolute left-0 top-0 h-px w-0 bg-gradient-to-r from-[color:var(--color-ember)] to-transparent transition-all duration-700 group-hover:w-full" />
+              <span className="absolute left-0 top-0 h-px w-0 bg-gradient-to-r from-[color:var(--color-accent)] to-transparent transition-all duration-700 group-hover:w-full" />
 
               <div className="flex items-center gap-3">
-                <link.icon className="w-4 h-4 text-[color:var(--color-text-muted)] group-hover:text-[color:var(--color-ember-bright)] transition-colors shrink-0" />
+                <link.icon className="w-4 h-4 text-[color:var(--color-text-muted)] group-hover:text-[color:var(--color-accent-bright)] transition-colors shrink-0" />
                 <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-[color:var(--color-text-dim)]">
                   {link.label}
                 </span>
@@ -101,7 +101,7 @@ export default function Contact() {
                 </span>
               </div>
 
-              <ArrowUpRight className="w-4 h-4 text-[color:var(--color-text-muted)] group-hover:text-[color:var(--color-ember-bright)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
+              <ArrowUpRight className="w-4 h-4 text-[color:var(--color-text-muted)] group-hover:text-[color:var(--color-accent-bright)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
             </motion.a>
           ))}
         </div>
@@ -116,7 +116,7 @@ export default function Contact() {
           <MagneticButton strength={0.15}>
             <a
               href="mailto:garrett.ai.automation@gmail.com"
-              className="inline-flex items-center gap-3 px-10 py-5 bg-[color:var(--color-ember)] hover:bg-[color:var(--color-ember-bright)] text-[#140a06] font-medium text-sm tracking-wide transition-colors rounded-sm"
+              className="inline-flex items-center gap-3 px-10 py-5 bg-[color:var(--color-accent)] hover:bg-[color:var(--color-accent-bright)] text-[#0b1207] font-medium text-sm tracking-wide transition-colors rounded-sm"
             >
               <MessageSquare className="w-4 h-4" />
               Start a Conversation

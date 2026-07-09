@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 
 /**
- * Warm cursor system: a small ember dot with a wide, faint light field.
+ * Cursor system: a small sage dot with a wide, faint light field.
  * The dot swells gently over interactive elements.
  */
 export default function CursorGlow() {
@@ -31,10 +31,10 @@ export default function CursorGlow() {
           glow.style.transform = `translate3d(${pos.x}px, ${pos.y}px, 0) translate(-50%, -50%)`;
           dot.style.transform = `translate3d(${pos.x}px, ${pos.y}px, 0) translate(-50%, -50%) scale(${hoveringInteractive ? 2.4 : 1})`;
           dot.style.background = hoveringInteractive
-            ? 'rgba(240, 149, 108, 0.28)'
-            : 'rgba(240, 149, 108, 0.85)';
+            ? 'rgba(179, 211, 164, 0.28)'
+            : 'rgba(179, 211, 164, 0.85)';
           dot.style.border = hoveringInteractive
-            ? '1px solid rgba(240, 149, 108, 0.7)'
+            ? '1px solid rgba(179, 211, 164, 0.7)'
             : '1px solid transparent';
           ticking = false;
         });
@@ -76,7 +76,7 @@ export default function CursorGlow() {
           width: 340,
           height: 340,
           background:
-            'radial-gradient(circle, rgba(224,118,79,0.05) 0%, rgba(217,144,131,0.02) 45%, transparent 70%)',
+            'radial-gradient(circle, rgba(148,180,135,0.05) 0%, rgba(146,167,184,0.02) 45%, transparent 70%)',
           transform: 'translate3d(-100px, -100px, 0) translate(-50%, -50%)',
           opacity: 0,
           transition: 'opacity 0.25s',
@@ -88,8 +88,8 @@ export default function CursorGlow() {
         style={{
           width: 6,
           height: 6,
-          background: 'rgba(240, 149, 108, 0.85)',
-          boxShadow: '0 0 12px 2px rgba(224, 118, 79, 0.35)',
+          background: 'rgba(179, 211, 164, 0.85)',
+          boxShadow: '0 0 12px 2px rgba(148, 180, 135, 0.35)',
           transform: 'translate3d(-100px, -100px, 0) translate(-50%, -50%)',
           opacity: 0,
           transition: 'opacity 0.25s, transform 0.18s ease-out, background 0.2s, border 0.2s',

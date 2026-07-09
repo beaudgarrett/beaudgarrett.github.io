@@ -35,3 +35,6 @@ modern-portfolio/node_modules/
 modern-portfolio/dist/
 modern-portfolio/v*.png
 modern-portfolio/Launch Portfolio.command
+
+# Tailwind bisect scratch (local only)
+modern-portfolio/.twtest/

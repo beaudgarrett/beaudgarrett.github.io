@@ -46,7 +46,7 @@ export default function About() {
       <div
         className="absolute top-[10%] right-[-10%] w-[45vw] h-[45vw] max-w-[640px] max-h-[640px] rounded-full pointer-events-none drift-a"
         style={{
-          background: 'radial-gradient(circle, rgba(224,118,79,0.035) 0%, transparent 65%)',
+          background: 'radial-gradient(circle, rgba(148,180,135,0.035) 0%, transparent 65%)',
           filter: 'blur(50px)',
         }}
       />
@@ -113,19 +113,19 @@ function LedgerRow({ item, index }: { item: (typeof highlights)[0]; index: numbe
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-40px' }}
       transition={{ duration: 0.7, delay: index * 0.12 }}
-      className="group relative border-b border-[color:var(--color-line)] py-7 sm:py-8 grid grid-cols-[auto_1fr] sm:grid-cols-[56px_240px_1fr] gap-x-6 gap-y-2 items-start transition-colors duration-500 hover:bg-[rgba(224,118,79,0.025)]"
+      className="group relative border-b border-[color:var(--color-line)] py-7 sm:py-8 grid grid-cols-[auto_1fr] sm:grid-cols-[56px_240px_1fr] gap-x-6 gap-y-2 items-start transition-colors duration-500 hover:bg-[rgba(148,180,135,0.025)]"
     >
-      {/* Ember rule that grows on hover */}
-      <span className="absolute left-0 top-0 h-px w-0 bg-gradient-to-r from-[color:var(--color-ember)] to-transparent transition-all duration-700 group-hover:w-full" />
+      {/* Accent rule that grows on hover */}
+      <span className="absolute left-0 top-0 h-px w-0 bg-gradient-to-r from-[color:var(--color-accent)] to-transparent transition-all duration-700 group-hover:w-full" />
 
       <div className="flex items-center gap-4 sm:gap-0 sm:block">
-        <span className="font-mono text-[10px] text-[color:var(--color-text-muted)] group-hover:text-[color:var(--color-ember)] transition-colors">
+        <span className="font-mono text-[10px] text-[color:var(--color-text-muted)] group-hover:text-[color:var(--color-accent)] transition-colors">
           /{item.index}
         </span>
       </div>
 
       <div className="flex items-center gap-3">
-        <item.icon className="w-4 h-4 text-[color:var(--color-text-muted)] group-hover:text-[color:var(--color-ember-bright)] transition-colors shrink-0" />
+        <item.icon className="w-4 h-4 text-[color:var(--color-text-muted)] group-hover:text-[color:var(--color-accent-bright)] transition-colors shrink-0" />
         <h3 className="text-[color:var(--color-text)] font-normal text-base sm:text-lg font-display tracking-wide">
           {item.title}
         </h3>

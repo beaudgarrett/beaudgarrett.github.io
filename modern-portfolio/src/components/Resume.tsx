@@ -56,7 +56,7 @@ export default function Resume() {
                   className="absolute inset-0 pointer-events-none"
                   style={{
                     background:
-                      'radial-gradient(ellipse 70% 60% at 50% 0%, rgba(224,118,79,0.05) 0%, transparent 60%)',
+                      'radial-gradient(ellipse 70% 60% at 50% 0%, rgba(148,180,135,0.05) 0%, transparent 60%)',
                   }}
                 />
 
@@ -64,7 +64,7 @@ export default function Resume() {
                   <span className="font-mono text-[10px] uppercase tracking-[0.28em] text-[color:var(--color-text-muted)]">
                     Dossier — BG/04
                   </span>
-                  <span className="font-mono text-[10px] uppercase tracking-[0.28em] text-[color:var(--color-ember)]">
+                  <span className="font-mono text-[10px] uppercase tracking-[0.28em] text-[color:var(--color-accent)]">
                     PDF
                   </span>
                 </div>
@@ -83,7 +83,7 @@ export default function Resume() {
                         href="/resume.pdf"
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2.5 px-8 py-4 bg-[color:var(--color-ember)] hover:bg-[color:var(--color-ember-bright)] text-[#140a06] font-medium text-sm tracking-wide transition-colors rounded-sm"
+                        className="inline-flex items-center gap-2.5 px-8 py-4 bg-[color:var(--color-accent)] hover:bg-[color:var(--color-accent-bright)] text-[#0b1207] font-medium text-sm tracking-wide transition-colors rounded-sm"
                       >
                         <ExternalLink className="w-4 h-4" />
                         View Resume
@@ -94,7 +94,7 @@ export default function Resume() {
                       <a
                         href="/resume.pdf"
                         download
-                        className="inline-flex items-center gap-2.5 px-8 py-4 border border-[color:var(--color-line)] hover:border-[rgba(224,118,79,0.4)] text-[color:var(--color-text)] font-medium text-sm tracking-wide transition-colors rounded-sm"
+                        className="inline-flex items-center gap-2.5 px-8 py-4 border border-[color:var(--color-line)] hover:border-[rgba(148,180,135,0.4)] text-[color:var(--color-text)] font-medium text-sm tracking-wide transition-colors rounded-sm"
                       >
                         <Download className="w-4 h-4 text-[color:var(--color-text-dim)]" />
                         Download PDF

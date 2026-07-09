@@ -5,7 +5,7 @@ export default function Footer() {
     <footer className="relative py-12 border-t border-[color:var(--color-line-soft)]">
       <div className="max-w-6xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-6">
         <div className="flex items-baseline gap-2.5">
-          <span className="font-mono text-[10px] text-[color:var(--color-ember)] tracking-[0.2em]">BG/</span>
+          <span className="font-mono text-[10px] text-[color:var(--color-accent)] tracking-[0.2em]">BG/</span>
           <div>
             <span className="font-display text-base text-[color:var(--color-text)] block leading-tight">
               Beau Garrett
@@ -25,7 +25,7 @@ export default function Footer() {
             href="https://github.com/beaudgarrett"
             target="_blank"
             rel="noopener noreferrer"
-            className="font-mono text-[10px] uppercase tracking-[0.18em] text-[color:var(--color-text-muted)] hover:text-[color:var(--color-ember-bright)] transition-colors"
+            className="font-mono text-[10px] uppercase tracking-[0.18em] text-[color:var(--color-text-muted)] hover:text-[color:var(--color-accent-bright)] transition-colors"
           >
             GitHub
           </a>
@@ -33,13 +33,13 @@ export default function Footer() {
             href="https://www.linkedin.com/in/beau-garrett-42675832b/"
             target="_blank"
             rel="noopener noreferrer"
-            className="font-mono text-[10px] uppercase tracking-[0.18em] text-[color:var(--color-text-muted)] hover:text-[color:var(--color-ember-bright)] transition-colors"
+            className="font-mono text-[10px] uppercase tracking-[0.18em] text-[color:var(--color-text-muted)] hover:text-[color:var(--color-accent-bright)] transition-colors"
           >
             LinkedIn
           </a>
           <a
             href="mailto:garrett.ai.automation@gmail.com"
-            className="font-mono text-[10px] uppercase tracking-[0.18em] text-[color:var(--color-text-muted)] hover:text-[color:var(--color-ember-bright)] transition-colors"
+            className="font-mono text-[10px] uppercase tracking-[0.18em] text-[color:var(--color-text-muted)] hover:text-[color:var(--color-accent-bright)] transition-colors"
           >
             Email
           </a>

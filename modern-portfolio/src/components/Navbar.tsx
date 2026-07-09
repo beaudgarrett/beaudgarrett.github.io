@@ -48,8 +48,8 @@ export default function Navbar() {
     >
       <div className="max-w-6xl mx-auto px-6 flex items-center justify-between">
         <a href="#" className="flex items-baseline gap-2.5 group">
-          <span className="font-mono text-[10px] text-[color:var(--color-ember)] tracking-[0.2em]">BG/</span>
-          <span className="font-display text-lg text-[color:var(--color-text)] tracking-tight group-hover:text-[color:var(--color-ember-bright)] transition-colors">
+          <span className="font-mono text-[10px] text-[color:var(--color-accent)] tracking-[0.2em]">BG/</span>
+          <span className="font-display text-lg text-[color:var(--color-text)] tracking-tight group-hover:text-[color:var(--color-accent-bright)] transition-colors">
             Beau Garrett
           </span>
         </a>
@@ -65,14 +65,14 @@ export default function Navbar() {
                   isActive ? 'text-[color:var(--color-text)]' : 'text-[color:var(--color-text-muted)] hover:text-[color:var(--color-text)]'
                 }`}
               >
-                <span className="font-mono text-[9px] align-super mr-1 text-[color:var(--color-ember)] opacity-70">
+                <span className="font-mono text-[9px] align-super mr-1 text-[color:var(--color-accent)] opacity-70">
                   {link.index}
                 </span>
                 {link.label}
                 {isActive && (
                   <motion.span
                     layoutId="activeNav"
-                    className="absolute left-4 right-4 -bottom-px h-px bg-gradient-to-r from-[color:var(--color-ember)] to-transparent"
+                    className="absolute left-4 right-4 -bottom-px h-px bg-gradient-to-r from-[color:var(--color-accent)] to-transparent"
                     transition={{ type: 'spring', stiffness: 300, damping: 30 }}
                   />
                 )}
@@ -120,7 +120,7 @@ export default function Navbar() {
                       isActive ? 'text-[color:var(--color-text)]' : 'text-[color:var(--color-text-dim)]'
                     }`}
                   >
-                    <span className="font-mono text-[10px] text-[color:var(--color-ember)]">{link.index}</span>
+                    <span className="font-mono text-[10px] text-[color:var(--color-accent)]">{link.index}</span>
                     <span className="font-display text-2xl">{link.label}</span>
                     {i === navLinks.length - 1 && null}
                   </a>

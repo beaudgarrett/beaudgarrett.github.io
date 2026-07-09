@@ -22,7 +22,7 @@ export default function SectionHeading({ index, label, title, accent, align = 'l
         viewport={{ once: true }}
         className={`flex items-center gap-4 mb-7 ${centered ? 'justify-center' : ''}`}
       >
-        <span className="eyebrow text-[color:var(--color-ember)]">
+        <span className="eyebrow text-[color:var(--color-accent)]">
           <TextScramble text={`${index} — ${label}`} duration={1100} />
         </span>
         {!centered && <span className="hairline w-16" />}
@@ -32,7 +32,7 @@ export default function SectionHeading({ index, label, title, accent, align = 'l
         <h2 className="font-display text-5xl sm:text-6xl md:text-7xl lg:text-[5.25rem] leading-[0.92] text-[color:var(--color-text)]">
           {title}
           <br />
-          <em className="text-ember-gradient font-display italic">{accent}</em>
+          <em className="text-accent-gradient font-display italic">{accent}</em>
         </h2>
       </TextReveal>
     </div>
