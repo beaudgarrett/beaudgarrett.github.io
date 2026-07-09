@@ -181,7 +181,6 @@ export default function Hero() {
                   style={{
                     background:
                       'radial-gradient(ellipse 60% 55% at 50% 45%, rgba(148,180,135,0.09) 0%, transparent 70%)',
-                    filter: 'blur(24px)',
                   }}
                 />
                 <div className="ticks relative w-60 sm:w-64 lg:w-72">

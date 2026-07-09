@@ -18,10 +18,10 @@ export default function ParallaxImage({ src, alt, className = '', speed = 0.3, l
   });
 
   const y = useTransform(scrollYProgress, [0, 1], [`-${20 * speed}%`, `${20 * speed}%`]);
-  const scale = useTransform(scrollYProgress, [0, 0.5, 1], [1.15, 1, 1.15]);
-
   const smoothY = useSpring(y, { stiffness: 100, damping: 30 });
-  const smoothScale = useSpring(scale, { stiffness: 100, damping: 30 });
+  // Static overscale keeps edges covered while y drifts — animating scale too
+  // doubles the spring work per image for no visible gain.
+  const scale = 1.12;
 
   return (
     <div ref={ref} className={`overflow-hidden ${className}`}>
@@ -31,7 +31,7 @@ export default function ParallaxImage({ src, alt, className = '', speed = 0.3, l
         loading={loading}
         decoding="async"
         className="w-full h-full object-cover"
-        style={{ y: smoothY, scale: smoothScale }}
+        style={{ y: smoothY, scale }}
       />
     </div>
   );

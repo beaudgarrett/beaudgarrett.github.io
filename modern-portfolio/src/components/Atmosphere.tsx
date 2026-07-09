@@ -42,7 +42,6 @@ export default function Atmosphere() {
         style={{
           background:
             'radial-gradient(circle at 40% 40%, rgba(148, 180, 135, 0.04) 0%, transparent 65%)',
-          filter: 'blur(60px)',
         }}
       />
 
@@ -52,7 +51,6 @@ export default function Atmosphere() {
         style={{
           background:
             'radial-gradient(circle at 55% 45%, rgba(146, 167, 184, 0.035) 0%, transparent 62%)',
-          filter: 'blur(70px)',
         }}
       />
 

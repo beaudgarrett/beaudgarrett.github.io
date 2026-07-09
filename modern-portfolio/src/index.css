@@ -127,38 +127,29 @@ body::before {
   background-clip: text;
 }
 
-/* Slow warm shimmer for the hero surname */
-@keyframes accent-sheen {
-  0%   { background-position: 180% center; }
-  100% { background-position: -80% center; }
-}
-
+/* Hero surname — static gradient; an animated background-position here
+   repaints the largest text on the page every frame. */
 .text-accent-sheen {
-  background: linear-gradient(100deg,
-    #ece5da 0%, #ece5da 38%,
-    #b3d3a4 50%,
-    #ece5da 62%, #ece5da 100%);
-  background-size: 250% auto;
+  background: linear-gradient(105deg, #ece5da 0%, #ece5da 55%, #cfe0c2 78%, #b3d3a4 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
-  animation: accent-sheen 9s ease-in-out infinite;
 }
 
 /* ---------- Surfaces ---------- */
 
 /* Warm veil — the only translucent surface (nav, chips) */
 .veil {
-  background: rgba(12, 14, 11, 0.62);
-  backdrop-filter: blur(20px) saturate(1.15);
-  -webkit-backdrop-filter: blur(20px) saturate(1.15);
+  background: rgba(12, 14, 11, 0.7);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   border: 1px solid var(--color-line-soft);
 }
 
 .veil-strong {
-  background: rgba(10, 12, 9, 0.85);
-  backdrop-filter: blur(28px) saturate(1.2);
-  -webkit-backdrop-filter: blur(28px) saturate(1.2);
+  background: rgba(10, 12, 9, 0.9);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   border: 1px solid var(--color-line-soft);
 }
 
@@ -253,7 +244,6 @@ section { position: relative; }
   html { scroll-behavior: auto; }
   .drift-a, .drift-b,
   .animate-float-soft,
-  .text-accent-sheen,
   .pulse-dot, .pulse-dot-accent,
   .log-line {
     animation: none !important;

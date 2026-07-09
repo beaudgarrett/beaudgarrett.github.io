@@ -95,7 +95,6 @@ export default function Projects() {
         className="absolute top-[16%] left-[-12%] w-[50vw] h-[50vw] max-w-[760px] max-h-[760px] rounded-full pointer-events-none drift-b"
         style={{
           background: 'radial-gradient(circle, rgba(146,167,184,0.035) 0%, transparent 62%)',
-          filter: 'blur(60px)',
         }}
       />
 

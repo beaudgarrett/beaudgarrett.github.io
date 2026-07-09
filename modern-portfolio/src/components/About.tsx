@@ -47,7 +47,6 @@ export default function About() {
         className="absolute top-[10%] right-[-10%] w-[45vw] h-[45vw] max-w-[640px] max-h-[640px] rounded-full pointer-events-none drift-a"
         style={{
           background: 'radial-gradient(circle, rgba(148,180,135,0.035) 0%, transparent 65%)',
-          filter: 'blur(50px)',
         }}
       />
 

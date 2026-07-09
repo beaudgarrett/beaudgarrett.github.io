@@ -53,7 +53,6 @@ export default function Skills() {
         className="absolute top-[20%] right-[-8%] w-[42vw] h-[42vw] max-w-[600px] max-h-[600px] rounded-full pointer-events-none drift-a"
         style={{
           background: 'radial-gradient(circle, rgba(147,173,140,0.03) 0%, transparent 62%)',
-          filter: 'blur(55px)',
         }}
       />
 
