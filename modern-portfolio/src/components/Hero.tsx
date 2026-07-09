@@ -29,27 +29,25 @@ export default function Hero() {
 
   const heroTextY = useTransform(scrollYProgress, [0, 1], [0, 130]);
   const heroOpacity = useTransform(scrollYProgress, [0, 0.75], [1, 0]);
-  const imageY = useTransform(scrollYProgress, [0, 1], [0, 55]);
 
   const smoothTextY = useSpring(heroTextY, { stiffness: 80, damping: 25 });
-  const smoothImageY = useSpring(imageY, { stiffness: 80, damping: 25 });
 
   return (
     <section ref={sectionRef} className="relative min-h-screen flex flex-col overflow-hidden">
-      {/* Horizon light — a thin dawn line low in the hero */}
-      <div className="absolute bottom-[88px] left-0 right-0 pointer-events-none" aria-hidden="true">
+      {/* Horizon light — a thin dawn line low in the hero (desktop only; it collides with the stacked portrait) */}
+      <div className="absolute bottom-[88px] left-0 right-0 pointer-events-none hidden lg:block" aria-hidden="true">
         <div className="h-px bg-gradient-to-r from-transparent via-[rgba(148,180,135,0.35)] to-transparent" />
         <div className="h-24 bg-gradient-to-b from-[rgba(148,180,135,0.03)] to-transparent" />
       </div>
 
       <div className="flex-1 flex items-center">
         <motion.div
-          style={{ y: smoothTextY, opacity: heroOpacity }}
+          style={{ opacity: heroOpacity }}
           className="relative z-10 max-w-6xl mx-auto px-6 pt-32 pb-20 w-full"
         >
           <div className="grid lg:grid-cols-12 gap-12 items-center">
-            {/* Left — typography */}
-            <div className="lg:col-span-8 text-center lg:text-left">
+            {/* Left — typography (drifts gently on scroll; the portrait stays pinned) */}
+            <motion.div style={{ y: smoothTextY }} className="lg:col-span-8 text-center lg:text-left">
               <motion.div
                 initial={{ opacity: 0, y: 14 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -168,7 +166,7 @@ export default function Hero() {
                   </MagneticButton>
                 ))}
               </motion.div>
-            </div>
+            </motion.div>
 
             {/* Right — portrait, framed like an artifact */}
             <motion.div
@@ -177,7 +175,7 @@ export default function Hero() {
               transition={{ duration: 1.2, delay: 0.5, ease: [0.23, 1, 0.32, 1] }}
               className="lg:col-span-4 flex justify-center lg:justify-end"
             >
-              <motion.div style={{ y: smoothImageY }} className="relative animate-float-soft">
+              <div className="relative">
                 <div
                   className="absolute -inset-8 pointer-events-none"
                   style={{
@@ -202,14 +200,14 @@ export default function Hero() {
                     <div className="absolute inset-0 bg-gradient-to-t from-[rgba(6,7,6,0.55)] via-transparent to-transparent" />
                     <div className="absolute inset-0 bg-[rgba(148,180,135,0.05)] mix-blend-overlay" />
                   </div>
-                  <div className="flex items-center justify-between border border-t-0 border-[color:var(--color-line)] px-3.5 py-2.5">
-                    <span className="font-mono text-[9px] uppercase tracking-[0.24em] text-[color:var(--color-text-muted)]">
+                  <div className="flex items-center justify-between gap-3 border border-t-0 border-[color:var(--color-line)] bg-[color:var(--color-bg)] px-3.5 py-2.5">
+                    <span className="font-mono text-[9px] uppercase tracking-[0.24em] text-[color:var(--color-text-muted)] whitespace-nowrap">
                       B.S. Computer Science &amp; AI
                     </span>
-                    <span className="font-mono text-[9px] text-[color:var(--color-accent)]">BG–01</span>
+                    <span className="font-mono text-[9px] text-[color:var(--color-accent)] hidden lg:block">BG–01</span>
                   </div>
                 </div>
-              </motion.div>
+              </div>
             </motion.div>
           </div>
         </motion.div>
