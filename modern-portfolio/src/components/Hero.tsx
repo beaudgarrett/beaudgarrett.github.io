@@ -10,7 +10,6 @@ const tickerTerms = [
   'autonomous execution',
   'verifier loops',
   'repair passes',
-  'hot logs',
   'execution traces',
   'terminal workflows',
   'benchmark runs',
