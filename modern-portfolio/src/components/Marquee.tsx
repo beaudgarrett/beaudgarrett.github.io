@@ -12,9 +12,10 @@ export default function Marquee({ children, speed = 30, direction = 'left', clas
   return (
     <div className={`overflow-hidden ${className}`}>
       <div
-        className={`flex w-max ${pauseOnHover ? 'hover:[animation-play-state:paused]' : ''}`}
+        className={`marquee-track flex w-max ${pauseOnHover ? 'hover:[animation-play-state:paused]' : ''}`}
         style={{
           animation: `marquee-${direction} ${speed}s linear infinite`,
+          ['--marquee-duration' as string]: `${speed}s`,
         }}
       >
         <div className="flex shrink-0">{children}</div>

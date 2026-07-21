@@ -254,4 +254,10 @@ section { position: relative; }
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
   }
+  /* The system ticker is core to the design — keep it scrolling even when the OS
+     requests reduced motion (Windows "Animation effects" off triggers this). */
+  .marquee-track {
+    animation-duration: var(--marquee-duration, 30s) !important;
+    animation-iteration-count: infinite !important;
+  }
 }

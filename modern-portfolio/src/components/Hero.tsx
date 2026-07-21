@@ -1,5 +1,4 @@
-import { motion, useScroll, useTransform, useSpring } from 'motion/react';
-import { useRef } from 'react';
+import { motion } from 'motion/react';
 import { Mail, FileText, ArrowDown } from 'lucide-react';
 import { GithubIcon, LinkedinIcon } from './Icons';
 import MagneticButton from './MagneticButton';
@@ -21,33 +20,19 @@ const tickerTerms = [
 ];
 
 export default function Hero() {
-  const sectionRef = useRef<HTMLElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ['start start', 'end start'],
-  });
-
-  const heroTextY = useTransform(scrollYProgress, [0, 1], [0, 130]);
-  const heroOpacity = useTransform(scrollYProgress, [0, 0.75], [1, 0]);
-
-  const smoothTextY = useSpring(heroTextY, { stiffness: 80, damping: 25 });
-
   return (
-    <section ref={sectionRef} className="relative min-h-screen flex flex-col overflow-hidden">
-      {/* Horizon light — a thin dawn line low in the hero (desktop only; it collides with the stacked portrait) */}
-      <div className="absolute bottom-[88px] left-0 right-0 pointer-events-none hidden lg:block" aria-hidden="true">
+    <section className="relative min-h-[100dvh] flex flex-col overflow-hidden">
+      {/* Horizon light sits below the hero actions and leads into the ticker. */}
+      <div className="absolute bottom-0 left-0 right-0 pointer-events-none hidden lg:block" aria-hidden="true">
         <div className="h-px bg-gradient-to-r from-transparent via-[rgba(148,180,135,0.35)] to-transparent" />
         <div className="h-24 bg-gradient-to-b from-[rgba(148,180,135,0.03)] to-transparent" />
       </div>
 
       <div className="flex-1 flex items-center">
-        <motion.div
-          style={{ opacity: heroOpacity }}
-          className="relative z-10 max-w-6xl mx-auto px-6 pt-32 pb-20 w-full"
-        >
+        <div className="relative z-10 max-w-6xl mx-auto px-6 pt-24 pb-12 w-full">
           <div className="grid lg:grid-cols-12 gap-12 items-center">
-            {/* Left — typography (drifts gently on scroll; the portrait stays pinned) */}
-            <motion.div style={{ y: smoothTextY }} className="lg:col-span-8 text-center lg:text-left">
+            {/* Left — typography */}
+            <div className="lg:col-span-8 text-center lg:text-left">
               <motion.div
                 initial={{ opacity: 0, y: 14 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -166,7 +151,7 @@ export default function Hero() {
                   </MagneticButton>
                 ))}
               </motion.div>
-            </motion.div>
+            </div>
 
             {/* Right — portrait, framed like an artifact */}
             <motion.div
@@ -209,7 +194,7 @@ export default function Hero() {
               </div>
             </motion.div>
           </div>
-        </motion.div>
+        </div>
       </div>
 
       {/* Bottom strip — system ticker */}
