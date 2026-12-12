@@ -47,18 +47,14 @@ test.beforeEach(async ({ page }) => {
   await page.goto('/');
 });
 
-test('lists all seven projects, in order, and the index links to each', async ({ page }) => {
+test('lists all seven projects, in order', async ({ page }) => {
   const entries = page.locator('#work > article');
   await expect(entries).toHaveCount(PROJECTS.length);
   for (const [i, [id, name]] of PROJECTS.entries()) {
     await expect(entries.nth(i)).toHaveAttribute('id', id);
     expect((await entries.nth(i).locator('h3').innerText()).replace(/\s+/g, ' ')).toBe(name);
-    await expect(page.locator('.toc-list a').nth(i)).toHaveAttribute('href', `#${id}`);
   }
   await expect(page.locator('#blindside h3')).toHaveAccessibleName('Blindside: Siege Strategy');
-
-  await page.locator('.toc-list a[href="#echo-runner"]').click();
-  await expect(page.locator('#echo-runner h3')).toBeInViewport();
 });
 
 test('open-source projects link to their code; the rest have no made-up links', async ({ page }) => {
@@ -187,12 +183,12 @@ test('screenshots are served intact and drawn uncropped', async ({ page, request
   }
 });
 
-test('opens on Who I am, then the index, and leaves the school to the résumé', async ({ page }) => {
+test('opens on Who I am, goes straight to the projects, and leaves the school to the résumé', async ({ page }) => {
   await expect(page.locator('main > :first-child')).toHaveAttribute('id', 'about');
   await expect(page.locator('#about h2')).toHaveText('Who I am');
   await expect(page.locator('#about h2')).toBeInViewport();
-  await expect(page.locator('main > :nth-child(2)')).toHaveClass('intro');
-  await expect(page.locator('.intro h2')).toHaveText('Index');
+  await expect(page.locator('main > :nth-child(2)')).toHaveAttribute('id', 'work');
+  await expect(page.getByRole('heading', { name: 'Index' })).toHaveCount(0);
   expect(await page.content()).not.toMatch(/Clemson|Building intelligent systems/i);
 });
 

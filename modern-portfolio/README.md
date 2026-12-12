@@ -7,13 +7,13 @@ CSS and TypeScript, bundled with Vite. No framework and no runtime dependencies.
 
 | Page | Source | What it is |
 | --- | --- | --- |
-| `/` | `index.html`, `src/main.ts` | The whole site on one scrolling page: about, project index, seven projects, capability map, résumé, contact. |
+| `/` | `index.html`, `src/main.ts` | The whole site on one scrolling page: about, seven projects, capability map, résumé, contact. |
 | `/about/` | `about/index.html` | Forwards old links to `/#about`. |
 | `/404.html` | `404.html` | Not-found page served by GitHub Pages. |
 
 All content is written directly in `index.html`. To add or edit a project, copy
-one of the `<article class="entry">` blocks in the `#work` section, update the
-`0N / 07` counters, and add a matching row to the index list at the top.
+one of the `<article class="entry">` blocks in the `#work` section and update
+the `0N / 07` counters.
 Screenshots go in `public/images/` (or `public/assets/` for the two supplied
 game images); set the image's `width`, `height` and `--ar` to its pixel size so
 the page reserves the right space before it loads.

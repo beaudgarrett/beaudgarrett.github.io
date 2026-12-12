@@ -225,46 +225,6 @@ figcaption {
   text-align: center;
 }
 
-/* ---------- Intro ---------- */
-
-.intro {
-  display: grid;
-  grid-template-columns: calc(487 * var(--u)) minmax(0, 1fr);
-  column-gap: calc(43 * var(--u));
-  align-items: start;
-  margin-inline: var(--gutter);
-  padding: calc(80.5 * var(--u)) 0 calc(96 * var(--u));
-  border-top: 1px solid var(--rule);
-}
-
-.toc-list {
-  border-top: 1px solid var(--rule);
-}
-
-.toc-list a {
-  display: grid;
-  grid-template-columns: calc(64 * var(--u)) minmax(0, 1fr) auto;
-  align-items: baseline;
-  column-gap: calc(8 * var(--u));
-  padding: calc(17 * var(--u)) 0 calc(16 * var(--u));
-  border-bottom: 1px solid var(--rule);
-}
-
-.toc-no,
-.toc-kind {
-  font: calc(14 * var(--u)) / calc(20 * var(--u)) var(--mono);
-  text-transform: uppercase;
-}
-
-.toc-name {
-  font: calc(34 * var(--u)) / calc(40 * var(--u)) var(--serif);
-}
-
-.toc-list a:hover,
-.toc-list a:focus-visible {
-  color: var(--jade);
-}
-
 /* ---------- Work: one entry per project ---------- */
 
 .entry {
@@ -583,30 +543,6 @@ main > :first-child {
 
   .release a {
     overflow-wrap: anywhere;
-  }
-
-  .intro {
-    display: block;
-    padding: 26px 0 44px;
-  }
-
-  .toc-list {
-    margin-top: 12px;
-  }
-
-  .toc-list a {
-    grid-template-columns: 34px minmax(0, 1fr) auto;
-    padding: 12px 0 11px;
-  }
-
-  .toc-no,
-  .toc-kind {
-    font-size: 12px;
-  }
-
-  .toc-name {
-    font-size: 19px;
-    line-height: 24px;
   }
 
   .entry,
