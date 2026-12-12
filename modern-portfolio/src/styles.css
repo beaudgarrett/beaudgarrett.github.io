@@ -232,7 +232,9 @@ figcaption {
   grid-template-columns: calc(487 * var(--u)) minmax(0, 1fr);
   column-gap: calc(43 * var(--u));
   align-items: start;
-  padding: calc(80.5 * var(--u)) var(--gutter) calc(96 * var(--u));
+  margin-inline: var(--gutter);
+  padding: calc(80.5 * var(--u)) 0 calc(96 * var(--u));
+  border-top: 1px solid var(--rule);
 }
 
 .toc-list {
@@ -295,6 +297,10 @@ figcaption {
 .entry-body {
   margin-top: calc(30 * var(--u));
   font: 400 calc(21 * var(--u)) / 1.42 var(--serif);
+}
+
+.entry-body + .entry-body {
+  margin-top: calc(14 * var(--u));
 }
 
 .entry-meta {
@@ -403,6 +409,11 @@ figcaption {
   margin-inline: var(--gutter);
   padding: calc(80.5 * var(--u)) 0 calc(96 * var(--u));
   border-top: 1px solid var(--rule);
+}
+
+/* The masthead already draws a rule above whichever section comes first. */
+main > :first-child {
+  border-top: 0;
 }
 
 .spread-body {
@@ -576,7 +587,7 @@ figcaption {
 
   .intro {
     display: block;
-    padding: 26px 18px 44px;
+    padding: 26px 0 44px;
   }
 
   .toc-list {
@@ -644,7 +655,28 @@ figcaption {
   }
 
   .entry-pin .entry-figure {
+    order: 1;
     margin-top: 18px;
+  }
+
+  /* Bultron's description sits under the diagram here, so the title and the
+     diagram still share one screen while the layers separate. */
+  .entry-pin {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .entry-pin .entry-text {
+    display: contents;
+  }
+
+  .entry-pin .entry-body {
+    order: 2;
+  }
+
+  .entry-pin .entry-body:first-of-type {
+    margin-top: 28px;
   }
 
   @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
