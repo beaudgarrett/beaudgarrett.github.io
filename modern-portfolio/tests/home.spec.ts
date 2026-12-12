@@ -186,8 +186,11 @@ test('screenshots are served intact and drawn uncropped', async ({ page, request
   }
 });
 
-test('opens on the index alone and leaves the school to the résumé', async ({ page }) => {
-  await expect(page.locator('main > :first-child')).toHaveClass('intro');
+test('opens on Who I am, then the index, and leaves the school to the résumé', async ({ page }) => {
+  await expect(page.locator('main > :first-child')).toHaveAttribute('id', 'about');
+  await expect(page.locator('#about h2')).toHaveText('Who I am');
+  await expect(page.locator('#about h2')).toBeInViewport();
+  await expect(page.locator('main > :nth-child(2)')).toHaveClass('intro');
   await expect(page.locator('.intro h2')).toHaveText('Index');
   expect(await page.content()).not.toMatch(/Clemson|Building intelligent systems/i);
 });

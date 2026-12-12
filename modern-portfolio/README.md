@@ -7,7 +7,7 @@ CSS and TypeScript, bundled with Vite. No framework and no runtime dependencies.
 
 | Page | Source | What it is |
 | --- | --- | --- |
-| `/` | `index.html`, `src/main.ts` | The whole site on one scrolling page: project index, seven projects, capability map, about, résumé, contact. |
+| `/` | `index.html`, `src/main.ts` | The whole site on one scrolling page: about, project index, seven projects, capability map, résumé, contact. |
 | `/about/` | `about/index.html` | Forwards old links to `/#about`. |
 | `/404.html` | `404.html` | Not-found page served by GitHub Pages. |
 

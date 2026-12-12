@@ -232,7 +232,9 @@ figcaption {
   grid-template-columns: calc(487 * var(--u)) minmax(0, 1fr);
   column-gap: calc(43 * var(--u));
   align-items: start;
-  padding: calc(80.5 * var(--u)) var(--gutter) calc(96 * var(--u));
+  margin-inline: var(--gutter);
+  padding: calc(80.5 * var(--u)) 0 calc(96 * var(--u));
+  border-top: 1px solid var(--rule);
 }
 
 .toc-list {
@@ -403,6 +405,11 @@ figcaption {
   margin-inline: var(--gutter);
   padding: calc(80.5 * var(--u)) 0 calc(96 * var(--u));
   border-top: 1px solid var(--rule);
+}
+
+/* The masthead already draws a rule above whichever section comes first. */
+main > :first-child {
+  border-top: 0;
 }
 
 .spread-body {
@@ -576,7 +583,7 @@ figcaption {
 
   .intro {
     display: block;
-    padding: 26px 18px 44px;
+    padding: 26px 0 44px;
   }
 
   .toc-list {
