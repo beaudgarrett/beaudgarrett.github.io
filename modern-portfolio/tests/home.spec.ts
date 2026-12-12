@@ -203,3 +203,11 @@ test('the page uses no em or en dashes', async ({ page }) => {
     expect(await response.text()).not.toMatch(/[\u2013\u2014]/);
   }
 });
+
+test('Bultron is described in the owner’s words', async ({ page }) => {
+  const body = page.locator('#bultron .entry-body');
+  await expect(body).toHaveCount(2);
+  await expect(body.first()).toContainText('Bultron is an independent AI research system I built');
+  await expect(body.first()).toContainText('Mac Studio with 96 GB of unified memory');
+  await expect(body.last()).toContainText('test that lead before reporting its findings.');
+});

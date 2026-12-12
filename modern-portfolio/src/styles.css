@@ -299,6 +299,10 @@ figcaption {
   font: 400 calc(21 * var(--u)) / 1.42 var(--serif);
 }
 
+.entry-body + .entry-body {
+  margin-top: calc(14 * var(--u));
+}
+
 .entry-meta {
   display: flex;
   flex-wrap: wrap;
@@ -651,7 +655,28 @@ main > :first-child {
   }
 
   .entry-pin .entry-figure {
+    order: 1;
     margin-top: 18px;
+  }
+
+  /* Bultron's description sits under the diagram here, so the title and the
+     diagram still share one screen while the layers separate. */
+  .entry-pin {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .entry-pin .entry-text {
+    display: contents;
+  }
+
+  .entry-pin .entry-body {
+    order: 2;
+  }
+
+  .entry-pin .entry-body:first-of-type {
+    margin-top: 28px;
   }
 
   @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {

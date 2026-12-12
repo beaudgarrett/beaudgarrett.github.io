@@ -29,9 +29,17 @@ test('the horror title breaks after “Is”', async ({ page }) => {
 
 test('the pinned Bultron entry fits on screen', async ({ page, viewport }) => {
   await page.goto('/');
-  const { pin, masthead } = await page.evaluate(() => ({
-    pin: document.querySelector<HTMLElement>('.entry-pin')!.offsetHeight,
-    masthead: document.querySelector<HTMLElement>('.masthead')!.offsetHeight,
-  }));
-  expect(pin + masthead).toBeLessThanOrEqual(viewport!.height);
+  // On a phone the description sits under the diagram, so what has to fit is
+  // everything down to the diagram's caption.
+  const { pin, toFigure, masthead } = await page.evaluate(() => {
+    const pinEl = document.querySelector<HTMLElement>('.entry-pin')!;
+    const figure = pinEl.querySelector<HTMLElement>('.entry-figure')!;
+    return {
+      pin: pinEl.offsetHeight,
+      toFigure: figure.getBoundingClientRect().bottom - pinEl.getBoundingClientRect().top,
+      masthead: document.querySelector<HTMLElement>('.masthead')!.offsetHeight,
+    };
+  });
+  const height = viewport!.width > 900 ? pin : toFigure;
+  expect(height + masthead).toBeLessThanOrEqual(viewport!.height);
 });
