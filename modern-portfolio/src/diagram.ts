@@ -2,8 +2,9 @@
  * Bultron — conceptual layer diagram.
  *
  * The markup is generated once at build time (see vite.config.ts) and inlined
- * into index.html, so the diagram is present without JavaScript. The browser
- * only moves the five layer groups when the range input changes.
+ * into index.html, so the diagram is present without JavaScript. Layer positions
+ * come from the CSS variable `--t` on the <svg>, which main.ts updates as the
+ * page scrolls.
  *
  * The drawing is conceptual: five software layers, top to bottom. It does not
  * depict hardware or any real implementation detail.
@@ -17,20 +18,18 @@ export const LAYERS = [
   'Local inference',
 ] as const;
 
-/** Slider default, 0–100. */
+/** Fully exploded separation, 0–100: the static drawing and the end of the scroll. */
 export const DEFAULT_SEPARATION = 93;
 
 const JADE = '#007657';
 const PAPER = '#faf6ee';
 
-/** Vertical translation of layer `i` (0 = top) for separation `t` in 0–1. */
+/**
+ * Vertical translation of layer `i` (0 = top) for separation `t` in 0–1.
+ * The same formula is written in CSS on `.layer` (styles.css); keep them equal.
+ */
 export function layerOffset(i: number, t: number): number {
   return 420 + (i - 2) * (18 + 112 * t);
-}
-
-/** Labels fade out as the layers close up and the text would collide. */
-export function labelOpacity(t: number): number {
-  return Math.min(1, t * 4);
 }
 
 const n = (v: number) => String(Math.round(v * 10) / 10);
@@ -95,9 +94,11 @@ function surface(i: number): string {
   return ink;
 }
 
-function layer(i: number, t: number): string {
+function layer(i: number): string {
   return (
-    `<g class="layer" data-layer="${i}" transform="translate(0 ${n(layerOffset(i, t))})">` +
+    // `--i` is the layer's distance from the middle one; styles.css turns it
+    // and the diagram's `--t` into the vertical offset (see layerOffset).
+    `<g class="layer" data-layer="${i}" style="--i:${i - 2}">` +
     // Slab edges.
     `<path d="M40 0v12l330 125 210-150v-12" fill="#8a8880" stroke="#171714"/>` +
     `<path d="M370 125v12l210-150v-12" fill="#44443d"/>` +
@@ -107,7 +108,7 @@ function layer(i: number, t: number): string {
     surface(i) +
     `</g>` +
     // Jade leader and label.
-    `<g class="layer-label" fill="${JADE}" style="opacity:${n(labelOpacity(t))}">` +
+    `<g class="layer-label" fill="${JADE}">` +
     `<circle cx="531" cy="19" r="5"/>` +
     `<path d="M531 19l60-47h22" fill="none" stroke="${JADE}" stroke-width="1.5"/>` +
     `<text x="622" y="-22">${LAYERS[i]}</text>` +
@@ -117,10 +118,9 @@ function layer(i: number, t: number): string {
 }
 
 /** Inner markup of the diagram <svg>, viewBox 840 × 820 units. */
-export function diagramMarkup(separation = DEFAULT_SEPARATION): string {
-  const t = separation / 100;
+export function diagramMarkup(): string {
   const guides =
     '<path class="guides" fill="none" stroke="#999" stroke-dasharray="4 5" d="M40 170V680M580 145V650M370 275V780M250 15V630"/>';
   // Painted bottom layer first so upper layers overlap lower ones.
-  return guides + [4, 3, 2, 1, 0].map((i) => layer(i, t)).join('');
+  return guides + [4, 3, 2, 1, 0].map((i) => layer(i)).join('');
 }

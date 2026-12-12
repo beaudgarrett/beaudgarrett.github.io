@@ -6,7 +6,7 @@
     <title>Beau Garrett — AI &amp; Software Engineering</title>
     <meta
       name="description"
-      content="Beau Garrett — AI and software engineering. Selected software: Bultron, a local AI research agent. Independent games: Blindside: Siege Strategy and The Line Is Still Open."
+      content="Beau Garrett — AI and software engineering. Projects: Bultron, Frankr, CelestiML, gAIn, Blindside: Siege Strategy, The Line Is Still Open and Echo Runner."
     />
     <meta name="theme-color" content="#F5F0E9" />
     <link rel="canonical" href="https://beaudgarrett.github.io/" />
@@ -16,7 +16,7 @@
     <meta property="og:title" content="Beau Garrett — AI &amp; Software Engineering" />
     <meta
       property="og:description"
-      content="Selected software and independent games: Bultron, Blindside: Siege Strategy and The Line Is Still Open."
+      content="Building intelligent systems at the intersection of AI, software engineering, and automation. Software, open-source projects and independent games."
     />
     <meta property="og:url" content="https://beaudgarrett.github.io/" />
     <meta property="og:image" content="https://beaudgarrett.github.io/og.png" />
@@ -24,130 +24,348 @@
     <meta property="og:image:height" content="630" />
     <meta
       property="og:image:alt"
-      content="Beau Garrett's portfolio index: Bultron, Blindside and The Line Is Still Open beside a layered diagram."
+      content="Beau Garrett — building intelligent systems at the intersection of AI, software engineering, and automation — beside an index of seven projects."
     />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="stylesheet" href="/src/styles.css" />
     <script type="module" src="/src/main.ts"></script>
   </head>
-  <body class="home">
-    <a class="skip-link" href="#projects">Skip to projects</a>
+  <body class="home" id="top">
+    <a class="skip-link" href="#work">Skip to projects</a>
     <div class="page">
       <header class="masthead">
         <h1 class="brand"><a href="/" aria-current="page">BG/ Beau Garrett</a></h1>
         <p class="tagline">AI &amp; Software Engineering</p>
         <nav class="nav" aria-label="Primary">
-          <a href="/about/">About</a>
+          <a href="#work">Work</a>
+          <a href="#about">About</a>
+          <a class="nav-wide" href="#contact">Contact</a>
           <a href="/resume.pdf">Résumé</a>
         </nav>
       </header>
 
-      <main class="index-layout">
-        <div class="index" id="projects">
-          <section aria-labelledby="h-software">
-            <h2 class="kicker" id="h-software">Selected software</h2>
-            <div class="project">
-              <h3 class="title">
-                <button
-                  class="title-button"
-                  type="button"
-                  data-project="bultron"
-                  aria-pressed="true"
-                  aria-controls="stage"
-                  aria-describedby="d-bultron"
-                >
-                  <span class="keep">Bultron<svg class="arrow" viewBox="0 0 41 41" aria-hidden="true" focusable="false"><path d="M3 3H38V38M38 3L3 38" /></svg></span>
-                </button>
-              </h3>
-              <p class="desc" id="d-bultron">A local AI research agent</p>
-            </div>
-          </section>
+      <main>
+        <section class="intro" aria-labelledby="h-intro">
+          <div class="intro-lead">
+            <p class="kicker">Computer Science &amp; AI · Clemson University</p>
+            <p class="statement" id="h-intro">
+              Building intelligent systems at the intersection of AI, software engineering, and
+              automation.
+            </p>
+            <ul class="roles" aria-label="Disciplines">
+              <li>AI Engineering</li>
+              <li>Agentic Systems</li>
+              <li>Data Engineering</li>
+              <li>Software</li>
+            </ul>
+          </div>
+          <nav class="toc" aria-labelledby="h-toc">
+            <h2 class="kicker" id="h-toc">Index</h2>
+            <ol class="toc-list">
+              <li>
+                <a href="#bultron">
+                  <span class="toc-no">01</span>
+                  <span class="toc-name">Bultron</span>
+                  <span class="toc-kind">Software</span>
+                </a>
+              </li>
+              <li>
+                <a href="#frankr">
+                  <span class="toc-no">02</span>
+                  <span class="toc-name">Frankr</span>
+                  <span class="toc-kind">Software</span>
+                </a>
+              </li>
+              <li>
+                <a href="#celestiml">
+                  <span class="toc-no">03</span>
+                  <span class="toc-name">CelestiML</span>
+                  <span class="toc-kind">Software</span>
+                </a>
+              </li>
+              <li>
+                <a href="#gain">
+                  <span class="toc-no">04</span>
+                  <span class="toc-name">gAIn</span>
+                  <span class="toc-kind">Software</span>
+                </a>
+              </li>
+              <li>
+                <a href="#blindside">
+                  <span class="toc-no">05</span>
+                  <span class="toc-name">Blindside: Siege Strategy</span>
+                  <span class="toc-kind">Game</span>
+                </a>
+              </li>
+              <li>
+                <a href="#the-line-is-still-open">
+                  <span class="toc-no">06</span>
+                  <span class="toc-name">The Line Is Still Open</span>
+                  <span class="toc-kind">Game</span>
+                </a>
+              </li>
+              <li>
+                <a href="#echo-runner">
+                  <span class="toc-no">07</span>
+                  <span class="toc-name">Echo Runner</span>
+                  <span class="toc-kind">Game</span>
+                </a>
+              </li>
+            </ol>
+          </nav>
+        </section>
 
-          <hr class="rule" />
-
-          <section aria-labelledby="h-games">
-            <h2 class="kicker" id="h-games">Independent Games</h2>
-            <div class="project">
-              <h3 class="title">
-                <button
-                  class="title-button"
-                  type="button"
-                  data-project="blindside"
-                  aria-label="Blindside: Siege Strategy"
-                  aria-pressed="false"
-                  aria-controls="stage"
-                  aria-describedby="d-blindside r-blindside"
-                >
-                  <span class="keep">Blindside<svg class="arrow" viewBox="0 0 41 41" aria-hidden="true" focusable="false"><path d="M3 3H38V38M38 3L3 38" /></svg></span>
-                </button>
-              </h3>
-              <p class="desc" id="d-blindside">Siege Strategy · iOS</p>
-              <p class="release" id="r-blindside">Coming soon to the Apple App Store</p>
-            </div>
-            <div class="project">
-              <h3 class="title">
-                <button
-                  class="title-button"
-                  type="button"
-                  data-project="line"
-                  aria-pressed="false"
-                  aria-controls="stage"
-                  aria-describedby="d-line r-line"
-                >
-                  The Line Is<br /><span class="keep">Still Open<svg class="arrow" viewBox="0 0 41 41" aria-hidden="true" focusable="false"><path d="M3 3H38V38M38 3L3 38" /></svg></span>
-                </button>
-              </h3>
-              <p class="desc" id="d-line">Story-driven horror game</p>
-              <p class="release" id="r-line">Coming soon to Steam</p>
-            </div>
-          </section>
-        </div>
-
-        <div class="stage" id="stage" role="region" aria-label="Selected project preview">
-          <figure class="panel panel-diagram is-active" data-panel="bultron">
-            <svg
-              class="diagram"
-              viewBox="-6 0 832 820"
-              role="img"
-              aria-label="Conceptual diagram of Bultron as five stacked software layers. From top to bottom: Research loop, Verification, Memory, Model weights, Local inference."
-            ><!--diagram--></svg>
-            <div class="separation">
-              <span class="separation-end" aria-hidden="true">Assembled</span>
-              <input
-                class="range"
-                id="separation"
-                type="range"
-                min="0"
-                max="100"
-                step="1"
-                value="%DEFAULT_SEPARATION%"
-                aria-label="Layer separation, from assembled to exploded"
-              />
-              <span class="separation-end" aria-hidden="true">Exploded</span>
-            </div>
+        <section class="work" id="work" aria-label="Projects">
+        <article class="entry-diagram" id="bultron">
+          <div class="entry entry-pin">
+          <div class="entry-text">
+            <p class="entry-head"><span class="kicker">Selected software</span><span class="entry-no">01 / 07</span></p>
+            <h3 class="title">Bultron</h3>
+            <p class="desc">A local AI research agent</p>
+            <p class="release scroll-hint" aria-hidden="true">Scroll to separate the layers</p>
+          </div>
+            <figure class="entry-figure">
+              <svg
+                class="diagram"
+                viewBox="-6 0 832 820"
+                role="img"
+                aria-label="Conceptual diagram of Bultron as five stacked software layers. From top to bottom: Research loop, Verification, Memory, Model weights, Local inference."
+              ><!--diagram--></svg>
+              <figcaption>Bultron &nbsp;/&nbsp; Conceptual layers</figcaption>
+            </figure>
+          </div>
+          <div class="scroll-spacer" aria-hidden="true"></div>
+        </article>
+        <article class="entry" id="frankr">
+          <div class="entry-text">
+            <p class="entry-head"><span class="kicker">Selected software</span><span class="entry-no">02 / 07</span></p>
+            <h3 class="title">Frankr</h3>
+            <p class="desc">Agentic coding harness / AI execution framework</p>
+            <p class="entry-body">Frankr is an agentic coding harness designed for serious autonomous software execution. It coordinates terminal workflows, task planning, verifier-driven repair loops, hot logs, execution traces, and benchmark-focused coding agents inside a command-center interface. Built to push agent reliability, debugging depth, and end-to-end task completion beyond a normal chatbot or simple coding assistant.</p>
+            <ul class="entry-meta" aria-label="Capabilities"><li>Terminal Workflows</li><li>Task Planning</li><li>Verifier Loops</li><li>Repair Passes</li><li>Hot Logs</li><li>Execution Traces</li><li>Benchmark Agents</li><li>Approval Gates</li></ul>
+            <p class="release">Coming soon</p>
+          </div>
+          <figure class="entry-figure">
+            <img src="/images/frankr.webp" width="1919" height="1029" style="--ar: 1919 / 1029" loading="lazy" decoding="async" alt="Frankr’s command-center interface: a sidebar with Workspace, Skills, Memory, Automations and Analytics, and a prompt panel reading “Ready when you are” over a mountain landscape at dawn." />
+            <figcaption>Frankr &nbsp;/&nbsp; Command center</figcaption>
           </figure>
-
-          <figure class="panel panel-portrait" data-panel="blindside">
-            <img
-              src="/assets/blindside.webp"
-              width="707"
-              height="1536"
-              alt="Blindside gameplay on a phone: a tiled island fortress above a lava sea with defensive towers along one edge, the message “Your island held 10 of 10 attacks”, a Deploy button and the Emberfall arena banner."
-            />
+        </article>
+        <article class="entry" id="celestiml">
+          <div class="entry-text">
+            <p class="entry-head"><span class="kicker">Selected software</span><span class="entry-no">03 / 07</span></p>
+            <h3 class="title"><a class="title-link" href="https://github.com/beaudgarrett/celestiml" rel="noopener" aria-label="CelestiML — source code on GitHub"><span class="keep">CelestiML<svg class="arrow" viewBox="0 0 41 41" aria-hidden="true" focusable="false"><path d="M3 3H38V38M38 3L3 38" /></svg></span></a></h3>
+            <p class="desc">Neural Celestial Explorer</p>
+            <p class="entry-body">Interactive 3D astronomy platform with ML-based orbit prediction and planetary alignment rarity scoring.</p>
+            <ul class="entry-meta" aria-label="Built with"><li>TypeScript</li><li>React</li><li>Three.js</li><li>Python</li></ul>
+            <p class="release">Open source<br /><a href="https://github.com/beaudgarrett/celestiml" rel="noopener">github.com/beaudgarrett/celestiml</a></p>
+          </div>
+          <figure class="entry-figure">
+            <img src="/images/celestiml.webp" width="920" height="543" style="--ar: 920 / 543" loading="lazy" decoding="async" alt="CelestiML showing planets on their orbits around the sun, beside panels for date, time scrubbing, data source, rarity analysis and alignments." />
+            <figcaption>CelestiML &nbsp;/&nbsp; 3D visualization</figcaption>
+          </figure>
+        </article>
+        <article class="entry" id="gain">
+          <div class="entry-text">
+            <p class="entry-head"><span class="kicker">Selected software</span><span class="entry-no">04 / 07</span></p>
+            <h3 class="title"><a class="title-link" href="https://github.com/beaudgarrett/gAIn" rel="noopener" aria-label="gAIn — source code on GitHub"><span class="keep">gAIn<svg class="arrow" viewBox="0 0 41 41" aria-hidden="true" focusable="false"><path d="M3 3H38V38M38 3L3 38" /></svg></span></a></h3>
+            <p class="desc">ML Hypertrophy Predictor</p>
+            <p class="entry-body">Machine learning system that analyzes training variables to predict hypertrophy outcomes and recommend personalized progression strategies.</p>
+            <ul class="entry-meta" aria-label="Built with"><li>Python</li><li>scikit-learn</li><li>Pandas</li></ul>
+            <p class="release">Open source<br /><a href="https://github.com/beaudgarrett/gAIn" rel="noopener">github.com/beaudgarrett/gAIn</a></p>
+          </div>
+          <figure class="entry-figure">
+            <img src="/images/gain.webp" width="920" height="974" style="--ar: 920 / 974" loading="lazy" decoding="async" alt="gAIn dashboard with a feature-importance bar chart, a prediction scatter plot and a panel of optimization insights." />
+            <figcaption>gAIn &nbsp;/&nbsp; Predictive modeling</figcaption>
+          </figure>
+        </article>
+        <article class="entry" id="blindside">
+          <div class="entry-text">
+            <p class="entry-head"><span class="kicker">Independent Games</span><span class="entry-no">05 / 07</span></p>
+            <h3 class="title" aria-label="Blindside: Siege Strategy">Blindside</h3>
+            <p class="desc">Siege Strategy · iOS</p>
+            <p class="release">Coming soon to the Apple App Store</p>
+          </div>
+          <figure class="entry-figure is-portrait">
+            <img src="/assets/blindside.webp" width="707" height="1536" style="--ar: 707 / 1536" loading="lazy" decoding="async" alt="Blindside gameplay on a phone: a tiled island fortress above a lava sea with defensive towers along one edge, the message “Your island held 10 of 10 attacks”, a Deploy button and the Emberfall arena banner." />
             <figcaption>Blindside: Siege Strategy &nbsp;/&nbsp; Gameplay</figcaption>
           </figure>
-
-          <figure class="panel panel-landscape" data-panel="line">
-            <img
-              src="/assets/dispatch.jpeg"
-              width="1320"
-              height="715"
-              alt="Title screen of The Line Is Still Open: a dark emergency dispatch desk lit by call-taking monitors and a phone console, with the menu New Game, Controls, Audio / Settings."
-            />
+        </article>
+        <article class="entry" id="the-line-is-still-open">
+          <div class="entry-text">
+            <p class="entry-head"><span class="kicker">Independent Games</span><span class="entry-no">06 / 07</span></p>
+            <h3 class="title">The Line Is<br />Still Open</h3>
+            <p class="desc">Story-driven horror game</p>
+            <p class="release">Coming soon to Steam</p>
+          </div>
+          <figure class="entry-figure">
+            <img src="/assets/dispatch.jpeg" width="1320" height="715" style="--ar: 1320 / 715" loading="lazy" decoding="async" alt="Title screen of The Line Is Still Open: a dark emergency dispatch desk lit by call-taking monitors and a phone console, with the menu New Game, Controls, Audio / Settings." />
             <figcaption>The Line Is Still Open &nbsp;/&nbsp; Title screen</figcaption>
           </figure>
-        </div>
+        </article>
+        <article class="entry" id="echo-runner">
+          <div class="entry-text">
+            <p class="entry-head"><span class="kicker">Independent Games</span><span class="entry-no">07 / 07</span></p>
+            <h3 class="title"><a class="title-link" href="https://github.com/beaudgarrett/echo_runner" rel="noopener" aria-label="Echo Runner — source code on GitHub"><span class="keep">Echo Runner<svg class="arrow" viewBox="0 0 41 41" aria-hidden="true" focusable="false"><path d="M3 3H38V38M38 3L3 38" /></svg></span></a></h3>
+            <p class="desc">Cyberpunk Platformer</p>
+            <p class="entry-body">High-energy action platformer with custom physics, particle systems, and tight game-loop architecture.</p>
+            <ul class="entry-meta" aria-label="Built with"><li>Python</li><li>Pygame</li><li>Custom Physics</li></ul>
+            <p class="release">Open source<br /><a href="https://github.com/beaudgarrett/echo_runner" rel="noopener">github.com/beaudgarrett/echo_runner</a></p>
+          </div>
+          <figure class="entry-figure">
+            <img src="/images/echo_runner.webp" width="920" height="521" style="--ar: 920 / 521" loading="lazy" decoding="async" alt="Echo Runner gameplay: a small runner on neon cyan platforms in front of a hazy orange city skyline, with a stability meter, hearts and a “Clean Sim” banner." />
+            <figcaption>Echo Runner &nbsp;/&nbsp; Custom engine</figcaption>
+          </figure>
+        </article>
+        </section>
+
+        <section class="spread" id="capabilities" aria-labelledby="h-capabilities">
+          <div class="spread-head">
+            <p class="kicker">Capabilities</p>
+            <h2 class="title" id="h-capabilities">Capability<br />Map</h2>
+            <p class="desc">Technical stack</p>
+          </div>
+          <div class="spread-body">
+            <ul class="ledger">
+              <li>
+                <span class="ledger-term">AI / Machine Learning</span>
+                <span class="ledger-detail">Machine Learning, Neural Networks, TensorFlow, scikit-learn, Predictive Modeling</span>
+              </li>
+              <li>
+                <span class="ledger-term">Data Engineering</span>
+                <span class="ledger-detail">Data Pipelines, SQL, SQLite, Pandas</span>
+              </li>
+              <li>
+                <span class="ledger-term">Agentic Systems</span>
+                <span class="ledger-detail">Autonomous Coding Agents, Multi-Agent Orchestration, Agentic System Design, Benchmark Optimization</span>
+              </li>
+              <li>
+                <span class="ledger-term">Front-End / Product</span>
+                <span class="ledger-detail">React, TypeScript, JavaScript, Node.js, Express, REST APIs, Tailwind CSS</span>
+              </li>
+              <li>
+                <span class="ledger-term">Cloud / Tools</span>
+                <span class="ledger-detail">AWS, Docker, Git / GitHub</span>
+              </li>
+              <li>
+                <span class="ledger-term">Automation</span>
+                <span class="ledger-detail">Workflow Automation, CI/CD Pipelines, Power Automate</span>
+              </li>
+              <li>
+                <span class="ledger-term">Languages</span>
+                <span class="ledger-detail">Python, Rust, TypeScript, JavaScript, Java, C / C++, SQL</span>
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="spread" id="about" aria-labelledby="h-about">
+          <div class="spread-head">
+            <p class="kicker">About</p>
+            <h2 class="title" id="h-about">Who I am</h2>
+            <p class="desc">B.S. Computer Science &amp; AI</p>
+            <img
+              class="portrait"
+              src="/images/headshot.webp"
+              width="720"
+              height="900"
+              loading="lazy"
+              decoding="async"
+              alt="Portrait of Beau Garrett in a dark suit and navy tie."
+            />
+          </div>
+          <div class="spread-body">
+            <div class="prose">
+              <p>
+                I hold a degree in Computer Science from Clemson University with deep expertise in
+                artificial intelligence, machine learning, and software engineering.
+              </p>
+              <p>
+                My work lives at the boundary between research and shipped product — from training
+                neural networks to architecting multi-agent coding systems.
+              </p>
+              <p>
+                I’m drawn to hard problems: autonomous agents, data-driven decision making, and
+                systems that make developers more productive.
+              </p>
+            </div>
+            <ul class="ledger ledger-spaced" aria-label="Focus areas">
+              <li>
+                <span class="ledger-term">AI &amp; Machine Learning</span>
+                <span class="ledger-detail">Neural networks, predictive modeling, and data pipelines from research to production.</span>
+              </li>
+              <li>
+                <span class="ledger-term">Agentic Systems</span>
+                <span class="ledger-detail">Autonomous coding agents, multi-agent orchestration, and benchmark optimization.</span>
+              </li>
+              <li>
+                <span class="ledger-term">Software Engineering</span>
+                <span class="ledger-detail">Full-stack systems with React, Node.js, Python, and Rust — built for scale.</span>
+              </li>
+              <li>
+                <span class="ledger-term">Automation</span>
+                <span class="ledger-detail">Workflow automation, CI/CD pipelines, and cloud infrastructure with AWS &amp; Power Automate.</span>
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="spread" id="resume" aria-labelledby="h-resume">
+          <div class="spread-head">
+            <p class="kicker">Credentials</p>
+            <h2 class="title" id="h-resume">Résumé</h2>
+            <p class="desc">Clemson University · B.S. Computer Science &amp; AI</p>
+          </div>
+          <div class="spread-body">
+            <div class="prose">
+              <p>
+                Computer Science &amp; AI professional with experience in machine learning research,
+                full-stack development, automation engineering, and agentic system design.
+              </p>
+            </div>
+            <ul class="link-list">
+              <li><a href="/resume.pdf">View résumé</a></li>
+              <li><a href="/resume.pdf" download>Download PDF</a></li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="spread" id="contact" aria-labelledby="h-contact">
+          <div class="spread-head">
+            <p class="kicker">Connect</p>
+            <h2 class="title" id="h-contact">Let’s build<br />something</h2>
+          </div>
+          <div class="spread-body">
+            <div class="prose">
+              <p>
+                I’m always open to discussing new projects, research collaborations, or
+                opportunities in AI and software engineering.
+              </p>
+            </div>
+            <ul class="contact-list">
+              <li>
+                <span class="contact-label">Email</span>
+                <a href="mailto:garrett.ai.automation@gmail.com">garrett.ai.automation@gmail.com</a>
+                <span class="contact-note">For project inquiries, collaborations, or opportunities.</span>
+              </li>
+              <li>
+                <span class="contact-label">GitHub</span>
+                <a href="https://github.com/beaudgarrett" rel="me noopener">github.com/beaudgarrett</a>
+                <span class="contact-note">Source code for all my projects and experiments.</span>
+              </li>
+              <li>
+                <span class="contact-label">LinkedIn</span>
+                <a href="https://www.linkedin.com/in/beau-garrett-42675832b/" rel="me noopener">linkedin.com/in/beau-garrett-42675832b</a>
+                <span class="contact-note">Professional background and connections.</span>
+              </li>
+            </ul>
+          </div>
+        </section>
       </main>
+
+      <footer class="site-footer">
+        <span>© 2026 Beau Garrett</span>
+        <a href="#top">Back to top</a>
+      </footer>
     </div>
   </body>
 </html>

@@ -1,27 +1,27 @@
 import { expect, test } from '@playwright/test';
 
-test('masthead links reach About and the résumé', async ({ page, request }) => {
+test('masthead links reach each section and the résumé', async ({ page, request }) => {
   await page.goto('/');
-  await page.getByRole('navigation', { name: 'Primary' }).getByRole('link', { name: 'About' }).click();
-  await expect(page).toHaveURL(/\/about\/$/);
-  await expect(page.getByRole('heading', { level: 1, name: 'Beau Garrett' })).toBeVisible();
+  const nav = page.getByRole('navigation', { name: 'Primary' });
+  for (const [name, id] of [
+    ['Work', 'work'],
+    ['About', 'about'],
+    ['Contact', 'contact'],
+  ] as const) {
+    await nav.getByRole('link', { name }).click();
+    await expect(page).toHaveURL(new RegExp(`#${id}$`));
+    await expect(page.locator(`#${id}`)).toBeInViewport();
+  }
 
-  const resume = page.getByRole('navigation', { name: 'Primary' }).getByRole('link', { name: 'Résumé' });
-  await expect(resume).toHaveAttribute('href', '/resume.pdf');
+  await expect(nav.getByRole('link', { name: 'Résumé' })).toHaveAttribute('href', '/resume.pdf');
   const pdf = await request.get('/resume.pdf');
   expect(pdf.ok()).toBe(true);
   expect(pdf.headers()['content-type']).toContain('application/pdf');
   expect((await pdf.body()).subarray(0, 5).toString()).toBe('%PDF-');
-
-  await page.getByRole('link', { name: 'BG/ Beau Garrett' }).click();
-  await expect(page).toHaveURL(/\/$/);
-  await expect(page.locator('.title-button')).toHaveCount(3);
 });
 
-test('About survives a direct reload and keeps every contact destination', async ({ page }) => {
-  await page.goto('/about/');
-  await page.reload();
-  await expect(page).toHaveTitle('About — Beau Garrett');
+test('contact and résumé destinations are intact', async ({ page }) => {
+  await page.goto('/#contact');
   const contact = page.locator('#contact');
   await expect(contact.getByRole('link', { name: 'garrett.ai.automation@gmail.com' })).toHaveAttribute(
     'href',
@@ -35,23 +35,32 @@ test('About survives a direct reload and keeps every contact destination', async
     'href',
     'https://www.linkedin.com/in/beau-garrett-42675832b/',
   );
-  await expect(contact.getByRole('link', { name: 'resume.pdf' })).toHaveAttribute('href', '/resume.pdf');
+  const resume = page.locator('#resume');
+  await expect(resume.getByRole('link', { name: 'View résumé' })).toHaveAttribute('href', '/resume.pdf');
+  await expect(resume.getByRole('link', { name: 'Download PDF' })).toHaveAttribute('download', '');
 });
 
-test('old single-page anchors land on the About page', async ({ page }) => {
-  await page.goto('/#contact');
-  await expect(page).toHaveURL(/\/about\/#contact$/);
-  await expect(page.locator('#contact')).toBeVisible();
+test('direct links to sections work after a reload', async ({ page }) => {
+  await page.goto('/#about');
+  await expect(page.getByRole('heading', { name: 'Who I am' })).toBeInViewport();
+  await page.reload();
+  await expect(page.getByRole('heading', { name: 'Who I am' })).toBeInViewport();
 });
 
-test('metadata describes the new site', async ({ page, request }) => {
+test('the old /about/ address forwards to the About section', async ({ page }) => {
+  await page.goto('/about/');
+  await expect(page).toHaveURL(/\/#about$/);
+  await expect(page.getByRole('heading', { name: 'Who I am' })).toBeVisible();
+});
+
+test('metadata describes the site', async ({ page, request }) => {
   await page.goto('/');
   await expect(page).toHaveTitle('Beau Garrett — AI & Software Engineering');
   const meta = (name: string) => page.locator(`meta[property="${name}"], meta[name="${name}"]`).getAttribute('content');
-  expect(await meta('description')).toContain('Bultron');
+  for (const name of ['Bultron', 'Frankr', 'CelestiML', 'gAIn', 'Blindside', 'The Line Is Still Open', 'Echo Runner']) {
+    expect(await meta('description')).toContain(name);
+  }
   expect(await meta('og:image')).toBe('https://beaudgarrett.github.io/og.png');
-  const html = await page.content();
-  for (const stale of ['Frankr', 'CelestiML', 'gAIn', 'Echo Runner', 'Senior CS']) expect(html).not.toContain(stale);
   expect((await request.get('/og.png')).ok()).toBe(true);
   expect((await request.get('/favicon.svg')).ok()).toBe(true);
 });

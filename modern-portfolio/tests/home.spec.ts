@@ -1,84 +1,139 @@
 import { createHash } from 'node:crypto';
 import { expect, test, type Page } from '@playwright/test';
 
-const JADE = 'rgb(0, 118, 87)';
-const INK = 'rgb(17, 17, 15)';
-const title = (page: Page, id: string) => page.locator(`[data-project="${id}"]`);
-const panel = (page: Page, id: string) => page.locator(`[data-panel="${id}"]`);
+const PROJECTS = [
+  ['bultron', 'Bultron'],
+  ['frankr', 'Frankr'],
+  ['celestiml', 'CelestiML'],
+  ['gain', 'gAIn'],
+  ['blindside', 'Blindside'],
+  ['the-line-is-still-open', 'The Line Is Still Open'],
+  ['echo-runner', 'Echo Runner'],
+] as const;
 
-async function expectSelected(page: Page, id: string) {
-  for (const other of ['bultron', 'blindside', 'line']) {
-    const selected = other === id;
-    await expect(title(page, other)).toHaveAttribute('aria-pressed', String(selected));
-    await expect(title(page, other)).toHaveCSS('color', selected ? JADE : INK);
-    await expect(title(page, other).locator('.arrow')).toHaveCSS('opacity', selected ? '1' : '0');
-    if (selected) await expect(panel(page, other)).toBeVisible();
-    else await expect(panel(page, other)).toBeHidden();
-  }
+const SOURCES = {
+  celestiml: 'https://github.com/beaudgarrett/celestiml',
+  gain: 'https://github.com/beaudgarrett/gAIn',
+  'echo-runner': 'https://github.com/beaudgarrett/echo_runner',
+} as const;
+
+/** Vertical distance between the top two diagram layers, in SVG units. */
+const pitch = (page: Page) =>
+  page.evaluate(() => {
+    const y = (i: number) =>
+      new DOMMatrixReadOnly(getComputedStyle(document.querySelector(`[data-layer="${i}"]`)!).transform).m42;
+    return Math.round((y(1) - y(0)) * 100) / 100;
+  });
+
+const labelOpacity = (page: Page) =>
+  page.locator('[data-layer="0"] .layer-label').evaluate((el) => Number(getComputedStyle(el).opacity));
+
+/** Scrolls to a fraction (0–1) of the Bultron entry's pinned scroll distance. */
+async function scrollBultron(page: Page, fraction: number) {
+  await page.evaluate((f) => {
+    const entry = document.getElementById('bultron')!;
+    const start =
+      entry.getBoundingClientRect().top + window.scrollY + Number.parseFloat(getComputedStyle(entry).paddingTop);
+    const masthead = document.querySelector<HTMLElement>('.masthead')!.offsetHeight;
+    const travel = entry.querySelector<HTMLElement>('.scroll-spacer')!.offsetHeight;
+    window.scrollTo({ top: start - masthead + travel * f, behavior: 'instant' });
+  }, fraction);
+  await expect
+    .poll(() => page.locator('.diagram').getAttribute('data-progress').then(Number))
+    .toBeCloseTo(Math.min(1, fraction / 0.8), 1);
 }
 
 test.beforeEach(async ({ page }) => {
   await page.goto('/');
 });
 
-test('shows exactly three projects with Bultron selected', async ({ page }) => {
-  await expect(page.locator('.title-button')).toHaveCount(3);
-  await expect(title(page, 'bultron')).toHaveText('Bultron');
-  await expect(title(page, 'blindside')).toHaveText('Blindside');
-  await expect(title(page, 'blindside')).toHaveAccessibleName('Blindside: Siege Strategy');
-  await expect(title(page, 'line')).toHaveAccessibleName('The Line Is Still Open');
-  await expect(page.getByText('A local AI research agent')).toBeVisible();
-  await expect(page.getByText('Siege Strategy · iOS')).toBeVisible();
-  await expect(page.getByText('Coming soon to the Apple App Store')).toBeVisible();
-  await expect(page.getByText('Story-driven horror game')).toBeVisible();
-  await expect(page.getByText('Coming soon to Steam')).toBeVisible();
-  await expectSelected(page, 'bultron');
+test('lists all seven projects, in order, and the index links to each', async ({ page }) => {
+  const entries = page.locator('#work > article');
+  await expect(entries).toHaveCount(PROJECTS.length);
+  for (const [i, [id, name]] of PROJECTS.entries()) {
+    await expect(entries.nth(i)).toHaveAttribute('id', id);
+    expect((await entries.nth(i).locator('h3').innerText()).replace(/\s+/g, ' ')).toBe(name);
+    await expect(page.locator('.toc-list a').nth(i)).toHaveAttribute('href', `#${id}`);
+  }
+  await expect(page.locator('#blindside h3')).toHaveAccessibleName('Blindside: Siege Strategy');
+
+  await page.locator('.toc-list a[href="#echo-runner"]').click();
+  await expect(page.locator('#echo-runner h3')).toBeInViewport();
 });
 
-test('hover selects, the selection persists, and nothing shifts', async ({ page }) => {
-  const boxes = () =>
-    page.evaluate(() =>
-      [...document.querySelectorAll('.kicker, .title-button, .desc, .release, .stage')].map((el) => {
-        const { x, y, width, height } = el.getBoundingClientRect();
-        return [x, y, width, height].map(Math.round).join(',');
-      }),
-    );
-  const before = await boxes();
+test('open-source projects link to their code; the rest have no made-up links', async ({ page }) => {
+  for (const [id, href] of Object.entries(SOURCES)) {
+    const entry = page.locator(`#${id}`);
+    await expect(entry.locator('h3 a')).toHaveAttribute('href', href);
+    await expect(entry.locator('h3 .arrow')).toBeVisible();
+    await expect(entry.locator('.release')).toContainText('Open source');
+    await expect(entry.locator('.release a')).toHaveAttribute('href', href);
+  }
+  const external = await page
+    .locator('#work a[href^="http"]')
+    .evaluateAll((links) => [...new Set(links.map((a) => a.getAttribute('href')))].sort());
+  expect(external).toEqual(Object.values(SOURCES).sort());
 
-  await title(page, 'blindside').hover();
-  await expectSelected(page, 'blindside');
-  expect(await boxes()).toEqual(before);
-
-  await page.mouse.move(900, 1000); // leave the index: selection stays
-  await expectSelected(page, 'blindside');
-
-  await title(page, 'line').hover();
-  await expectSelected(page, 'line');
-  expect(await boxes()).toEqual(before);
-  await expect(page.locator('figcaption:visible')).toHaveText(/The Line Is Still Open\s+\/\s+Title screen/);
+  for (const id of ['bultron', 'frankr', 'blindside', 'the-line-is-still-open']) {
+    await expect(page.locator(`#${id} h3 a`)).toHaveCount(0);
+    await expect(page.locator(`#${id} .arrow`)).toHaveCount(0);
+  }
+  await expect(page.locator('#frankr .release')).toHaveText('Coming soon');
+  await expect(page.locator('#blindside .release')).toHaveText('Coming soon to the Apple App Store');
+  await expect(page.locator('#the-line-is-still-open .release')).toHaveText('Coming soon to Steam');
+  await expect(page.locator('video, audio, iframe')).toHaveCount(0);
 });
 
-test('keyboard focus and arrow keys select', async ({ page }) => {
-  await title(page, 'bultron').focus();
-  await page.keyboard.press('Tab');
-  await expect(title(page, 'blindside')).toBeFocused();
-  await expectSelected(page, 'blindside');
-
-  await page.keyboard.press('ArrowDown');
-  await expect(title(page, 'line')).toBeFocused();
-  await expectSelected(page, 'line');
-
-  await page.keyboard.press('ArrowUp');
-  await page.keyboard.press('ArrowUp');
-  await expectSelected(page, 'bultron');
-
-  await page.keyboard.press('Enter');
-  await expectSelected(page, 'bultron');
-  const outline = await title(page, 'bultron').evaluate((el) => getComputedStyle(el).outlineStyle);
-  expect(outline).toBe('solid');
+test('carries over the earlier site’s information', async ({ page }) => {
+  await expect(page.locator('.statement')).toHaveText(
+    /Building intelligent systems at the intersection of AI, software engineering, and\s+automation\./,
+  );
+  await expect(page.getByText('Computer Science & AI · Clemson University')).toBeVisible();
+  await expect(page.locator('.roles li')).toHaveText(['AI Engineering', 'Agentic Systems', 'Data Engineering', 'Software']);
+  await expect(page.locator('#frankr .entry-body')).toContainText('agentic coding harness');
+  await expect(page.locator('#frankr .entry-meta li')).toHaveCount(8);
+  await expect(page.locator('#capabilities .ledger-term')).toHaveText([
+    'AI / Machine Learning',
+    'Data Engineering',
+    'Agentic Systems',
+    'Front-End / Product',
+    'Cloud / Tools',
+    'Automation',
+    'Languages',
+  ]);
+  await expect(page.locator('#about')).toContainText('I hold a degree in Computer Science from Clemson University');
+  await expect(page.locator('#about img')).toHaveAttribute('src', '/images/headshot.webp');
+  await expect(page.locator('#about .ledger li')).toHaveCount(4);
+  await expect(page.locator('#resume')).toContainText('machine learning research');
+  await expect(page.locator('#contact')).toContainText('always open to discussing new projects');
 });
 
-test('diagram lists the five layers top to bottom', async ({ page }) => {
+test('there is no slider; scrolling separates the diagram layers', async ({ page }) => {
+  await expect(page.locator('input[type="range"]')).toHaveCount(0);
+  await expect(page.getByText('Assembled')).toHaveCount(0);
+  await expect(page.getByText('Exploded')).toHaveCount(0);
+
+  await scrollBultron(page, 0);
+  expect(await pitch(page)).toBeCloseTo(18, 0);
+  expect(await labelOpacity(page)).toBeLessThan(0.05);
+  await expect(page.locator('#bultron h3')).toBeInViewport();
+  await expect(page.locator('.diagram')).toBeInViewport({ ratio: 0.95 });
+
+  const seen: number[] = [];
+  for (const fraction of [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7]) {
+    await scrollBultron(page, fraction);
+    seen.push(await pitch(page));
+    // Pinned: the title and drawing stay on screen while the layers move.
+    await expect(page.locator('#bultron h3')).toBeInViewport();
+    await expect(page.locator('.diagram')).toBeInViewport({ ratio: 0.95 });
+  }
+  expect(seen).toEqual([...seen].sort((a, b) => a - b));
+  expect(new Set(seen).size).toBe(seen.length);
+
+  await scrollBultron(page, 0.9);
+  expect(await pitch(page)).toBeCloseTo(18 + 112 * 0.93, 1);
+  expect(await labelOpacity(page)).toBe(1);
+
   const labels = await page.evaluate(() =>
     [...document.querySelectorAll<SVGTextElement>('.layer-label text')]
       .map((t) => ({ text: t.textContent, y: t.getBoundingClientRect().y }))
@@ -86,92 +141,52 @@ test('diagram lists the five layers top to bottom', async ({ page }) => {
       .map((l) => l.text),
   );
   expect(labels).toEqual(['Research loop', 'Verification', 'Memory', 'Model weights', 'Local inference']);
+
+  await scrollBultron(page, 0); // scrolling back reassembles it
+  expect(await pitch(page)).toBeCloseTo(18, 0);
 });
 
-test('slider moves the layers continuously between its endpoints', async ({ page }) => {
-  const range = page.locator('#separation');
-  const pitch = () =>
-    page.evaluate(() => {
-      const y = (i: number) =>
-        Number(/translate\(0 ([\d.-]+)\)/.exec(document.querySelector(`[data-layer="${i}"]`)!.getAttribute('transform')!)![1]);
-      return Math.round((y(1) - y(0)) * 100) / 100;
-    });
-  const labelOpacity = () =>
-    page.locator('[data-layer="0"] .layer-label').evaluate((el) => Number(getComputedStyle(el).opacity));
-
-  await expect(range).toHaveValue('93');
-  expect(await pitch()).toBeCloseTo(18 + 112 * 0.93, 1);
-
-  await range.focus();
-  await page.keyboard.press('ArrowLeft');
-  await expect(range).toHaveValue('92');
-  await page.keyboard.press('ArrowRight');
-  await expect(range).toHaveValue('93');
-
-  await page.keyboard.press('Home');
-  await expect(range).toHaveValue('0');
-  await expect(range).toHaveAttribute('aria-valuetext', 'Assembled');
-  expect(await pitch()).toBe(18);
-  expect(await labelOpacity()).toBe(0);
-
-  await page.keyboard.press('End');
-  await expect(range).toHaveValue('100');
-  expect(await pitch()).toBe(130);
-  expect(await labelOpacity()).toBe(1);
-
-  // Dragging the thumb: every step in between is drawn.
-  const box = (await range.boundingBox())!;
-  await page.mouse.move(box.x + box.width - 9, box.y + box.height / 2);
-  await page.mouse.down();
-  const seen = new Set<number>();
-  for (let step = 1; step <= 10; step++) {
-    await page.mouse.move(box.x + box.width - 9 - (box.width - 18) * (step / 20), box.y + box.height / 2);
-    seen.add(await pitch());
-  }
-  await page.mouse.up();
-  expect(seen.size).toBeGreaterThan(5);
-  expect(Number(await range.inputValue())).toBeGreaterThan(40);
-  expect(Number(await range.inputValue())).toBeLessThan(60);
-});
-
-test('supplied screenshots are served unchanged and uncropped', async ({ page, request }) => {
-  const expected = {
-    '/assets/blindside.webp': ['990b0e05967c013a83a81d97c31eeafa0deb6e98c4d5815a9867d6852cc3e2dc', 707, 1536],
-    '/assets/dispatch.jpeg': ['2bf2a4e5369542b9f725210616e105c62001494d40fd6235d8a8265016fc8c17', 1320, 715],
-  } as const;
-  for (const [path, [sha, width, height]] of Object.entries(expected)) {
-    const response = await request.get(path);
-    expect(response.ok()).toBe(true);
-    expect(createHash('sha256').update(await response.body()).digest('hex')).toBe(sha);
-    const img = page.locator(`img[src="${path}"]`);
-    await title(page, path.includes('blindside') ? 'blindside' : 'line').hover();
-    await expect(img).toBeVisible();
-    const drawn = await img.evaluate((el: HTMLImageElement) => ({
-      natural: [el.naturalWidth, el.naturalHeight],
-      ratio: el.getBoundingClientRect().width / el.getBoundingClientRect().height,
-      fit: getComputedStyle(el).objectFit,
-    }));
-    expect(drawn.natural).toEqual([width, height]);
-    expect(drawn.ratio).toBeCloseTo(width / height, 2);
-    expect(drawn.fit).toBe('fill');
-    expect((await img.getAttribute('alt'))!.length).toBeGreaterThan(40);
-  }
-});
-
-test('reduced motion removes the fade', async ({ browser }) => {
+test('reduced motion shows the diagram exploded without pinning', async ({ browser }) => {
   const context = await browser.newContext({ reducedMotion: 'reduce' });
   const page = await context.newPage();
   await page.goto('/');
-  expect(await panel(page, 'bultron').evaluate((el) => getComputedStyle(el).transitionDuration)).toBe('0s');
+  await expect(page.locator('.entry-pin')).toHaveCSS('position', 'static');
+  await expect(page.locator('.scroll-spacer')).toBeHidden();
+  await expect(page.locator('.scroll-hint')).toBeHidden();
+  expect(await pitch(page)).toBeCloseTo(18 + 112 * 0.93, 1);
+  expect(await labelOpacity(page)).toBe(1);
   await context.close();
 });
 
-test('preview fades for 150ms by default', async ({ page }) => {
-  expect(await panel(page, 'bultron').evaluate((el) => getComputedStyle(el).transitionDuration)).toContain('0.15s');
+test('masthead stays available while scrolling', async ({ page }) => {
+  await page.locator('#contact').scrollIntoViewIfNeeded();
+  await expect(page.getByRole('navigation', { name: 'Primary' })).toBeInViewport();
 });
 
-test('no store links, downloads or extra projects', async ({ page }) => {
-  const hrefs = await page.locator('a').evaluateAll((links) => links.map((a) => a.getAttribute('href')));
-  expect(hrefs.sort()).toEqual(['#projects', '/', '/about/', '/resume.pdf']);
-  await expect(page.locator('video, audio, iframe, a[download]')).toHaveCount(0);
+test('screenshots are served intact and drawn uncropped', async ({ page, request }) => {
+  const supplied = {
+    '/assets/blindside.webp': '990b0e05967c013a83a81d97c31eeafa0deb6e98c4d5815a9867d6852cc3e2dc',
+    '/assets/dispatch.jpeg': '2bf2a4e5369542b9f725210616e105c62001494d40fd6235d8a8265016fc8c17',
+  };
+  for (const [path, sha] of Object.entries(supplied)) {
+    const response = await request.get(path);
+    expect(response.ok()).toBe(true);
+    expect(createHash('sha256').update(await response.body()).digest('hex')).toBe(sha);
+  }
+  const images = page.locator('#work img');
+  await expect(images).toHaveCount(6);
+  for (const img of await images.all()) {
+    await img.scrollIntoViewIfNeeded();
+    await expect(img).toHaveJSProperty('complete', true);
+    const drawn = await img.evaluate((el: HTMLImageElement) => ({
+      natural: el.naturalWidth / el.naturalHeight,
+      ratio: el.getBoundingClientRect().width / el.getBoundingClientRect().height,
+      declared: Number(el.getAttribute('width')) / Number(el.getAttribute('height')),
+      loaded: el.naturalWidth > 0,
+    }));
+    expect(drawn.loaded).toBe(true);
+    expect(drawn.ratio).toBeCloseTo(drawn.natural, 1);
+    expect(drawn.declared).toBeCloseTo(drawn.natural, 2);
+    expect((await img.getAttribute('alt'))!.length).toBeGreaterThan(40);
+  }
 });

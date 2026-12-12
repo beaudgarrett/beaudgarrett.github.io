@@ -1,15 +1,13 @@
 import { resolve } from 'node:path';
 import { defineConfig, type Plugin } from 'vite';
-import { DEFAULT_SEPARATION, diagramMarkup } from './src/diagram.ts';
+import { diagramMarkup } from './src/diagram.ts';
 
 /** Inlines the generated Bultron diagram so it renders without JavaScript. */
 function inlineDiagram(): Plugin {
   return {
     name: 'inline-diagram',
     transformIndexHtml(html) {
-      return html
-        .replace('<!--diagram-->', diagramMarkup())
-        .replace('%DEFAULT_SEPARATION%', String(DEFAULT_SEPARATION));
+      return html.replace('<!--diagram-->', diagramMarkup());
     },
   };
 }
