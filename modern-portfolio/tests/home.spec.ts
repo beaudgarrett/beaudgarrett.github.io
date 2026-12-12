@@ -85,11 +85,6 @@ test('open-source projects link to their code; the rest have no made-up links', 
 });
 
 test('carries over the earlier site’s information', async ({ page }) => {
-  await expect(page.locator('.statement')).toHaveText(
-    /Building intelligent systems at the intersection of AI, software engineering, and\s+automation\./,
-  );
-  await expect(page.getByText('Computer Science & AI · Clemson University')).toBeVisible();
-  await expect(page.locator('.roles li')).toHaveText(['AI Engineering', 'Agentic Systems', 'Data Engineering', 'Software']);
   await expect(page.locator('#frankr .entry-body')).toContainText('agentic coding harness');
   await expect(page.locator('#frankr .entry-meta li')).toHaveCount(8);
   await expect(page.locator('#capabilities .ledger-term')).toHaveText([
@@ -101,7 +96,7 @@ test('carries over the earlier site’s information', async ({ page }) => {
     'Automation',
     'Languages',
   ]);
-  await expect(page.locator('#about')).toContainText('I hold a degree in Computer Science from Clemson University');
+  await expect(page.locator('#about')).toContainText('boundary between research and shipped product');
   await expect(page.locator('#about img')).toHaveAttribute('src', '/images/headshot.webp');
   await expect(page.locator('#about .ledger li')).toHaveCount(4);
   await expect(page.locator('#resume')).toContainText('machine learning research');
@@ -189,4 +184,10 @@ test('screenshots are served intact and drawn uncropped', async ({ page, request
     expect(drawn.declared).toBeCloseTo(drawn.natural, 2);
     expect((await img.getAttribute('alt'))!.length).toBeGreaterThan(40);
   }
+});
+
+test('opens on the index alone and leaves the school to the résumé', async ({ page }) => {
+  await expect(page.locator('main > :first-child')).toHaveClass('intro');
+  await expect(page.locator('.intro h2')).toHaveText('Index');
+  expect(await page.content()).not.toMatch(/Clemson|Building intelligent systems/i);
 });

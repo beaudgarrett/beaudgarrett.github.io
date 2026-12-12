@@ -229,38 +229,22 @@ figcaption {
 
 .intro {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) calc(400 * var(--u));
-  column-gap: calc(90 * var(--u));
+  grid-template-columns: calc(487 * var(--u)) minmax(0, 1fr);
+  column-gap: calc(43 * var(--u));
+  align-items: start;
   padding: calc(80.5 * var(--u)) var(--gutter) calc(96 * var(--u));
 }
 
-.statement {
-  margin-top: calc(23 * var(--u));
-  font: 700 calc(81 * var(--u)) / 0.94 var(--sans);
-  letter-spacing: -0.0617em;
-  text-wrap: balance;
-}
-
-.roles {
-  display: flex;
-  flex-wrap: wrap;
-  gap: calc(6 * var(--u)) calc(30 * var(--u));
-  margin-top: calc(40 * var(--u));
-  font: calc(17 * var(--u)) / calc(22 * var(--u)) var(--mono);
-  text-transform: uppercase;
-}
-
 .toc-list {
-  margin-top: calc(21 * var(--u));
   border-top: 1px solid var(--rule);
 }
 
 .toc-list a {
   display: grid;
-  grid-template-columns: calc(44 * var(--u)) minmax(0, 1fr) auto;
+  grid-template-columns: calc(64 * var(--u)) minmax(0, 1fr) auto;
   align-items: baseline;
   column-gap: calc(8 * var(--u));
-  padding: calc(13 * var(--u)) 0 calc(12 * var(--u));
+  padding: calc(17 * var(--u)) 0 calc(16 * var(--u));
   border-bottom: 1px solid var(--rule);
 }
 
@@ -271,7 +255,7 @@ figcaption {
 }
 
 .toc-name {
-  font: calc(23 * var(--u)) / calc(28 * var(--u)) var(--serif);
+  font: calc(34 * var(--u)) / calc(40 * var(--u)) var(--serif);
 }
 
 .toc-list a:hover,
@@ -571,8 +555,7 @@ figcaption {
     line-height: 24px;
   }
 
-  .title,
-  .statement {
+  .title {
     margin-top: 10px;
     font-size: clamp(40px, 11.6vw, 76px);
   }
@@ -594,21 +577,6 @@ figcaption {
   .intro {
     display: block;
     padding: 26px 18px 44px;
-  }
-
-  .statement {
-    font-size: clamp(34px, 9.6vw, 64px);
-  }
-
-  .roles {
-    gap: 2px 18px;
-    margin-top: 22px;
-    font-size: 13px;
-    line-height: 20px;
-  }
-
-  .toc {
-    margin-top: 40px;
   }
 
   .toc-list {
