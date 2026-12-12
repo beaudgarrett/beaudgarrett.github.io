@@ -86,7 +86,6 @@ test('carries over the earlier site’s information', async ({ page }) => {
   await expect(page.locator('#frankr .entry-meta li')).toHaveCount(8);
   await expect(page.locator('#about')).toContainText('boundary between research and shipped product');
   await expect(page.locator('#about img')).toHaveAttribute('src', '/images/headshot.webp');
-  await expect(page.locator('#about .ledger li')).toHaveCount(4);
   await expect(page.locator('#resume')).toContainText('machine learning research');
   await expect(page.locator('#contact')).toContainText('always open to discussing new projects');
 });
@@ -174,11 +173,14 @@ test('screenshots are served intact and drawn uncropped', async ({ page, request
   }
 });
 
-test('opens on Who I am, goes straight to the projects, and leaves the school to the résumé', async ({ page }) => {
+test('opens on Who I am, then skills, then the projects, and leaves the school to the résumé', async ({ page }) => {
   await expect(page.locator('main > :first-child')).toHaveAttribute('id', 'about');
   await expect(page.locator('#about h2')).toHaveText('Who I am');
   await expect(page.locator('#about h2')).toBeInViewport();
-  await expect(page.locator('main > :nth-child(2)')).toHaveAttribute('id', 'work');
+  await expect(page.locator('main > :nth-child(2)')).toHaveAttribute('id', 'stack');
+  await expect(page.locator('main > :nth-child(3)')).toHaveAttribute('id', 'work');
+  // The old four-row focus list is replaced by the skills section.
+  await expect(page.locator('#about')).not.toContainText('Agentic Systems');
   await expect(page.getByRole('heading', { name: 'Index' })).toHaveCount(0);
   expect(await page.content()).not.toMatch(/Clemson|Building intelligent systems/i);
 });
@@ -295,7 +297,8 @@ test('marks and icons animate in when their block is first seen, and not before'
   await expect(page.locator('html')).toHaveClass(/has-motion/);
   const blocks = page.locator('[data-reveal]');
   await expect(blocks).toHaveCount(3);
-  await expect(page.locator('[data-reveal].is-in')).toHaveCount(0);
+  // The map is far down the page, so it has not started yet.
+  await expect(page.locator('.capmap-main')).not.toHaveClass(/is-in/);
 
   await page.locator('.lang-list').scrollIntoViewIfNeeded();
   await expect(page.locator('.lang-list')).toHaveClass(/is-in/);
