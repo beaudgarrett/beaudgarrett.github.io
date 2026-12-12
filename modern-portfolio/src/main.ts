@@ -64,3 +64,72 @@ if (entry && pin && spacer && diagram) {
   frame();
   update();
 }
+
+/* ---------- Capability Map: language tabs and route selection ---------- */
+
+const capmap = document.querySelector<HTMLElement>('.capmap');
+
+if (capmap) {
+  const tabs = [...capmap.querySelectorAll<HTMLButtonElement>('.map-tab')];
+  const panels = [...capmap.querySelectorAll<HTMLElement>('.map-panel')];
+  const routes = [...capmap.querySelectorAll<HTMLElement>('.route')];
+
+  /** Shows the detail for whichever stop is pressed on the given map. */
+  const showRoute = (panel: HTMLElement): void => {
+    const pressed = panel.querySelector<SVGGElement>('.map-stop[aria-pressed="true"]');
+    for (const route of routes) route.hidden = route.dataset.route !== pressed?.dataset.route;
+  };
+
+  const selectTab = (tab: HTMLButtonElement): void => {
+    for (const other of tabs) {
+      const on = other === tab;
+      other.setAttribute('aria-selected', String(on));
+      other.tabIndex = on ? 0 : -1;
+    }
+    for (const panel of panels) {
+      panel.hidden = panel.id !== tab.getAttribute('aria-controls');
+      if (!panel.hidden) showRoute(panel);
+    }
+  };
+
+  const selectStop = (stop: SVGGElement): void => {
+    const panel = stop.closest<HTMLElement>('.map-panel');
+    if (!panel) return;
+    for (const other of panel.querySelectorAll('.map-stop')) {
+      other.setAttribute('aria-pressed', String(other === stop));
+    }
+    showRoute(panel);
+  };
+
+  for (const [i, tab] of tabs.entries()) {
+    tab.addEventListener('click', () => selectTab(tab));
+    // Arrow keys move between tabs, as in any tab list.
+    tab.addEventListener('keydown', (event) => {
+      const step = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
+      const next =
+        event.key === 'Home'
+          ? tabs[0]
+          : event.key === 'End'
+            ? tabs[tabs.length - 1]
+            : step
+              ? tabs[(i + step + tabs.length) % tabs.length]
+              : undefined;
+      if (!next) return;
+      event.preventDefault();
+      selectTab(next);
+      next.focus();
+    });
+  }
+
+  capmap.addEventListener('click', (event) => {
+    const stop = (event.target as Element).closest<SVGGElement>('.map-stop');
+    if (stop) selectStop(stop);
+  });
+  capmap.addEventListener('keydown', (event) => {
+    if (event.key !== 'Enter' && event.key !== ' ') return;
+    const stop = (event.target as Element).closest<SVGGElement>('.map-stop');
+    if (!stop) return;
+    event.preventDefault();
+    selectStop(stop);
+  });
+}

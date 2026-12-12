@@ -7,7 +7,7 @@ CSS and TypeScript, bundled with Vite. No framework and no runtime dependencies.
 
 | Page | Source | What it is |
 | --- | --- | --- |
-| `/` | `index.html`, `src/main.ts` | The whole site on one scrolling page: about, seven projects, stack (languages and expertise), résumé, contact. |
+| `/` | `index.html`, `src/main.ts` | The whole site on one scrolling page: about, seven projects, capability map, résumé, contact. |
 | `/about/` | `about/index.html` | Forwards old links to `/#about`. |
 | `/404.html` | `404.html` | Not-found page served by GitHub Pages. |
 
@@ -24,6 +24,11 @@ Shared styles live in `src/styles.css`. The Bultron layer diagram is generated b
 Bultron entry pins while you scroll and `src/main.ts` moves the layers apart by
 setting the `--t` custom property (0 = assembled, 0.93 = fully separated). With
 reduced motion or no JavaScript, the diagram is shown separated and nothing pins.
+
+The Capability Map is built the same way from `src/capability-map.ts`. To change
+it, edit the `LANGUAGES` list there: each language has one to three routes, and
+each route names the tool it passes through, the capability it reaches, and the
+sentence and link shown when it is selected.
 
 Static files in `public/` are copied as they are: project screenshots in
 `public/images/` and `public/assets/`, `resume.pdf`, `favicon.svg` and the social

@@ -1,13 +1,16 @@
 import { resolve } from 'node:path';
 import { defineConfig, type Plugin } from 'vite';
+import { capabilityMapMarkup } from './src/capability-map.ts';
 import { diagramMarkup } from './src/diagram.ts';
 
-/** Inlines the generated Bultron diagram so it renders without JavaScript. */
+/** Inlines the generated drawings so they are on the page without JavaScript. */
 function inlineDiagram(): Plugin {
   return {
     name: 'inline-diagram',
     transformIndexHtml(html) {
-      return html.replace('<!--diagram-->', diagramMarkup());
+      return html
+        .replace('<!--diagram-->', diagramMarkup())
+        .replace('<!--capability-map-->', capabilityMapMarkup());
     },
   };
 }

@@ -199,39 +199,57 @@ test('Bultron is described in the owner’s words', async ({ page }) => {
   await expect(body.last()).toContainText('test that lead before reporting its findings.');
 });
 
-test('the stack section lists languages and four areas of expertise', async ({ page }) => {
-  const stack = page.locator('#stack');
-  await expect(stack.locator('.lang-list li')).toHaveText(['Python', 'TypeScript', 'SQL', 'Rust']);
-  await expect(stack.locator('.lang-list svg')).toHaveCount(4);
-  await expect(stack.locator('.expertise-title')).toHaveText([
-    'Machine learning',
-    'AI agents',
-    'Full-stack engineering',
-    'Automation',
-  ]);
-  // Every panel has three steps, its tools, and a link that goes somewhere real.
-  for (const panel of await stack.locator('.expertise').all()) {
-    await expect(panel.locator('.flow li')).toHaveCount(3);
-    expect(await panel.locator('.entry-meta li').count()).toBeGreaterThan(2);
-    const href = (await panel.locator('.expertise-link a').getAttribute('href'))!;
+test('the capability map opens on Python with AI agents selected', async ({ page }) => {
+  const map = page.locator('#capabilities');
+  await expect(map.getByRole('heading', { name: 'Capability Map' })).toBeVisible();
+  await expect(map.getByRole('tab')).toHaveText(['Python', 'SQL', 'Rust', 'TypeScript']);
+  await expect(map.getByRole('tab', { name: 'Python' })).toHaveAttribute('aria-selected', 'true');
+
+  const python = map.locator('#map-python');
+  await expect(python).toBeVisible();
+  await expect(python.locator('.map-via-label')).toHaveText(['scikit-learn', 'pandas', 'Orchestration']);
+  await expect(python.locator('.map-stop')).toHaveCount(3);
+  await expect(python.getByRole('button', { name: 'AI agents, by way of Orchestration' })).toHaveAttribute('aria-pressed', 'true');
+
+  await expect(map.locator('.route:visible')).toHaveCount(1);
+  await expect(map.locator('.route:visible h3')).toHaveText('AI agents');
+  await expect(map.locator('.route:visible')).toContainText('Bultron checks competing hypotheses before it settles on an answer.');
+  await expect(map.locator('.route:visible a')).toHaveAttribute('href', '#bultron');
+});
+
+test('choosing a stop or a language changes the selected route', async ({ page }) => {
+  const map = page.locator('#capabilities');
+  const shown = map.locator('.route:visible');
+
+  await map.getByRole('button', { name: 'Machine learning, by way of scikit-learn' }).click();
+  await expect(shown.locator('h3')).toHaveText('Machine learning');
+  await expect(map.getByRole('button', { name: 'AI agents, by way of Orchestration' })).toHaveAttribute('aria-pressed', 'false');
+
+  await map.getByRole('tab', { name: 'TypeScript' }).click();
+  await expect(map.locator('#map-python')).toBeHidden();
+  await expect(map.locator('#map-typescript')).toBeVisible();
+  await expect(shown.locator('h3')).toHaveText('Full-stack engineering');
+  await expect(shown).toHaveCount(1);
+
+  // Keyboard: arrows move between languages, Enter picks a stop.
+  await map.getByRole('tab', { name: 'TypeScript' }).press('ArrowLeft');
+  await expect(map.getByRole('tab', { name: 'Rust' })).toBeFocused();
+  await expect(map.locator('#map-rust')).toBeVisible();
+  await map.getByRole('tab', { name: 'Rust' }).press('Home');
+  await expect(shown.locator('h3')).toHaveText('Machine learning');
+  await map.getByRole('button', { name: 'Data engineering, by way of pandas' }).press('Enter');
+  await expect(shown.locator('h3')).toHaveText('Data engineering');
+
+  await shown.getByRole('link', { name: 'Explore gAIn' }).click();
+  await expect(page).toHaveURL(/#gain$/);
+  await expect(page.locator('#gain h3')).toBeInViewport();
+});
+
+test('every route on the map leads somewhere real', async ({ page }) => {
+  const routes = page.locator('#capabilities .route');
+  expect(await routes.count()).toBe(await page.locator('#capabilities .map-stop').count());
+  for (const href of await routes.locator('a').evaluateAll((links) => links.map((a) => a.getAttribute('href')!))) {
     if (href.startsWith('#')) await expect(page.locator(href)).toHaveCount(1);
     else expect((await page.request.get(href)).ok()).toBe(true);
   }
-});
-
-test('expertise opens one area at a time, starting on AI agents', async ({ page }) => {
-  const area = (name: string) => page.locator('.expertise', { has: page.getByRole('heading', { name, exact: true }) });
-  await expect(area('AI agents')).toHaveAttribute('open', '');
-  await expect(area('AI agents').locator('.flow li')).toHaveText(['Planning', 'Memory', 'Verification']);
-  await expect(area('AI agents').getByRole('link', { name: 'Explore Bultron' })).toBeVisible();
-  await expect(area('Machine learning').locator('.flow')).toBeHidden();
-
-  await area('Machine learning').locator('summary').click();
-  await expect(area('Machine learning').locator('.flow li')).toHaveText(['Data', 'Training', 'Prediction']);
-  await expect(area('Machine learning').locator('.flow')).toBeVisible();
-  await expect(area('AI agents').locator('.flow')).toBeHidden();
-
-  await area('Machine learning').getByRole('link', { name: 'Explore gAIn' }).click();
-  await expect(page).toHaveURL(/#gain$/);
-  await expect(page.locator('#gain h3')).toBeInViewport();
 });
