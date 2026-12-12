@@ -359,7 +359,204 @@ figcaption {
   }
 }
 
-/* ---------- Spreads: capabilities, about, résumé, contact ---------- */
+/* ---------- Stack: languages and expertise ---------- */
+
+.stack {
+  display: grid;
+  row-gap: calc(76 * var(--u));
+  margin-inline: var(--gutter);
+  padding: calc(80.5 * var(--u)) 0 calc(96 * var(--u));
+  border-top: 1px solid var(--rule);
+}
+
+.stack-row {
+  display: grid;
+  grid-template-columns: calc(487 * var(--u)) minmax(0, 1fr);
+  column-gap: calc(120 * var(--u));
+  align-items: start;
+}
+
+.stack-body {
+  max-width: calc(720 * var(--u));
+}
+
+.lang-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: calc(30 * var(--u)) calc(40 * var(--u));
+  font: 700 calc(30 * var(--u)) / 1 var(--sans);
+  letter-spacing: -0.04em;
+}
+
+.lang-list li {
+  display: flex;
+  align-items: center;
+  gap: calc(18 * var(--u));
+}
+
+.lang-icon {
+  flex: none;
+  width: calc(44 * var(--u));
+  height: calc(44 * var(--u));
+  fill: currentColor;
+}
+
+/* Each area of expertise is a native disclosure; sharing a `name` means
+   opening one closes the others. */
+.expertise + .expertise {
+  margin-top: calc(30 * var(--u));
+}
+
+.expertise summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  list-style: none;
+  cursor: pointer;
+  transition: color 150ms linear;
+}
+
+.expertise summary::-webkit-details-marker {
+  display: none;
+}
+
+.expertise[open] summary,
+.expertise summary:hover {
+  color: var(--jade);
+}
+
+.expertise summary:focus-visible {
+  outline-offset: calc(6 * var(--u));
+}
+
+.expertise-title {
+  font: 700 calc(46 * var(--u)) / 1.05 var(--sans);
+  letter-spacing: -0.05em;
+}
+
+/* Plus when closed, minus when open. */
+.expertise-sign {
+  position: relative;
+  flex: none;
+  width: calc(26 * var(--u));
+  height: calc(26 * var(--u));
+}
+
+.expertise-sign::before,
+.expertise-sign::after {
+  content: '';
+  position: absolute;
+  top: calc(50% - 0.75px);
+  left: 0;
+  width: 100%;
+  height: 1.5px;
+  background: currentColor;
+}
+
+.expertise-sign::after {
+  transform: rotate(90deg);
+}
+
+.expertise[open] .expertise-sign::after {
+  transform: none;
+}
+
+.expertise-panel {
+  padding: calc(34 * var(--u)) 0 calc(18 * var(--u));
+}
+
+.flow {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  max-width: calc(560 * var(--u));
+  font: 400 calc(18 * var(--u)) / 1.2 var(--sans);
+  text-align: center;
+}
+
+.flow li {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(12 * var(--u));
+}
+
+.flow-icon {
+  width: calc(99 * var(--u));
+  height: calc(77 * var(--u));
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.flow-icon .thin {
+  stroke-width: 0.9;
+}
+
+.flow-icon .node {
+  fill: var(--ivory);
+}
+
+.flow-icon .ink-fill {
+  fill: currentColor;
+  stroke: none;
+}
+
+.flow-icon .j-fill {
+  fill: var(--jade);
+  stroke: none;
+}
+
+.flow-icon .j-line {
+  stroke: var(--jade);
+  stroke-width: 2.4;
+}
+
+/* Sits on the boundary between two steps, level with the icons. */
+.flow-arrow {
+  position: absolute;
+  top: calc(32.5 * var(--u));
+  left: calc(-13 * var(--u));
+  width: calc(26 * var(--u));
+  height: calc(12 * var(--u));
+  fill: none;
+  stroke: var(--jade);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.expertise-link {
+  margin-top: calc(24 * var(--u));
+  color: var(--jade);
+  font: 700 calc(22 * var(--u)) / 1.2 var(--sans);
+  letter-spacing: -0.03em;
+}
+
+.expertise-link a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.22em;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .expertise[open] .expertise-panel {
+    animation: expertise-reveal 220ms ease-out;
+  }
+}
+
+@keyframes expertise-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(calc(-6 * var(--u)));
+  }
+}
+
+/* ---------- Spreads: about, résumé, contact ---------- */
 
 .spread {
   display: grid;
@@ -627,6 +824,77 @@ main > :first-child {
     .scroll-spacer {
       height: 80svh;
     }
+  }
+
+  .stack {
+    row-gap: 44px;
+    padding: 28px 0 48px;
+  }
+
+  .stack-row {
+    display: block;
+  }
+
+  .stack-body {
+    max-width: none;
+    margin-top: 22px;
+  }
+
+  .lang-list {
+    gap: 22px 16px;
+    font-size: 21px;
+  }
+
+  .lang-list li {
+    gap: 12px;
+  }
+
+  .lang-icon {
+    width: 34px;
+    height: 34px;
+  }
+
+  .expertise + .expertise {
+    margin-top: 24px;
+  }
+
+  .expertise-title {
+    font-size: clamp(26px, 7.6vw, 40px);
+  }
+
+  .expertise-sign {
+    width: 20px;
+    height: 20px;
+  }
+
+  .expertise-panel {
+    padding: 24px 0 14px;
+  }
+
+  .flow {
+    max-width: 440px;
+    font-size: 14px;
+  }
+
+  .flow li {
+    gap: 8px;
+  }
+
+  .flow-icon {
+    width: 77px;
+    height: 60px;
+  }
+
+  .flow-arrow {
+    top: 25px;
+    left: -11px;
+    width: 22px;
+    height: 10px;
+  }
+
+  .expertise-link {
+    margin-top: 16px;
+    font-size: 18px;
   }
 
   figcaption {
