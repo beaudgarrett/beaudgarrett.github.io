@@ -9,6 +9,8 @@
  * into index.html. main.ts only shows and hides what is already on the page.
  */
 
+import { languageMark } from './icons.ts';
+
 interface Route {
   /** The tool or method the line passes through. */
   via: string;
@@ -163,7 +165,7 @@ function mapSvg(language: Language): string {
   const lang = slug(language.name);
 
   const lines = language.routes
-    .map((_, i) => `<path class="map-line" pathLength="1" d="${linePath(ys[i])}" />`)
+    .map((_, i) => `<path class="map-line" pathLength="1" style="--n:${i}" d="${linePath(ys[i])}" />`)
     .join('');
 
   const stops = language.routes
@@ -175,9 +177,9 @@ function mapSvg(language: Language): string {
         .map((line, k) => `<tspan x="${LABEL_X}" y="${n(firstLine + k * 16.5)}">${escape(line)}</tspan>`)
         .join('');
       return (
-        `<circle class="map-via" cx="${VIA_X}" cy="${y}" r="5.5" />` +
-        `<text class="map-via-label" x="${VIA_X}" y="${y - 14}" text-anchor="middle">${escape(route.via)}</text>` +
-        `<g class="map-stop" role="button" tabindex="0" data-route="${lang}-${slug(route.to)}" ` +
+        `<circle class="map-via" style="--n:${i}" cx="${VIA_X}" cy="${y}" r="5.5" />` +
+        `<text class="map-via-label" style="--n:${i}" x="${VIA_X}" y="${y - 14}" text-anchor="middle">${escape(route.via)}</text>` +
+        `<g class="map-stop" style="--n:${i}" role="button" tabindex="0" data-route="${lang}-${slug(route.to)}" ` +
         `aria-pressed="${route.selected ? 'true' : 'false'}" ` +
         `aria-label="${escape(`${route.to}, by way of ${route.via}`)}">` +
         `<rect class="map-hit" x="${STOP_X - 18}" y="${y - 24}" width="${WIDTH - STOP_X + 18}" height="48" />` +
@@ -194,6 +196,9 @@ function mapSvg(language: Language): string {
     `aria-label="${escape(`${language.name}: ${language.routes.map((r) => r.to).join(', ')}`)}">` +
     lines +
     `<circle class="map-via map-source" cx="${SOURCE_X}" cy="${MID}" r="7" />` +
+    // The language's mark sits above its name, where the lines begin.
+    `<svg class="map-logo" x="${SOURCE_X - 12}" y="${MID - 62}" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">` +
+    `<g>${languageMark(language.name)}</g></svg>` +
     `<text class="map-source-label" x="${SOURCE_X - 12}" y="${MID - 20}">${escape(language.name)}</text>` +
     stops +
     `</svg>`
@@ -236,7 +241,7 @@ export function capabilityMapMarkup(): string {
   ).join('');
 
   return (
-    `<div class="capmap-main">` +
+    `<div class="capmap-main" data-reveal>` +
     `<div class="map-tabs" role="tablist" aria-label="Languages">${tabs}</div>` +
     panels +
     `</div>` +

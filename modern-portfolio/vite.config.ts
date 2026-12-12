@@ -2,6 +2,7 @@ import { resolve } from 'node:path';
 import { defineConfig, type Plugin } from 'vite';
 import { capabilityMapMarkup } from './src/capability-map.ts';
 import { diagramMarkup } from './src/diagram.ts';
+import { languageListMarkup } from './src/icons.ts';
 
 /** Inlines the generated drawings so they are on the page without JavaScript. */
 function inlineDiagram(): Plugin {
@@ -10,7 +11,8 @@ function inlineDiagram(): Plugin {
     transformIndexHtml(html) {
       return html
         .replace('<!--diagram-->', diagramMarkup())
-        .replace('<!--capability-map-->', capabilityMapMarkup());
+        .replace('<!--capability-map-->', capabilityMapMarkup())
+        .replace('<!--language-list-->', languageListMarkup());
     },
   };
 }

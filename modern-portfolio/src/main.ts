@@ -7,6 +7,25 @@ window.addEventListener('load', () => {
   requestAnimationFrame(() => document.documentElement.classList.add('is-ready'));
 });
 
+/* ---------- Entrances: marks and icons animate in when first seen ---------- */
+
+if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+  // styles.css only hides and animates things under `.has-motion`, so nothing
+  // is ever hidden unless this script is running.
+  document.documentElement.classList.add('has-motion');
+  const seen = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        entry.target.classList.add('is-in');
+        seen.unobserve(entry.target);
+      }
+    },
+    { threshold: 0.3, rootMargin: '0px 0px -8% 0px' },
+  );
+  for (const block of document.querySelectorAll('[data-reveal]')) seen.observe(block);
+}
+
 /* ---------- Bultron diagram: layers separate as the page scrolls ---------- */
 
 const entry = document.querySelector<HTMLElement>('.entry-diagram');

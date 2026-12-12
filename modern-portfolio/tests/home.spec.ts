@@ -253,3 +253,66 @@ test('every route on the map leads somewhere real', async ({ page }) => {
     else expect((await page.request.get(href)).ok()).toBe(true);
   }
 });
+
+test('the skills section lists languages and four areas of expertise', async ({ page }) => {
+  const stack = page.locator('#stack');
+  await expect(stack.locator('.lang-list li')).toHaveText(['Python', 'TypeScript', 'SQL', 'Rust']);
+  await expect(stack.locator('.lang-list svg')).toHaveCount(4);
+  await expect(stack.locator('.expertise-title')).toHaveText([
+    'Machine learning',
+    'AI agents',
+    'Full-stack engineering',
+    'Automation',
+  ]);
+  // Every panel has three steps, its tools, and a link that goes somewhere real.
+  for (const panel of await stack.locator('.expertise').all()) {
+    await expect(panel.locator('.flow li')).toHaveCount(3);
+    expect(await panel.locator('.entry-meta li').count()).toBeGreaterThan(2);
+    const href = (await panel.locator('.expertise-link a').getAttribute('href'))!;
+    if (href.startsWith('#')) await expect(page.locator(href)).toHaveCount(1);
+    else expect((await page.request.get(href)).ok()).toBe(true);
+  }
+});
+
+test('expertise opens one area at a time, starting on AI agents', async ({ page }) => {
+  const area = (name: string) => page.locator('.expertise', { has: page.getByRole('heading', { name, exact: true }) });
+  await expect(area('AI agents')).toHaveAttribute('open', '');
+  await expect(area('AI agents').locator('.flow li')).toHaveText(['Planning', 'Memory', 'Verification']);
+  await expect(area('AI agents').getByRole('link', { name: 'Explore Bultron' })).toBeVisible();
+  await expect(area('Machine learning').locator('.flow')).toBeHidden();
+
+  await area('Machine learning').locator('summary').click();
+  await expect(area('Machine learning').locator('.flow li')).toHaveText(['Data', 'Training', 'Prediction']);
+  await expect(area('Machine learning').locator('.flow')).toBeVisible();
+  await expect(area('AI agents').locator('.flow')).toBeHidden();
+
+  await area('Machine learning').getByRole('link', { name: 'Explore gAIn' }).click();
+  await expect(page).toHaveURL(/#gain$/);
+  await expect(page.locator('#gain h3')).toBeInViewport();
+});
+
+test('marks and icons animate in when their block is first seen, and not before', async ({ page }) => {
+  await expect(page.locator('html')).toHaveClass(/has-motion/);
+  const blocks = page.locator('[data-reveal]');
+  await expect(blocks).toHaveCount(3);
+  await expect(page.locator('[data-reveal].is-in')).toHaveCount(0);
+
+  await page.locator('.lang-list').scrollIntoViewIfNeeded();
+  await expect(page.locator('.lang-list')).toHaveClass(/is-in/);
+  await expect(page.locator('.lang-list .lang-icon').first()).toHaveCSS('opacity', '1');
+
+  await page.locator('.capmap-main').scrollIntoViewIfNeeded();
+  await expect(page.locator('.capmap-main')).toHaveClass(/is-in/);
+  await expect(page.locator('#map-python .map-logo')).toHaveCount(1);
+  await expect(page.locator('#map-python')).toHaveCSS('opacity', '1');
+});
+
+test('with reduced motion nothing is hidden or animated', async ({ browser }) => {
+  const context = await browser.newContext({ reducedMotion: 'reduce' });
+  const page = await context.newPage();
+  await page.goto('/');
+  await expect(page.locator('html')).not.toHaveClass(/has-motion/);
+  await expect(page.locator('.lang-list li').first()).toHaveCSS('opacity', '1');
+  await expect(page.locator('#map-python .map-line').first()).toHaveCSS('animation-name', 'none');
+  await context.close();
+});
