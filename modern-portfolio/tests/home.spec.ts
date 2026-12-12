@@ -85,13 +85,14 @@ test('open-source projects link to their code; the rest have no made-up links', 
 });
 
 test('carries over the earlier site’s information', async ({ page }) => {
-  await expect(page.locator('#frankr .entry-body')).toContainText('agentic coding harness');
+  await expect(page.locator('#frankr .desc')).toHaveText('Agentic coding harness');
+  await expect(page.locator('#frankr .entry-body')).toContainText('Frankr coordinates terminal workflows');
   await expect(page.locator('#frankr .entry-meta li')).toHaveCount(8);
   await expect(page.locator('#capabilities .ledger-term')).toHaveText([
     'AI / Machine Learning',
     'Data Engineering',
     'Agentic Systems',
-    'Front-End / Product',
+    'Web / Product',
     'Cloud / Tools',
     'Automation',
     'Languages',
@@ -193,4 +194,12 @@ test('opens on Who I am, then the index, and leaves the school to the résumé',
   await expect(page.locator('main > :nth-child(2)')).toHaveClass('intro');
   await expect(page.locator('.intro h2')).toHaveText('Index');
   expect(await page.content()).not.toMatch(/Clemson|Building intelligent systems/i);
+});
+
+test('the page uses no em or en dashes', async ({ page }) => {
+  expect(await page.content()).not.toMatch(/[\u2013\u2014]/);
+  for (const path of ['/404.html', '/about/']) {
+    const response = await page.request.get(path);
+    expect(await response.text()).not.toMatch(/[\u2013\u2014]/);
+  }
 });

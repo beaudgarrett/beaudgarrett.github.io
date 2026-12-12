@@ -1,4 +1,4 @@
-# beaudgarrett.github.io — source
+# beaudgarrett.github.io source
 
 Source for <https://beaudgarrett.github.io/>. A small static site: plain HTML,
 CSS and TypeScript, bundled with Vite. No framework and no runtime dependencies.
