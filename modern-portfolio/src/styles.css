@@ -1,0 +1,726 @@
+/*
+ * Beau Garrett — portfolio
+ *
+ * The homepage is drawn on a 1440 × 1024 artboard. `--u` is one artboard
+ * pixel: on desktop it scales the whole composition to fit the window, so the
+ * index and its preview always share one screen. Below 900px the page
+ * switches to a stacked layout sized in ordinary px / vw.
+ */
+
+:root {
+  --ivory: #f5f0e9;
+  --ink: #11110f;
+  --jade: #007657;
+  --rule: #808080;
+
+  --sans: Helvetica, Arial, 'Liberation Sans', sans-serif;
+  --serif: 'Times New Roman', Times, 'Liberation Serif', serif;
+  --mono: 'Courier New', Courier, 'Liberation Mono', monospace;
+
+  /* Reading pages scale with width only. */
+  --u: clamp(0.72px, calc(100vw / 1440), 1.1px);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--ivory);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--ivory);
+  color: var(--ink);
+  font-family: var(--serif);
+  overflow-x: clip;
+}
+
+/* The homepage fits both dimensions of the window. */
+body.home {
+  --u: clamp(0.6px, min(calc(100vw / 1440), calc(100svh / 1024)), 1.25px);
+}
+
+h1,
+h2,
+h3,
+p,
+figure {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img,
+svg {
+  display: block;
+}
+
+:focus-visible {
+  outline: 2px solid var(--jade);
+  outline-offset: 4px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  left: 12px;
+  top: -80px;
+  z-index: 2;
+  padding: 8px 12px;
+  background: var(--ink);
+  color: var(--ivory);
+  font: 14px/1.2 var(--mono);
+}
+
+.skip-link:focus {
+  top: 12px;
+}
+
+.page {
+  width: min(100%, calc(1440 * var(--u)));
+  margin-inline: auto;
+}
+
+/* ---------- Masthead ---------- */
+
+.masthead {
+  display: grid;
+  grid-template-columns: calc(519 * var(--u)) 1fr auto;
+  align-items: center;
+  height: calc(70 * var(--u));
+  margin-inline: calc(33 * var(--u));
+  border-bottom: 1px solid var(--rule);
+}
+
+.brand {
+  font: 700 calc(34 * var(--u)) / calc(38 * var(--u)) var(--serif);
+  white-space: nowrap;
+}
+
+.tagline {
+  position: relative;
+  top: calc(2 * var(--u));
+  font: calc(17 * var(--u)) / calc(20 * var(--u)) var(--mono);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.nav {
+  position: relative;
+  top: calc(2.5 * var(--u));
+  display: flex;
+  gap: calc(34.5 * var(--u));
+  padding-right: calc(51 * var(--u));
+  font: calc(23 * var(--u)) / calc(28 * var(--u)) var(--serif);
+}
+
+.nav a:hover,
+.nav a[aria-current='page'],
+.brand a:hover {
+  color: var(--jade);
+}
+
+.brand a[aria-current='page']:hover {
+  color: inherit;
+}
+
+/* ---------- Homepage: index + stage ---------- */
+
+.index-layout {
+  display: grid;
+  grid-template-columns: calc(487 * var(--u)) minmax(0, 1fr);
+  column-gap: calc(43 * var(--u));
+  min-height: calc(954 * var(--u));
+  padding-inline: calc(39 * var(--u));
+}
+
+.index {
+  padding-top: calc(80.5 * var(--u));
+}
+
+.kicker {
+  font: italic 400 calc(28 * var(--u)) / calc(32 * var(--u)) var(--serif);
+}
+
+.title {
+  margin-top: calc(23 * var(--u));
+  font-size: calc(81 * var(--u));
+  line-height: 0.94;
+}
+
+.title-button {
+  display: block;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: 700 1em / 0.94 var(--sans);
+  letter-spacing: -0.0617em;
+  text-align: left;
+  cursor: pointer;
+  transition: color 150ms linear;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.title-button:focus-visible {
+  outline-offset: calc(6 * var(--u));
+}
+
+.title-button[aria-pressed='true'] {
+  color: var(--jade);
+}
+
+.keep {
+  white-space: nowrap;
+}
+
+/* Reserved for every title so selecting one never moves the layout. */
+.arrow {
+  display: inline-block;
+  width: 0.506em;
+  height: 0.506em;
+  margin-left: 0.185em;
+  vertical-align: 0.062em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 6;
+  opacity: 0;
+  transition: opacity 150ms linear;
+}
+
+.title-button[aria-pressed='true'] .arrow {
+  opacity: 1;
+}
+
+.desc {
+  margin-top: calc(10 * var(--u));
+  font: italic 400 calc(28 * var(--u)) / calc(32 * var(--u)) var(--serif);
+}
+
+.release {
+  margin-top: calc(19.5 * var(--u));
+  color: var(--jade);
+  font: calc(19 * var(--u)) / calc(22 * var(--u)) var(--mono);
+}
+
+.rule {
+  height: 0;
+  margin: calc(35.5 * var(--u)) 0 calc(29 * var(--u));
+  border: 0;
+  border-top: 1px solid var(--rule);
+}
+
+.project + .project {
+  margin-top: calc(41 * var(--u));
+}
+
+.project + .project .title {
+  margin-top: 0;
+}
+
+/* Previews share one grid cell: the stage keeps the size of its largest
+   panel, so swapping never shifts the page. */
+.stage {
+  display: grid;
+  align-items: center;
+  justify-items: center;
+  padding-bottom: calc(16 * var(--u));
+}
+
+.panel {
+  grid-area: 1 / 1;
+  min-width: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 150ms linear,
+    visibility 0s linear 150ms;
+}
+
+.panel.is-active {
+  opacity: 1;
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+.panel-diagram {
+  width: calc(832 * var(--u));
+  max-width: 100%;
+}
+
+.diagram {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 832 / 820;
+  overflow: visible;
+}
+
+.layer-label text {
+  font-family: var(--mono);
+  font-size: 19px;
+}
+
+.separation {
+  display: flex;
+  align-items: center;
+  height: calc(34 * var(--u));
+  margin-top: calc(16 * var(--u));
+  padding: 0 calc(22 * var(--u)) 0 calc(31 * var(--u));
+}
+
+.separation-end {
+  font: italic 400 calc(21 * var(--u)) / calc(24 * var(--u)) var(--serif);
+}
+
+/* The hairline is inset by half a thumb so the thumb centre travels its
+   full length. */
+.range {
+  --thumb: calc(18 * var(--u));
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  margin: 0 calc(10 * var(--u)) 0 calc(16 * var(--u));
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--jade);
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+  touch-action: pan-y;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.range::-webkit-slider-runnable-track {
+  height: var(--thumb);
+  background: linear-gradient(var(--rule), var(--rule)) center / calc(100% - var(--thumb)) 1px
+    no-repeat;
+}
+
+.range::-webkit-slider-thumb {
+  width: var(--thumb);
+  height: var(--thumb);
+  border: 0;
+  border-radius: 0;
+  background: var(--jade);
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.range::-moz-range-track {
+  height: var(--thumb);
+  background: linear-gradient(var(--rule), var(--rule)) center / calc(100% - var(--thumb)) 1px
+    no-repeat;
+}
+
+.range::-moz-range-thumb {
+  width: var(--thumb);
+  height: var(--thumb);
+  border: 0;
+  border-radius: 0;
+  background: var(--jade);
+}
+
+/* Keyboard focus rings the thumb rather than boxing the whole control. */
+.range:focus-visible {
+  outline: none;
+}
+
+.range:focus-visible::-webkit-slider-thumb {
+  outline: 2px solid var(--jade);
+  outline-offset: 3px;
+}
+
+.range:focus-visible::-moz-range-thumb {
+  outline: 2px solid var(--jade);
+  outline-offset: 3px;
+}
+
+.panel img {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  margin-inline: auto;
+}
+
+.panel-portrait img {
+  height: calc(776 * var(--u));
+}
+
+.panel-landscape {
+  width: calc(832 * var(--u));
+  max-width: 100%;
+}
+
+.panel-landscape img {
+  width: 100%;
+}
+
+figcaption {
+  margin-top: calc(26 * var(--u));
+  color: var(--jade);
+  font: calc(14 * var(--u)) / calc(16 * var(--u)) var(--mono);
+  text-align: center;
+}
+
+/* ---------- About ---------- */
+
+.about-layout {
+  display: grid;
+  grid-template-columns: calc(487 * var(--u)) minmax(0, 1fr);
+  column-gap: calc(120 * var(--u));
+  padding: calc(80.5 * var(--u)) calc(39 * var(--u)) calc(96 * var(--u));
+}
+
+.about-title {
+  margin-top: calc(23 * var(--u));
+  font: 700 calc(81 * var(--u)) / 0.94 var(--sans);
+  letter-spacing: -0.0617em;
+}
+
+.about-body {
+  max-width: calc(700 * var(--u));
+  padding-top: calc(55 * var(--u));
+}
+
+.prose p {
+  font: 400 calc(27 * var(--u)) / 1.36 var(--serif);
+}
+
+.prose p + p {
+  margin-top: 0.85em;
+}
+
+.ledger {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ledger li {
+  display: grid;
+  grid-template-columns: calc(250 * var(--u)) minmax(0, 1fr);
+  column-gap: calc(24 * var(--u));
+  align-items: baseline;
+  padding: calc(17 * var(--u)) 0;
+  border-top: 1px solid var(--rule);
+}
+
+.ledger li:last-child {
+  border-bottom: 1px solid var(--rule);
+}
+
+.ledger-term {
+  font: calc(16 * var(--u)) / 1.4 var(--mono);
+  text-transform: uppercase;
+}
+
+.ledger-detail {
+  font: italic 400 calc(22 * var(--u)) / 1.3 var(--serif);
+}
+
+.about-section {
+  margin-top: calc(64 * var(--u));
+}
+
+.about-section .kicker {
+  margin-bottom: calc(20 * var(--u));
+}
+
+.about-aside .rule {
+  margin: calc(35.5 * var(--u)) 0 calc(29 * var(--u));
+}
+
+.contact-list {
+  margin: calc(18 * var(--u)) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.contact-list li + li {
+  margin-top: calc(18 * var(--u));
+}
+
+.contact-label {
+  display: block;
+  font: calc(14 * var(--u)) / 1.4 var(--mono);
+  text-transform: uppercase;
+}
+
+.contact-list a {
+  display: inline-block;
+  color: var(--jade);
+  font: calc(19 * var(--u)) / 1.35 var(--mono);
+  overflow-wrap: anywhere;
+}
+
+.contact-list a:hover,
+.site-footer a:hover,
+.notfound a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.site-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  margin-inline: calc(33 * var(--u));
+  padding: calc(22 * var(--u)) 0 calc(30 * var(--u));
+  border-top: 1px solid var(--rule);
+  font: calc(14 * var(--u)) / 1.4 var(--mono);
+}
+
+.site-footer a {
+  color: var(--jade);
+}
+
+/* ---------- 404 ---------- */
+
+.notfound {
+  padding: calc(80.5 * var(--u)) calc(39 * var(--u)) calc(120 * var(--u));
+}
+
+.notfound .desc a {
+  color: var(--jade);
+}
+
+/* ---------- Stacked layout: phones and narrow windows ---------- */
+
+@media (max-width: 900px) {
+  :root,
+  body.home {
+    --u: 1px;
+  }
+
+  .page {
+    width: 100%;
+  }
+
+  .masthead {
+    grid-template-columns: 1fr auto;
+    height: 56px;
+    margin-inline: 18px;
+  }
+
+  .brand {
+    font-size: 22px;
+    line-height: 26px;
+  }
+
+  .tagline {
+    display: none;
+  }
+
+  .nav {
+    top: 1px;
+    gap: 18px;
+    padding-right: 0;
+    font-size: 17px;
+    line-height: 44px;
+  }
+
+  .index-layout {
+    display: block;
+    min-height: 0;
+    padding-inline: 18px;
+  }
+
+  .index {
+    padding: 26px 0 30px;
+  }
+
+  .kicker,
+  .desc {
+    font-size: 20px;
+    line-height: 24px;
+  }
+
+  .title {
+    margin-top: 10px;
+    font-size: clamp(40px, 11.6vw, 76px);
+  }
+
+  .desc {
+    margin-top: 6px;
+  }
+
+  .release {
+    margin-top: 8px;
+    font-size: 14px;
+    line-height: 18px;
+  }
+
+  .rule {
+    margin: 22px 0 18px;
+  }
+
+  .project + .project {
+    margin-top: 24px;
+  }
+
+  .stage {
+    align-items: start;
+    padding: 26px 0 44px;
+    border-top: 1px solid var(--rule);
+    scroll-margin-top: 0;
+  }
+
+  .panel-diagram,
+  .panel-landscape {
+    width: 100%;
+    max-width: 560px;
+  }
+
+  .diagram {
+    aspect-ratio: 845 / 820;
+  }
+
+  /* Larger label type once the diagram is scaled down to a phone. */
+  .diagram.is-compact .layer-label text {
+    font-size: 27px;
+  }
+
+  .separation {
+    height: 44px;
+    margin-top: 10px;
+    padding: 0;
+  }
+
+  .separation-end {
+    font-size: 17px;
+    line-height: 20px;
+  }
+
+  .range {
+    --thumb: 22px;
+    margin: 0 12px;
+  }
+
+  .panel-portrait img {
+    height: auto;
+    max-height: min(72svh, 760px);
+  }
+
+  figcaption {
+    margin-top: 16px;
+    font-size: 12px;
+    line-height: 16px;
+  }
+
+  .about-layout {
+    display: block;
+    padding: 26px 18px 56px;
+  }
+
+  .about-title {
+    margin-top: 10px;
+    font-size: clamp(40px, 11.6vw, 76px);
+  }
+
+  .about-body {
+    max-width: 640px;
+    padding-top: 34px;
+  }
+
+  .prose p {
+    font-size: 20px;
+  }
+
+  .ledger li {
+    display: block;
+    padding: 14px 0;
+  }
+
+  .ledger-term {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 13px;
+  }
+
+  .ledger-detail {
+    font-size: 19px;
+  }
+
+  .about-section {
+    margin-top: 40px;
+  }
+
+  .about-section .kicker {
+    margin-bottom: 14px;
+  }
+
+  .about-aside .rule {
+    margin: 22px 0 18px;
+  }
+
+  .contact-list {
+    margin-top: 12px;
+  }
+
+  .contact-list li + li {
+    margin-top: 14px;
+  }
+
+  .contact-label {
+    font-size: 12px;
+  }
+
+  .contact-list a {
+    min-height: 28px;
+    font-size: 15px;
+  }
+
+  .site-footer {
+    margin-inline: 18px;
+    padding: 18px 0 26px;
+    font-size: 12px;
+  }
+
+  .notfound {
+    padding: 26px 18px 80px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .title-button,
+  .arrow,
+  .panel {
+    transition: none;
+  }
+}
+
+@media print {
+  .panel {
+    transition: none;
+  }
+}
+
+.inline-link {
+  color: var(--jade);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}

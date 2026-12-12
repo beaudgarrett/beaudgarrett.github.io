@@ -1,0 +1,15 @@
+// Regenerates public/og.png (1200 × 630 social preview) from the built site.
+// Usage: npm run preview (in another terminal), then npm run og
+import { chromium } from '@playwright/test';
+import { dirname, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const url = process.argv[2] ?? 'http://localhost:4173/';
+const out = resolve(dirname(fileURLToPath(import.meta.url)), '../public/og.png');
+
+const browser = await chromium.launch();
+const page = await browser.newPage({ viewport: { width: 1200, height: 630 }, deviceScaleFactor: 1 });
+await page.goto(url, { waitUntil: 'networkidle' });
+await page.screenshot({ path: out });
+await browser.close();
+console.log(`Wrote ${out}`);
