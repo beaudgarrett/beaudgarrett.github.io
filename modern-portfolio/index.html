@@ -1,23 +1,153 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Beau Garrett — AI &amp; Software Engineering</title>
+    <meta
+      name="description"
+      content="Beau Garrett — AI and software engineering. Selected software: Bultron, a local AI research agent. Independent games: Blindside: Siege Strategy and The Line Is Still Open."
+    />
+    <meta name="theme-color" content="#F5F0E9" />
+    <link rel="canonical" href="https://beaudgarrett.github.io/" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Beau Garrett — AI & Software Engineering</title>
-    <meta name="description" content="Portfolio of Beau Garrett — Senior CS/AI student at Clemson University. AI, machine learning, software engineering, and automation projects." />
-    <meta name="theme-color" content="#060705" />
-    <meta property="og:title" content="Beau Garrett — AI & Software Engineering" />
-    <meta property="og:description" content="AI engineering, agentic systems, data engineering, and software. Flagship project: Frankr — an agentic coding harness." />
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Beau Garrett" />
+    <meta property="og:title" content="Beau Garrett — AI &amp; Software Engineering" />
+    <meta
+      property="og:description"
+      content="Selected software and independent games: Bultron, Blindside: Siege Strategy and The Line Is Still Open."
+    />
     <meta property="og:url" content="https://beaudgarrett.github.io/" />
-    <meta property="og:image" content="https://beaudgarrett.github.io/images/frankr.webp" />
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <meta property="og:image" content="https://beaudgarrett.github.io/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Beau Garrett's portfolio index: Bultron, Blindside and The Line Is Still Open beside a layered diagram."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="stylesheet" href="/src/styles.css" />
+    <script type="module" src="/src/main.ts"></script>
   </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+  <body class="home">
+    <a class="skip-link" href="#projects">Skip to projects</a>
+    <div class="page">
+      <header class="masthead">
+        <h1 class="brand"><a href="/" aria-current="page">BG/ Beau Garrett</a></h1>
+        <p class="tagline">AI &amp; Software Engineering</p>
+        <nav class="nav" aria-label="Primary">
+          <a href="/about/">About</a>
+          <a href="/resume.pdf">Résumé</a>
+        </nav>
+      </header>
+
+      <main class="index-layout">
+        <div class="index" id="projects">
+          <section aria-labelledby="h-software">
+            <h2 class="kicker" id="h-software">Selected software</h2>
+            <div class="project">
+              <h3 class="title">
+                <button
+                  class="title-button"
+                  type="button"
+                  data-project="bultron"
+                  aria-pressed="true"
+                  aria-controls="stage"
+                  aria-describedby="d-bultron"
+                >
+                  <span class="keep">Bultron<svg class="arrow" viewBox="0 0 41 41" aria-hidden="true" focusable="false"><path d="M3 3H38V38M38 3L3 38" /></svg></span>
+                </button>
+              </h3>
+              <p class="desc" id="d-bultron">A local AI research agent</p>
+            </div>
+          </section>
+
+          <hr class="rule" />
+
+          <section aria-labelledby="h-games">
+            <h2 class="kicker" id="h-games">Independent Games</h2>
+            <div class="project">
+              <h3 class="title">
+                <button
+                  class="title-button"
+                  type="button"
+                  data-project="blindside"
+                  aria-label="Blindside: Siege Strategy"
+                  aria-pressed="false"
+                  aria-controls="stage"
+                  aria-describedby="d-blindside r-blindside"
+                >
+                  <span class="keep">Blindside<svg class="arrow" viewBox="0 0 41 41" aria-hidden="true" focusable="false"><path d="M3 3H38V38M38 3L3 38" /></svg></span>
+                </button>
+              </h3>
+              <p class="desc" id="d-blindside">Siege Strategy · iOS</p>
+              <p class="release" id="r-blindside">Coming soon to the Apple App Store</p>
+            </div>
+            <div class="project">
+              <h3 class="title">
+                <button
+                  class="title-button"
+                  type="button"
+                  data-project="line"
+                  aria-pressed="false"
+                  aria-controls="stage"
+                  aria-describedby="d-line r-line"
+                >
+                  The Line Is<br /><span class="keep">Still Open<svg class="arrow" viewBox="0 0 41 41" aria-hidden="true" focusable="false"><path d="M3 3H38V38M38 3L3 38" /></svg></span>
+                </button>
+              </h3>
+              <p class="desc" id="d-line">Story-driven horror game</p>
+              <p class="release" id="r-line">Coming soon to Steam</p>
+            </div>
+          </section>
+        </div>
+
+        <div class="stage" id="stage" role="region" aria-label="Selected project preview">
+          <figure class="panel panel-diagram is-active" data-panel="bultron">
+            <svg
+              class="diagram"
+              viewBox="-6 0 832 820"
+              role="img"
+              aria-label="Conceptual diagram of Bultron as five stacked software layers. From top to bottom: Research loop, Verification, Memory, Model weights, Local inference."
+            ><!--diagram--></svg>
+            <div class="separation">
+              <span class="separation-end" aria-hidden="true">Assembled</span>
+              <input
+                class="range"
+                id="separation"
+                type="range"
+                min="0"
+                max="100"
+                step="1"
+                value="%DEFAULT_SEPARATION%"
+                aria-label="Layer separation, from assembled to exploded"
+              />
+              <span class="separation-end" aria-hidden="true">Exploded</span>
+            </div>
+          </figure>
+
+          <figure class="panel panel-portrait" data-panel="blindside">
+            <img
+              src="/assets/blindside.webp"
+              width="707"
+              height="1536"
+              alt="Blindside gameplay on a phone: a tiled island fortress above a lava sea with defensive towers along one edge, the message “Your island held 10 of 10 attacks”, a Deploy button and the Emberfall arena banner."
+            />
+            <figcaption>Blindside: Siege Strategy &nbsp;/&nbsp; Gameplay</figcaption>
+          </figure>
+
+          <figure class="panel panel-landscape" data-panel="line">
+            <img
+              src="/assets/dispatch.jpeg"
+              width="1320"
+              height="715"
+              alt="Title screen of The Line Is Still Open: a dark emergency dispatch desk lit by call-taking monitors and a phone console, with the menu New Game, Controls, Audio / Settings."
+            />
+            <figcaption>The Line Is Still Open &nbsp;/&nbsp; Title screen</figcaption>
+          </figure>
+        </div>
+      </main>
+    </div>
   </body>
 </html>

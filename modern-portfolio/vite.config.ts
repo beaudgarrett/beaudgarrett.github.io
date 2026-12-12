@@ -1,8 +1,28 @@
-import { defineConfig } from 'vite'
-import react from '@vitejs/plugin-react'
-import tailwindcss from '@tailwindcss/vite'
+import { resolve } from 'node:path';
+import { defineConfig, type Plugin } from 'vite';
+import { DEFAULT_SEPARATION, diagramMarkup } from './src/diagram.ts';
 
-// https://vite.dev/config/
+/** Inlines the generated Bultron diagram so it renders without JavaScript. */
+function inlineDiagram(): Plugin {
+  return {
+    name: 'inline-diagram',
+    transformIndexHtml(html) {
+      return html
+        .replace('<!--diagram-->', diagramMarkup())
+        .replace('%DEFAULT_SEPARATION%', String(DEFAULT_SEPARATION));
+    },
+  };
+}
+
 export default defineConfig({
-  plugins: [react(), tailwindcss()],
-})
+  plugins: [inlineDiagram()],
+  build: {
+    rollupOptions: {
+      input: {
+        home: resolve(import.meta.dirname, 'index.html'),
+        about: resolve(import.meta.dirname, 'about/index.html'),
+        notFound: resolve(import.meta.dirname, '404.html'),
+      },
+    },
+  },
+});
