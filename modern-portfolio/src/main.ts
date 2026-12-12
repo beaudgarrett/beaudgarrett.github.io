@@ -1,85 +1,66 @@
-import { LAYERS, labelOpacity, layerOffset } from './diagram.ts';
+import { DEFAULT_SEPARATION } from './diagram.ts';
 
 const stacked = window.matchMedia('(max-width: 900px)');
-const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-/* The old single-page site used in-page anchors; keep those links working. */
-const legacy = /^#(about|contact|resume)$/.exec(window.location.hash);
-if (legacy) window.location.replace(`/about/${legacy[0]}`);
-
-/* ---------- Project selection ---------- */
-
-const buttons = [...document.querySelectorAll<HTMLButtonElement>('[data-project]')];
-const panels = [...document.querySelectorAll<HTMLElement>('[data-panel]')];
-const stage = document.getElementById('stage');
-
-function select(button: HTMLButtonElement): void {
-  const id = button.dataset.project;
-  for (const b of buttons) b.setAttribute('aria-pressed', String(b === button));
-  for (const p of panels) p.classList.toggle('is-active', p.dataset.panel === id);
-}
-
-buttons.forEach((button, index) => {
-  // Hover selects with a mouse only, so touch never depends on it.
-  button.addEventListener('pointerenter', (event) => {
-    if (event.pointerType === 'mouse') select(button);
-  });
-  button.addEventListener('focus', () => select(button));
-  button.addEventListener('click', () => {
-    select(button);
-    // Stacked layout: the preview sits below the index, so bring it into view.
-    if (stacked.matches && stage) {
-      stage.scrollIntoView({
-        behavior: reducedMotion.matches ? 'auto' : 'smooth',
-        block: 'start',
-      });
-    }
-  });
-  button.addEventListener('keydown', (event) => {
-    const step = event.key === 'ArrowDown' ? 1 : event.key === 'ArrowUp' ? -1 : 0;
-    if (!step) return;
-    event.preventDefault();
-    buttons[(index + step + buttons.length) % buttons.length].focus();
-  });
+/* Smooth anchor scrolling starts after the first paint (see styles.css). */
+window.addEventListener('load', () => {
+  requestAnimationFrame(() => document.documentElement.classList.add('is-ready'));
 });
 
-/* ---------- Bultron diagram ---------- */
+/* ---------- Bultron diagram: layers separate as the page scrolls ---------- */
 
-const diagram = document.querySelector<SVGSVGElement>('.diagram');
-const range = document.querySelector<HTMLInputElement>('#separation');
+const entry = document.querySelector<HTMLElement>('.entry-diagram');
+const pin = entry?.querySelector<HTMLElement>('.entry-pin');
+const spacer = entry?.querySelector<HTMLElement>('.scroll-spacer');
+const diagram = pin?.querySelector<SVGSVGElement>('.diagram');
+const hint = entry?.querySelector<HTMLElement>('.scroll-hint');
 
-if (diagram && range) {
-  const layers = [...diagram.querySelectorAll<SVGGElement>('[data-layer]')].map((group) => ({
-    group,
-    index: Number(group.dataset.layer),
-    label: group.querySelector<SVGGElement>('.layer-label'),
-  }));
+if (entry && pin && spacer && diagram) {
+  /** Fully exploded separation, as drawn when the page does not scroll-animate. */
+  const full = DEFAULT_SEPARATION / 100;
 
-  const draw = (): void => {
-    const value = range.valueAsNumber;
-    const t = value / 100;
-    for (const { group, index, label } of layers) {
-      group.setAttribute('transform', `translate(0 ${layerOffset(index, t)})`);
-      if (label) label.style.opacity = String(labelOpacity(t));
-    }
-    range.setAttribute(
-      'aria-valuetext',
-      value === 0
-        ? 'Assembled'
-        : value === 100
-          ? `Exploded: ${LAYERS.join(', ')}`
-          : `${value}% exploded`,
-    );
+  /**
+   * How far the pinned entry has travelled through its scroll distance, 0–1.
+   * The spacer only exists when styles.css enables the pinned layout; without
+   * it (reduced motion) the diagram stays exploded.
+   */
+  const progress = (): number => {
+    const travel = spacer.offsetHeight;
+    if (travel <= 0) return 1;
+    const start =
+      entry.getBoundingClientRect().top + Number.parseFloat(getComputedStyle(entry).paddingTop);
+    const travelled = pin.getBoundingClientRect().top - start;
+    // Finish a little early so the exploded drawing holds before it unpins.
+    return Math.min(1, Math.max(0, travelled / (travel * 0.8)));
+  };
+
+  let queued = false;
+  const update = (): void => {
+    queued = false;
+    const p = progress();
+    // styles.css positions the layers and fades the labels from `--t`.
+    diagram.style.setProperty('--t', (p * full).toFixed(4));
+    diagram.dataset.progress = p.toFixed(3);
+    if (hint) hint.style.opacity = Math.max(0, 1 - p * 3).toFixed(3);
+  };
+  const schedule = (): void => {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(update);
   };
 
   // On phones, crop the drawing tighter and enlarge its labels (see CSS).
   const frame = (): void => {
     diagram.setAttribute('viewBox', stacked.matches ? '30 0 845 820' : '-6 0 832 820');
     diagram.classList.toggle('is-compact', stacked.matches);
+    schedule();
   };
 
-  range.addEventListener('input', draw);
+  window.addEventListener('scroll', schedule, { passive: true });
+  window.addEventListener('resize', schedule);
+  window.addEventListener('load', schedule);
   stacked.addEventListener('change', frame);
+  window.matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', schedule);
   frame();
-  draw();
+  update();
 }
