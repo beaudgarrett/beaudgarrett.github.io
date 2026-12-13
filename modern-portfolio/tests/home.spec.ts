@@ -258,8 +258,13 @@ test('every route on the map leads somewhere real', async ({ page }) => {
 
 test('the skills section lists languages and four areas of expertise', async ({ page }) => {
   const stack = page.locator('#stack');
-  await expect(stack.locator('.lang-list li')).toHaveText(['Python', 'TypeScript', 'SQL', 'Rust']);
-  await expect(stack.locator('.lang-list svg')).toHaveCount(4);
+  await expect(stack.locator('.lang-list li')).toHaveText([
+    'Python', 'TypeScript', 'SQL', 'Rust', 'Java', 'C#',
+    'C', 'C++', 'HTML', 'CSS', 'Go', 'Assembly',
+  ]);
+  // Every language has a mark with something drawn in it.
+  await expect(stack.locator('.lang-list svg')).toHaveCount(12);
+  await expect(stack.locator('.lang-list svg:has(path, ellipse)')).toHaveCount(12);
   await expect(stack.locator('.expertise-title')).toHaveText([
     'Machine learning',
     'AI agents',
@@ -318,4 +323,47 @@ test('with reduced motion nothing is hidden or animated', async ({ browser }) =>
   await expect(page.locator('.lang-list li').first()).toHaveCSS('opacity', '1');
   await expect(page.locator('#map-python .map-line').first()).toHaveCSS('animation-name', 'none');
   await context.close();
+});
+
+test('expertise areas slide open and closed instead of snapping', async ({ page }) => {
+  const area = (name: string) => page.locator('.expertise', { has: page.getByRole('heading', { name, exact: true }) });
+  await area('AI agents').scrollIntoViewIfNeeded();
+  const openHeight = await area('AI agents').locator('.expertise-panel').evaluate((el) => el.getBoundingClientRect().height);
+  expect(openHeight).toBeGreaterThan(150);
+
+  // Record both panels' heights on every frame while one opens and the other closes.
+  const samples = page.evaluate(
+    () =>
+      new Promise<{ opening: number[]; closing: number[] }>((resolve) => {
+        const panels = [...document.querySelectorAll<HTMLElement>('.expertise')];
+        const panel = (title: string) =>
+          panels.find((el) => el.querySelector('h3')!.textContent === title)!.querySelector<HTMLElement>('.expertise-panel')!;
+        const out = { opening: [] as number[], closing: [] as number[] };
+        const started = performance.now();
+        const tick = (): void => {
+          out.opening.push(panel('Automation').getBoundingClientRect().height);
+          out.closing.push(panel('AI agents').getBoundingClientRect().height);
+          if (performance.now() - started < 900) requestAnimationFrame(tick);
+          else resolve(out);
+        };
+        requestAnimationFrame(tick);
+      }),
+  );
+  await area('Automation').locator('summary').click();
+  const { opening, closing } = await samples;
+
+  // Each passes through several in-between heights instead of jumping.
+  const between = (values: number[], top: number) => new Set(values.filter((v) => v > 1 && v < top - 1).map(Math.round));
+  expect(between(opening, Math.max(...opening)).size).toBeGreaterThan(5);
+  expect(between(closing, openHeight).size).toBeGreaterThan(5);
+  expect(Math.max(...opening)).toBeGreaterThan(150);
+
+  // Then they settle: one open, the other closed.
+  await expect(area('Automation')).toHaveAttribute('open', '');
+  await expect(area('AI agents')).not.toHaveAttribute('open', '');
+  await expect(area('Automation').locator('.flow li')).toHaveText(['Workflows', 'CI/CD', 'Cloud']);
+
+  // Clicking the open area closes it.
+  await area('Automation').locator('summary').click();
+  await expect(area('Automation')).not.toHaveAttribute('open', '');
 });

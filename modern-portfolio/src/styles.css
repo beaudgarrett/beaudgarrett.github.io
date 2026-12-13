@@ -427,7 +427,7 @@ figcaption {
   display: none;
 }
 
-.expertise[open] summary,
+.expertise[open]:not(.is-closing) summary,
 .expertise summary:hover {
   color: var(--jade);
 }
@@ -460,11 +460,13 @@ figcaption {
   background: currentColor;
 }
 
+/* The upright bar turns flat as an area opens, and back as it closes. */
 .expertise-sign::after {
   transform: rotate(90deg);
+  transition: transform 480ms cubic-bezier(0.5, 0, 0.2, 1);
 }
 
-.expertise[open] .expertise-sign::after {
+.expertise[open]:not(.is-closing) .expertise-sign::after {
   transform: none;
 }
 
@@ -750,12 +752,12 @@ figcaption {
 /* Language marks: out of a jade blur, turning into place. */
 .has-motion .lang-list.is-in .lang-icon {
   animation: mark-in 950ms cubic-bezier(0.16, 1, 0.3, 1) both;
-  animation-delay: calc(var(--n) * 130ms);
+  animation-delay: calc(var(--n) * 70ms);
 }
 
 .has-motion .lang-list.is-in li span {
   animation: label-in 700ms cubic-bezier(0.16, 1, 0.3, 1) both;
-  animation-delay: calc(var(--n) * 130ms + 180ms);
+  animation-delay: calc(var(--n) * 70ms + 180ms);
 }
 
 /* Expertise icons: each one is drawn stroke by stroke, then its jade accent
