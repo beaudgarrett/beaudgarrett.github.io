@@ -26,6 +26,58 @@ if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && 'Intersect
   for (const block of document.querySelectorAll('[data-reveal]')) seen.observe(block);
 }
 
+/* ---------- Expertise: areas slide open and closed ---------- */
+
+const areas = [...document.querySelectorAll<HTMLDetailsElement>('.expertise')];
+
+if (areas.length && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  // The shared `name` makes the browser close the other areas instantly. From
+  // here the script keeps one open at a time, so both can move together.
+  for (const area of areas) area.removeAttribute('name');
+
+  const running = new WeakMap<HTMLDetailsElement, Animation>();
+  const timing: KeyframeAnimationOptions = { duration: 480, easing: 'cubic-bezier(0.5, 0, 0.2, 1)' };
+
+  const slide = (area: HTMLDetailsElement, open: boolean): void => {
+    const panel = area.querySelector<HTMLElement>('.expertise-panel');
+    if (!panel) return;
+    // Start from wherever the panel is now, so a change of mind reverses smoothly.
+    const from = area.open ? panel.getBoundingClientRect().height : 0;
+    running.get(area)?.cancel();
+    area.open = true;
+    area.classList.toggle('is-closing', !open);
+
+    const { paddingTop, paddingBottom } = getComputedStyle(panel);
+    const full = panel.offsetHeight;
+    const shut = { height: '0px', paddingTop: '0px', paddingBottom: '0px', opacity: 0 };
+    const wide = { height: `${full}px`, paddingTop, paddingBottom, opacity: 1 };
+    const start = { ...(open ? shut : wide), height: `${from}px` };
+
+    panel.style.overflow = 'hidden';
+    const animation = panel.animate([start, open ? wide : shut], timing);
+    running.set(area, animation);
+    animation.onfinish = () => {
+      panel.style.overflow = '';
+      running.delete(area);
+      if (!open) {
+        area.open = false;
+        area.classList.remove('is-closing');
+      }
+    };
+  };
+
+  for (const area of areas) {
+    area.querySelector('summary')?.addEventListener('click', (event) => {
+      event.preventDefault();
+      const opening = !area.open || area.classList.contains('is-closing');
+      for (const other of areas) {
+        if (other !== area && other.open && !other.classList.contains('is-closing')) slide(other, false);
+      }
+      slide(area, opening);
+    });
+  }
+}
+
 /* ---------- Bultron diagram: layers separate as the page scrolls ---------- */
 
 const entry = document.querySelector<HTMLElement>('.entry-diagram');
