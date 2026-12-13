@@ -1,5 +1,6 @@
 import { DEFAULT_SEPARATION } from './diagram.ts';
 import { revealPortrait } from './portrait.ts';
+import { streamIntro } from './intro.ts';
 
 const stacked = window.matchMedia('(max-width: 900px)');
 
@@ -25,6 +26,18 @@ if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && 'Intersect
     { threshold: 0.3, rootMargin: '0px 0px -8% 0px' },
   );
   for (const block of document.querySelectorAll('[data-reveal]')) seen.observe(block);
+}
+
+/* ---------- Introduction: written out token by token ---------- */
+
+{
+  // As with the portrait below, an inline script in <head> holds the text back
+  // (`intro-wait`) so it never flashes before it is generated.
+  const root = document.documentElement;
+  const release = (): void => root.classList.remove('intro-wait');
+  const blocks = [...document.querySelectorAll('#about :is(.kicker, .title, .desc, .prose p)')];
+  if (blocks.length && root.classList.contains('intro-wait')) streamIntro(blocks, release);
+  else release();
 }
 
 /* ---------- Portrait: resolves out of noise ---------- */

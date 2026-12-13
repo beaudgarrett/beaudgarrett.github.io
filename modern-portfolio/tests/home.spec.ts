@@ -455,3 +455,39 @@ test('with reduced motion the portrait is simply shown', async ({ browser }) => 
   await expect(page.locator('html')).not.toHaveClass(/portrait-wait/);
   await context.close();
 });
+
+test('the introduction is written out token by token without moving anything', async ({ page }) => {
+  await page.goto('/', { waitUntil: 'commit' });
+  const about = page.locator('#about');
+  await expect(about.locator('.tok').first()).toBeAttached();
+
+  // The whole text is in place from the start, cut into tokens.
+  await expect(about.locator('.title')).toHaveText('Who I am');
+  expect(await about.locator('.title .tok').allTextContents()).toEqual(['Who', 'I', 'am']);
+  const heightWhileWriting = await about.evaluate((el) => el.getBoundingClientRect().height);
+
+  // Tokens come out in order: part way through, the written ones are a prefix.
+  await expect.poll(() => about.locator('.tok.is-out').count()).toBeGreaterThan(8);
+  const order = await about.locator('.tok').evaluateAll((tokens) => tokens.map((t) => t.classList.contains('is-out')));
+  expect(order.lastIndexOf(true)).toBe(order.filter(Boolean).length - 1);
+  await expect(about.locator('.tok.is-head')).toHaveCount(1);
+
+  // When it finishes, the markup is exactly as it was written in index.html.
+  await expect(about.locator('.tok')).toHaveCount(0);
+  await expect(about.locator('.title')).toHaveText('Who I am');
+  expect(await about.locator('.title').innerHTML()).toBe('Who I am');
+  await expect(about.locator('.desc')).toHaveText('B.S. Computer Science & AI');
+  await expect(about.locator('.prose p').first()).toContainText('architecting multi-agent coding systems.');
+  await expect(page.locator('html')).not.toHaveClass(/intro-wait/);
+  expect(await about.evaluate((el) => el.getBoundingClientRect().height)).toBe(heightWhileWriting);
+});
+
+test('with reduced motion the introduction is simply shown', async ({ browser }) => {
+  const context = await browser.newContext({ reducedMotion: 'reduce' });
+  const page = await context.newPage();
+  await page.goto('/');
+  await expect(page.locator('#about .title')).toHaveCSS('opacity', '1');
+  await expect(page.locator('#about .tok')).toHaveCount(0);
+  await expect(page.locator('html')).not.toHaveClass(/intro-wait/);
+  await context.close();
+});

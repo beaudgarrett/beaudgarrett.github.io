@@ -970,6 +970,45 @@ main > :first-child {
   height: auto;
 }
 
+/* The introduction is written out token by token (intro.ts). The text keeps
+   its place throughout, so nothing moves; only each token's opacity changes. */
+.intro-wait #about :is(.kicker, .title, .desc, .prose p) {
+  opacity: 0;
+}
+
+.tok {
+  position: relative;
+  opacity: 0;
+}
+
+/* A new token lands in jade and settles to the colour of the text. */
+.tok.is-out {
+  opacity: 1;
+  animation: tok-in 520ms ease-out;
+}
+
+@keyframes tok-in {
+  from {
+    color: var(--jade);
+  }
+}
+
+/* The cursor sits just after the newest token. */
+.tok::after {
+  content: '';
+  position: absolute;
+  left: calc(100% + 0.08em);
+  bottom: 0.14em;
+  width: 0.42em;
+  height: 0.74em;
+  background: var(--jade);
+  opacity: 0;
+}
+
+.tok.is-head::after {
+  opacity: 1;
+}
+
 /* The portrait resolves out of noise (portrait.ts). Until that script takes
    over, an inline script in <head> keeps the photo from flashing first. */
 .portrait-wait .portrait img {
