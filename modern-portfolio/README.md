@@ -30,6 +30,10 @@ it, edit the `LANGUAGES` list there: each language has one to three routes, and
 each route names the tool it passes through, the capability it reaches, and the
 sentence and link shown when it is selected.
 
+The portrait at the top resolves out of noise when the page loads
+(`src/portrait.ts`). To change the pace or the number of steps, edit `STEPS`
+and `STEP_MS` there. Visitors who ask for reduced motion just see the photo.
+
 Static files in `public/` are copied as they are: project screenshots in
 `public/images/` and `public/assets/`, `resume.pdf`, `favicon.svg` and the social
 preview `og.png`.

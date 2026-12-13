@@ -1,4 +1,5 @@
 import { DEFAULT_SEPARATION } from './diagram.ts';
+import { revealPortrait } from './portrait.ts';
 
 const stacked = window.matchMedia('(max-width: 900px)');
 
@@ -24,6 +25,22 @@ if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && 'Intersect
     { threshold: 0.3, rootMargin: '0px 0px -8% 0px' },
   );
   for (const block of document.querySelectorAll('[data-reveal]')) seen.observe(block);
+}
+
+/* ---------- Portrait: resolves out of noise ---------- */
+
+{
+  // An inline script in <head> holds the photo back (`portrait-wait`) so it
+  // never flashes before the animation; this releases it either way.
+  const root = document.documentElement;
+  const release = (): void => root.classList.remove('portrait-wait');
+  const frame = document.querySelector<HTMLElement>('.portrait');
+  const photo = frame?.querySelector('img');
+  if (frame && photo && root.classList.contains('portrait-wait') && 'IntersectionObserver' in window) {
+    photo.decode().then(() => revealPortrait(frame, photo, release), release);
+  } else {
+    release();
+  }
 }
 
 /* ---------- Expertise: areas slide open and closed ---------- */

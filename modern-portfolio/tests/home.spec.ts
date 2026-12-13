@@ -402,3 +402,56 @@ test('the icons are drawn again every time an area opens', async ({ page }) => {
   expect(await stagesWhileOpening('Machine learning')).toBeGreaterThan(5);
   expect(await stagesWhileOpening('Automation')).toBeGreaterThan(5);
 });
+
+test('the portrait resolves out of noise into the photo itself', async ({ page }) => {
+  // Reload so the animation is watched from its first frame.
+  await page.goto('/', { waitUntil: 'commit' });
+  const frame = page.locator('#about .portrait');
+  await expect(frame.locator('canvas')).toHaveCount(1);
+  await expect(frame.locator('.portrait-note')).toHaveText(/^Denoising \d\d \/ \d\d$/);
+
+  // At the last step, compare the canvas with the photo drawn at the same size.
+  const difference = await page.evaluate(
+    () =>
+      new Promise<number>((resolve) => {
+        const el = document.querySelector('#about .portrait')!;
+        const compare = (): void => {
+          const canvas = el.querySelector('canvas')!;
+          const shown = canvas.getContext('2d')!.getImageData(0, 0, canvas.width, canvas.height).data;
+          const copy = document.createElement('canvas');
+          copy.width = canvas.width;
+          copy.height = canvas.height;
+          const ctx = copy.getContext('2d')!;
+          ctx.imageSmoothingQuality = 'high';
+          ctx.drawImage(el.querySelector('img')!, 0, 0, copy.width, copy.height);
+          const photo = ctx.getImageData(0, 0, copy.width, copy.height).data;
+          let total = 0;
+          for (let i = 0; i < shown.length; i++) total += Math.abs(shown[i] - photo[i]);
+          resolve(total / shown.length);
+        };
+        if (el.classList.contains('is-resolved')) return compare();
+        new MutationObserver((_, observer) => {
+          if (!el.classList.contains('is-resolved')) return;
+          observer.disconnect();
+          compare();
+        }).observe(el, { attributes: true, attributeFilter: ['class'] });
+      }),
+  );
+  expect(difference).toBe(0);
+
+  // The canvas then lifts away and leaves the real photo.
+  await expect(frame.locator('canvas')).toHaveCount(0);
+  await expect(frame.locator('.portrait-note')).toHaveCount(0);
+  await expect(frame.locator('img')).toHaveCSS('opacity', '1');
+  await expect(page.locator('html')).not.toHaveClass(/portrait-wait/);
+});
+
+test('with reduced motion the portrait is simply shown', async ({ browser }) => {
+  const context = await browser.newContext({ reducedMotion: 'reduce' });
+  const page = await context.newPage();
+  await page.goto('/');
+  await expect(page.locator('#about .portrait img')).toHaveCSS('opacity', '1');
+  await expect(page.locator('#about .portrait canvas')).toHaveCount(0);
+  await expect(page.locator('html')).not.toHaveClass(/portrait-wait/);
+  await context.close();
+});
