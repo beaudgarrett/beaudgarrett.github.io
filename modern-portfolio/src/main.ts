@@ -46,6 +46,13 @@ if (areas.length && !window.matchMedia('(prefers-reduced-motion: reduce)').match
     running.get(area)?.cancel();
     area.open = true;
     area.classList.toggle('is-closing', !open);
+    if (open) {
+      // Safari lets the icons finish drawing while their area is still closed,
+      // so rewind them by hand: every opening draws them again in any browser.
+      panel.classList.add('is-rewound');
+      void panel.offsetWidth;
+      panel.classList.remove('is-rewound');
+    }
 
     const { paddingTop, paddingBottom } = getComputedStyle(panel);
     const full = panel.offsetHeight;

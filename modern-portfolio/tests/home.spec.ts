@@ -367,3 +367,38 @@ test('expertise areas slide open and closed instead of snapping', async ({ page 
   await area('Automation').locator('summary').click();
   await expect(area('Automation')).not.toHaveAttribute('open', '');
 });
+
+test('the icons are drawn again every time an area opens', async ({ page }) => {
+  const summary = (name: string) =>
+    page.locator('.expertise', { has: page.getByRole('heading', { name, exact: true }) }).locator('summary');
+  await summary('AI agents').scrollIntoViewIfNeeded();
+  await expect(page.locator('.stack-body[data-reveal]')).toHaveClass(/is-in/);
+  await page.waitForTimeout(2200); // let the first entrance finish
+
+  // How many different stages of the first icon's outline are seen while `name` opens.
+  const stagesWhileOpening = async (name: string): Promise<number> => {
+    const stages = page.evaluate(
+      (title) =>
+        new Promise<number>((resolve) => {
+          const area = [...document.querySelectorAll('.expertise')].find((el) => el.querySelector('h3')!.textContent === title)!;
+          const stroke = area.querySelector('.flow-icon [pathLength]')!;
+          const seen = new Set<string>();
+          const started = performance.now();
+          const tick = (): void => {
+            if (area.hasAttribute('open')) seen.add(getComputedStyle(stroke).strokeDashoffset);
+            if (performance.now() - started < 1400) requestAnimationFrame(tick);
+            else resolve(seen.size);
+          };
+          requestAnimationFrame(tick);
+        }),
+      name,
+    );
+    await summary(name).click();
+    return stages;
+  };
+
+  // A first opening, a second area, then back to the first: each one draws.
+  expect(await stagesWhileOpening('Automation')).toBeGreaterThan(5);
+  expect(await stagesWhileOpening('Machine learning')).toBeGreaterThan(5);
+  expect(await stagesWhileOpening('Automation')).toBeGreaterThan(5);
+});

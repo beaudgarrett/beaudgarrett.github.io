@@ -798,6 +798,13 @@ figcaption {
   animation: fade-up 600ms cubic-bezier(0.16, 1, 0.3, 1) 1180ms both;
 }
 
+/* main.ts sets this for an instant as an area opens, which restarts every
+   animation inside it. */
+.expertise-panel.is-rewound,
+.expertise-panel.is-rewound * {
+  animation: none !important;
+}
+
 /* Capability Map: the mark lands, the lines trace out, each stop arrives. Runs
    when the map scrolls in and again whenever a language is chosen. */
 .has-motion .is-in .map-logo g {
