@@ -28,6 +28,16 @@
     />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="stylesheet" href="/src/styles.css" />
+    <script>
+      // Hold the portrait back until main.ts animates it in. If that script
+      // never arrives, show the photo anyway after a few seconds.
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('portrait-wait');
+        setTimeout(function () {
+          document.documentElement.classList.remove('portrait-wait');
+        }, 4000);
+      }
+    </script>
     <script type="module" src="/src/main.ts"></script>
   </head>
   <body class="home" id="top">
@@ -50,15 +60,16 @@
             <p class="kicker">About</p>
             <h2 class="title" id="h-about">Who I am</h2>
             <p class="desc">B.S. Computer Science &amp; AI</p>
-            <img
-              class="portrait"
-              src="/images/headshot.webp"
-              width="720"
-              height="900"
-              decoding="async"
-              fetchpriority="high"
-              alt="Portrait of Beau Garrett in a dark suit and navy tie."
-            />
+            <div class="portrait">
+              <img
+                src="/images/headshot.webp"
+                width="720"
+                height="900"
+                decoding="async"
+                fetchpriority="high"
+                alt="Portrait of Beau Garrett in a dark suit and navy tie."
+              />
+            </div>
           </div>
           <div class="spread-body">
             <div class="prose">
