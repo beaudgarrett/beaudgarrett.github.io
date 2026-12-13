@@ -752,12 +752,12 @@ figcaption {
 /* Language marks: out of a jade blur, turning into place. */
 .has-motion .lang-list.is-in .lang-icon {
   animation: mark-in 950ms cubic-bezier(0.16, 1, 0.3, 1) both;
-  animation-delay: calc(var(--n) * 130ms);
+  animation-delay: calc(var(--n) * 70ms);
 }
 
 .has-motion .lang-list.is-in li span {
   animation: label-in 700ms cubic-bezier(0.16, 1, 0.3, 1) both;
-  animation-delay: calc(var(--n) * 130ms + 180ms);
+  animation-delay: calc(var(--n) * 70ms + 180ms);
 }
 
 /* Expertise icons: each one is drawn stroke by stroke, then its jade accent

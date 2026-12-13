@@ -258,8 +258,13 @@ test('every route on the map leads somewhere real', async ({ page }) => {
 
 test('the skills section lists languages and four areas of expertise', async ({ page }) => {
   const stack = page.locator('#stack');
-  await expect(stack.locator('.lang-list li')).toHaveText(['Python', 'TypeScript', 'SQL', 'Rust']);
-  await expect(stack.locator('.lang-list svg')).toHaveCount(4);
+  await expect(stack.locator('.lang-list li')).toHaveText([
+    'Python', 'TypeScript', 'SQL', 'Rust', 'Java', 'C#',
+    'C', 'C++', 'HTML', 'CSS', 'Go', 'Assembly',
+  ]);
+  // Every language has a mark with something drawn in it.
+  await expect(stack.locator('.lang-list svg')).toHaveCount(12);
+  await expect(stack.locator('.lang-list svg:has(path, ellipse)')).toHaveCount(12);
   await expect(stack.locator('.expertise-title')).toHaveText([
     'Machine learning',
     'AI agents',
