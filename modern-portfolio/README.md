@@ -30,6 +30,10 @@ it, edit the `LANGUAGES` list there: each language has one to three routes, and
 each route names the tool it passes through, the capability it reaches, and the
 sentence and link shown when it is selected.
 
+The introduction at the top is written out token by token when the page loads
+(`src/intro.ts`), with the words cut into pieces the way a tokenizer cuts them.
+The pace is set where the schedule is built in `streamIntro`.
+
 The portrait at the top resolves out of noise when the page loads
 (`src/portrait.ts`). To change the pace or the number of steps, edit `STEPS`
 and `STEP_MS` there. Visitors who ask for reduced motion just see the photo.

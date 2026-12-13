@@ -29,12 +29,12 @@
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="stylesheet" href="/src/styles.css" />
     <script>
-      // Hold the portrait back until main.ts animates it in. If that script
-      // never arrives, show the photo anyway after a few seconds.
+      // Hold the introduction and the portrait back until main.ts animates
+      // them in. If that script never arrives, show them after a few seconds.
       if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        document.documentElement.classList.add('portrait-wait');
+        document.documentElement.classList.add('intro-wait', 'portrait-wait');
         setTimeout(function () {
-          document.documentElement.classList.remove('portrait-wait');
+          document.documentElement.classList.remove('intro-wait', 'portrait-wait');
         }, 4000);
       }
     </script>
