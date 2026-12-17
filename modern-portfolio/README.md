@@ -30,9 +30,11 @@ it, edit the `LANGUAGES` list there: each language has one to three routes, and
 each route names the tool it passes through, the capability it reaches, and the
 sentence and link shown when it is selected.
 
-Only the short bio is written out token by token when the page loads
+Only the quotation is written out token by token when the page loads
 (`src/intro.ts`), with the words cut into pieces the way a tokenizer cuts them.
 The pace is set where the schedule is built in `streamIntro`.
+
+The two SVG ribbons beside the portrait move while visible. Their paths are computed in `src/diagram.ts` and the loop in `src/main.ts` stops offscreen and with reduced motion.
 
 The portrait at the top resolves out of noise when the page loads
 (`src/portrait.ts`). To change the pace or the number of steps, edit `STEPS`

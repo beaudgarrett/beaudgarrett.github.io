@@ -43,3 +43,23 @@ test('the pinned Bultron entry fits on screen', async ({ page, viewport }) => {
   const height = viewport!.width > 900 ? pin : toFigure;
   expect(height + masthead).toBeLessThanOrEqual(viewport!.height);
 });
+
+test('both ribbons move without hover and settle when reduced motion is requested', async ({ page }) => {
+  await page.goto('/');
+  const ribbons = page.locator('.signal path');
+  await expect(ribbons).toHaveCount(2);
+  const paths = () => ribbons.evaluateAll(nodes => nodes.map(node => node.getAttribute('d')));
+  const start = await paths();
+  const portrait = page.locator('.portrait img');
+  const position = await portrait.boundingBox();
+  await expect.poll(async () => (await paths()).every((d, i) => d !== start[i])).toBe(true);
+  expect(await portrait.boundingBox()).toEqual(position);
+
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+  const resting = await paths();
+  await page.waitForTimeout(200);
+  expect(await paths()).toEqual(resting);
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await expect.poll(async () => (await paths()).every((d, i) => d !== resting[i])).toBe(true);
+});

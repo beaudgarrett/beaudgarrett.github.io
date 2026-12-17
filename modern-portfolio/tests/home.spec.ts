@@ -11,6 +11,9 @@ const PROJECTS = [
   ['echo-runner', 'Echo Runner'],
 ] as const;
 
+const APP_STORE = 'https://apps.apple.com/us/app/blindside-siege-strategy/id6839376496';
+const QUOTE = '“The true test of an autonomous system is not just what it generates, but its capacity to verify, refine, and correct its own work.”';
+
 const SOURCES = {
   celestiml: 'https://github.com/beaudgarrett/celestiml',
   gain: 'https://github.com/beaudgarrett/gAIn',
@@ -68,14 +71,16 @@ test('open-source projects link to their code; the rest have no made-up links', 
   const external = await page
     .locator('#work a[href^="http"]')
     .evaluateAll((links) => [...new Set(links.map((a) => a.getAttribute('href')))].sort());
-  expect(external).toEqual(Object.values(SOURCES).sort());
+  expect(external).toEqual([...Object.values(SOURCES), APP_STORE].sort());
 
-  for (const id of ['bultron', 'frankr', 'blindside', 'the-line-is-still-open']) {
+  for (const id of ['bultron', 'frankr', 'the-line-is-still-open']) {
     await expect(page.locator(`#${id} h3 a`)).toHaveCount(0);
     await expect(page.locator(`#${id} .arrow`)).toHaveCount(0);
   }
   await expect(page.locator('#frankr .release')).toHaveText('Coming soon');
-  await expect(page.locator('#blindside .release')).toHaveText('Coming soon to the Apple App Store');
+  await expect(page.locator('#blindside h3 a')).toHaveAttribute('href', APP_STORE);
+  await expect(page.getByRole('link', { name: 'Download on the App Store' })).toHaveAttribute('href', APP_STORE);
+  await expect(page.locator('#blindside')).not.toContainText('Coming soon');
   await expect(page.locator('#the-line-is-still-open .release')).toHaveText('Coming soon to Steam');
   await expect(page.locator('video, audio, iframe')).toHaveCount(0);
 });
@@ -84,7 +89,8 @@ test('carries over the earlier site’s information', async ({ page }) => {
   await expect(page.locator('#frankr .desc')).toHaveText('Agentic coding harness');
   await expect(page.locator('#frankr .entry-body')).toContainText('Frankr coordinates terminal workflows');
   await expect(page.locator('#frankr .entry-meta li')).toHaveCount(8);
-  await expect(page.locator('#about')).toContainText('I build AI agents that check their own work.');
+  await expect(page.locator('#about blockquote')).toHaveText(QUOTE);
+  await expect(page.locator('#about figcaption')).toHaveText('Beau Garrett');
   await expect(page.locator('#about .portrait img')).toHaveAttribute('src', '/images/headshot.webp');
   await expect(page.locator('#resume')).toContainText('machine learning research');
   await expect(page.locator('#contact')).toContainText('always open to discussing new projects');
@@ -465,7 +471,7 @@ test('the introduction is written out token by token without moving anything', a
   await expect(about.locator('.title')).toHaveText('Beau Garrett');
   await expect(about.locator('.title .tok')).toHaveCount(0);
   await expect(about.locator('.actions a').first()).toBeInViewport();
-  expect((await about.locator('.prose .tok').allTextContents()).slice(0, 4)).toEqual(['I', 'build', 'AI', 'agents']);
+  expect((await about.locator('.prose .tok').allTextContents()).slice(0, 4)).toEqual(['“The', 'true', 'test', 'of']);
   const heightWhileWriting = await about.evaluate((el) => el.getBoundingClientRect().height);
 
   // Tokens come out in order: part way through, the written ones are a prefix.
@@ -479,7 +485,7 @@ test('the introduction is written out token by token without moving anything', a
   await expect(about.locator('.title')).toHaveText('Beau Garrett');
   expect(await about.locator('.title').innerHTML()).toBe('Beau Garrett');
   await expect(about.locator('.desc')).toHaveText('B.S. Computer Science & AI');
-  await expect(about.locator('.prose p').first()).toContainText('Frankr helps coding agents find and fix mistakes.');
+  await expect(about.locator('.prose p').first()).toHaveText(QUOTE);
   await expect(page.locator('html')).not.toHaveClass(/intro-wait/);
   expect(await about.evaluate((el) => el.getBoundingClientRect().height)).toBe(heightWhileWriting);
 });

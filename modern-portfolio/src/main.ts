@@ -1,4 +1,4 @@
-import { DEFAULT_SEPARATION } from './diagram.ts';
+import { DEFAULT_SEPARATION, signalPaths } from './diagram.ts';
 import { revealPortrait } from './portrait.ts';
 import { streamIntro } from './intro.ts';
 import { attachRipples } from './ripple.ts';
@@ -43,6 +43,49 @@ if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && 'Intersect
   const blocks = [...document.querySelectorAll('#about .prose p')];
   if (blocks.length && root.classList.contains('intro-wait')) streamIntro(blocks, release);
   else release();
+}
+
+/* Animate the two ribbons only while the portrait is visible. */
+{
+  const signal = document.querySelector<SVGSVGElement>('.signal');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  if (signal && 'IntersectionObserver' in window) {
+    const [left, right] = signal.querySelectorAll('path');
+    let visible = false;
+    let frame = 0;
+    let phase = 0;
+    let previous = 0;
+    const paint = (): void => {
+      const [a, b] = signalPaths(phase);
+      left.setAttribute('d', a);
+      right.setAttribute('d', b);
+    };
+    const tick = (now: number): void => {
+      const elapsed = now - previous;
+      if (elapsed >= 1000 / 32) {
+        phase += Math.min(elapsed, 80) * 2 * Math.PI / 6800;
+        previous = now;
+        paint();
+      }
+      frame = requestAnimationFrame(tick);
+    };
+    const sync = (): void => {
+      cancelAnimationFrame(frame);
+      if (reduced.matches) {
+        phase = 0;
+        paint();
+      } else if (visible && !document.hidden) {
+        previous = performance.now();
+        frame = requestAnimationFrame(tick);
+      }
+    };
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      sync();
+    }).observe(signal);
+    reduced.addEventListener('change', sync);
+    document.addEventListener('visibilitychange', sync);
+  }
 }
 
 /* ---------- Portrait: resolves out of noise ---------- */

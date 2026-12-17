@@ -125,13 +125,28 @@ export function diagramMarkup(): string {
   return guides + [4, 3, 2, 1, 0].map((i) => layer(i)).join('');
 }
 
-// Extend the fine-line ribbon from Bultron's inference layer behind the portrait.
-// Cubic paths keep the drawing resolution-independent and off the runtime path.
-export function signalMarkup(): string {
-  let paths = '';
+// Each strand follows the same wave with a small phase difference. Extend
+// the ends beneath the photo so the animated curves meet the edges cleanly.
+export function signalPaths(phase: number): [string, string] {
+  let left = '';
+  let right = '';
   for (let i = 0; i <= 42; i++) {
     const t = i / 42;
-    paths += `M0 ${n(202 + 126 * t)}C80 ${n(212 + 120 * t)} 84 ${n(22 + 350 * t)} 212 208S402 352 462 ${n(220 - 100 * t)}S524 ${n(40 + 245 * t)} 600 ${n(55 + 160 * t)}`;
+    const a = phase + 1.9 * t;
+    const b = phase - 1.6 * t;
+    const start = n(202 + 126 * t + 34 * Math.sin(a));
+    const bend = n(212 + 120 * t + 74 * Math.sin(a - 1.5));
+    const crest = n(22 + 350 * t + 84 * Math.sin(a - 3));
+    left += `M0 ${start}C80 ${bend} 84 ${crest} 212 208`;
+
+    const twist = 220 - 100 * t + 48 * Math.sin(b);
+    const rise = n(40 + 245 * t + 72 * Math.sin(b - 1.6));
+    const end = n(55 + 160 * t + 34 * Math.sin(b - 3.2));
+    right += `M390 285Q426 310 462 ${n(twist)}C498 ${n(2 * twist - 310)} 524 ${rise} 600 ${end}`;
   }
-  return `<path d="${paths}"/>`;
+  return [left, right];
+}
+
+export function signalMarkup(): string {
+  return signalPaths(0).map((d) => `<path d="${d}"/>`).join('');
 }
