@@ -1439,6 +1439,8 @@ main > :first-child {
     line-height: 28px;
   }
 
+  .map-via-label { font-size: 14.5px; }
+
   .map-panel {
     margin-top: 34px;
   }
