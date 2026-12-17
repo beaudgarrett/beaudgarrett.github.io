@@ -55,7 +55,8 @@ test('the old /about/ address forwards to the About section', async ({ page }) =
 
 test('metadata describes the site', async ({ page, request }) => {
   await page.goto('/');
-  await expect(page).toHaveTitle('Beau Garrett | AI & Software Engineering');
+  await expect(page).toHaveTitle('Beau Garrett | AI and ML Engineering');
+  await expect(page.locator('.tagline')).toHaveText('AI and ML Engineering');
   const meta = (name: string) => page.locator(`meta[property="${name}"], meta[name="${name}"]`).getAttribute('content');
   for (const name of ['Bultron', 'Frankr', 'CelestiML', 'gAIn', 'Blindside', 'The Line Is Still Open', 'Echo Runner']) {
     expect(await meta('description')).toContain(name);
