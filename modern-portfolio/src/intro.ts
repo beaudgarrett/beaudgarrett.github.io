@@ -55,7 +55,7 @@ export function streamIntro(blocks: Element[], ready: () => void): void {
 
   // Every token gets its moment: a steady pace with a little jitter, a breath
   // after punctuation, and a longer one between blocks.
-  let at = 220;
+  let at = 20;
   let seed = 11;
   const jitter = (): number => {
     seed = (seed * 16807) % 2147483647;
@@ -65,8 +65,8 @@ export function streamIntro(blocks: Element[], ready: () => void): void {
   for (const { tokens } of parts) {
     for (const token of tokens) {
       schedule.push({ token, at });
-      at += 16 + jitter() * 26;
-      if (/[.,:]$/.test(token.textContent ?? '')) at += 70;
+      at += 9 + jitter() * 11;
+      if (/[.,:]$/.test(token.textContent ?? '')) at += 36;
     }
     at += 150;
   }
@@ -89,7 +89,7 @@ export function streamIntro(blocks: Element[], ready: () => void): void {
     window.setTimeout(() => {
       head?.classList.remove('is-head');
       window.setTimeout(() => parts.forEach(({ restore }) => restore()), 260);
-    }, 520);
+    }, 150);
   };
   requestAnimationFrame(tick);
 }

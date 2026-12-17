@@ -108,9 +108,9 @@ function layer(i: number): string {
     surface(i) +
     `</g>` +
     // Jade leader and label.
-    `<g class="layer-label" fill="${JADE}">` +
+    `<g class="layer-label" fill="var(--jade)">` +
     `<circle cx="531" cy="19" r="5"/>` +
-    `<path d="M531 19l60-47h22" fill="none" stroke="${JADE}" stroke-width="1.5"/>` +
+    `<path d="M531 19l60-47h22" fill="none" stroke="var(--jade)" stroke-width="1.5"/>` +
     `<text x="622" y="-22">${LAYERS[i]}</text>` +
     `</g>` +
     `</g>`
@@ -123,4 +123,15 @@ export function diagramMarkup(): string {
     '<path class="guides" fill="none" stroke="#999" stroke-dasharray="4 5" d="M40 170V680M580 145V650M370 275V780M250 15V630"/>';
   // Painted bottom layer first so upper layers overlap lower ones.
   return guides + [4, 3, 2, 1, 0].map((i) => layer(i)).join('');
+}
+
+// Extend the fine-line ribbon from Bultron's inference layer behind the portrait.
+// Cubic paths keep the drawing resolution-independent and off the runtime path.
+export function signalMarkup(): string {
+  let paths = '';
+  for (let i = 0; i <= 42; i++) {
+    const t = i / 42;
+    paths += `M0 ${n(202 + 126 * t)}C80 ${n(212 + 120 * t)} 84 ${n(22 + 350 * t)} 212 208S402 352 462 ${n(220 - 100 * t)}S524 ${n(40 + 245 * t)} 600 ${n(55 + 160 * t)}`;
+  }
+  return `<path d="${paths}"/>`;
 }

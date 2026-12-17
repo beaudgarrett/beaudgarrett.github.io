@@ -1,6 +1,11 @@
 import { DEFAULT_SEPARATION } from './diagram.ts';
 import { revealPortrait } from './portrait.ts';
 import { streamIntro } from './intro.ts';
+import { attachRipples } from './ripple.ts';
+
+for (const group of document.querySelectorAll<HTMLElement>('.nav, .catalog, .map-tabs')) {
+  attachRipples(group);
+}
 
 const stacked = window.matchMedia('(max-width: 900px)');
 
@@ -23,7 +28,7 @@ if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && 'Intersect
         seen.unobserve(entry.target);
       }
     },
-    { threshold: 0.3, rootMargin: '0px 0px -8% 0px' },
+    { threshold: 0.05, rootMargin: '0px 0px -8% 0px' },
   );
   for (const block of document.querySelectorAll('[data-reveal]')) seen.observe(block);
 }
@@ -35,7 +40,7 @@ if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && 'Intersect
   // (`intro-wait`) so it never flashes before it is generated.
   const root = document.documentElement;
   const release = (): void => root.classList.remove('intro-wait');
-  const blocks = [...document.querySelectorAll('#about :is(.kicker, .title, .desc, .prose p)')];
+  const blocks = [...document.querySelectorAll('#about .prose p')];
   if (blocks.length && root.classList.contains('intro-wait')) streamIntro(blocks, release);
   else release();
 }
@@ -66,7 +71,7 @@ if (areas.length && !window.matchMedia('(prefers-reduced-motion: reduce)').match
   for (const area of areas) area.removeAttribute('name');
 
   const running = new WeakMap<HTMLDetailsElement, Animation>();
-  const timing: KeyframeAnimationOptions = { duration: 480, easing: 'cubic-bezier(0.5, 0, 0.2, 1)' };
+  const timing: KeyframeAnimationOptions = { duration: 300, easing: 'cubic-bezier(0.5, 0, 0.2, 1)' };
 
   const slide = (area: HTMLDetailsElement, open: boolean): void => {
     const panel = area.querySelector<HTMLElement>('.expertise-panel');

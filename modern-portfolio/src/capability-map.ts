@@ -164,10 +164,6 @@ function mapSvg(language: Language): string {
   const ys = ROWS[language.routes.length];
   const lang = slug(language.name);
 
-  const lines = language.routes
-    .map((_, i) => `<path class="map-line" pathLength="1" style="--n:${i}" d="${linePath(ys[i])}" />`)
-    .join('');
-
   const stops = language.routes
     .map((route, i) => {
       const y = ys[i];
@@ -177,6 +173,7 @@ function mapSvg(language: Language): string {
         .map((line, k) => `<tspan x="${LABEL_X}" y="${n(firstLine + k * 16.5)}">${escape(line)}</tspan>`)
         .join('');
       return (
+        `<g class="branch"><path class="map-line" pathLength="1" style="--n:${i}" d="${linePath(y)}" />` +
         `<circle class="map-via" style="--n:${i}" cx="${VIA_X}" cy="${y}" r="5.5" />` +
         `<text class="map-via-label" style="--n:${i}" x="${VIA_X}" y="${y - 14}" text-anchor="middle">${escape(route.via)}</text>` +
         `<g class="map-stop" style="--n:${i}" role="button" tabindex="0" data-route="${lang}-${slug(route.to)}" ` +
@@ -186,7 +183,7 @@ function mapSvg(language: Language): string {
         `<circle class="map-ring" cx="${STOP_X}" cy="${y}" r="11.5" />` +
         `<circle class="map-dot" cx="${STOP_X}" cy="${y}" r="7" />` +
         `<text class="map-stop-label">${text}</text>` +
-        `</g>`
+        `</g></g>`
       );
     })
     .join('');
@@ -194,7 +191,6 @@ function mapSvg(language: Language): string {
   return (
     `<svg class="map" viewBox="0 0 ${WIDTH} ${HEIGHT}" role="group" ` +
     `aria-label="${escape(`${language.name}: ${language.routes.map((r) => r.to).join(', ')}`)}">` +
-    lines +
     `<circle class="map-via map-source" cx="${SOURCE_X}" cy="${MID}" r="7" />` +
     // The language's mark sits above its name, where the lines begin.
     `<svg class="map-logo" x="${SOURCE_X - 12}" y="${MID - 62}" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">` +

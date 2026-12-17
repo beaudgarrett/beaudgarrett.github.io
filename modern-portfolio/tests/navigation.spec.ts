@@ -31,7 +31,7 @@ test('contact and résumé destinations are intact', async ({ page }) => {
     'href',
     'https://github.com/beaudgarrett',
   );
-  await expect(contact.getByRole('link', { name: /linkedin\.com/ })).toHaveAttribute(
+  await expect(contact.getByRole('link', { name: 'Beau Garrett on LinkedIn' })).toHaveAttribute(
     'href',
     'https://www.linkedin.com/in/beau-garrett-42675832b/',
   );
@@ -42,15 +42,15 @@ test('contact and résumé destinations are intact', async ({ page }) => {
 
 test('direct links to sections work after a reload', async ({ page }) => {
   await page.goto('/#about');
-  await expect(page.getByRole('heading', { name: 'Who I am' })).toBeInViewport();
+  await expect(page.getByRole('heading', { name: 'Beau Garrett', level: 1 })).toBeInViewport();
   await page.reload();
-  await expect(page.getByRole('heading', { name: 'Who I am' })).toBeInViewport();
+  await expect(page.getByRole('heading', { name: 'Beau Garrett', level: 1 })).toBeInViewport();
 });
 
 test('the old /about/ address forwards to the About section', async ({ page }) => {
   await page.goto('/about/');
   await expect(page).toHaveURL(/\/#about$/);
-  await expect(page.getByRole('heading', { name: 'Who I am' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Beau Garrett', level: 1 })).toBeVisible();
 });
 
 test('metadata describes the site', async ({ page, request }) => {

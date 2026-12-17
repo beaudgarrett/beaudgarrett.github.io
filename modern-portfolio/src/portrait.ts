@@ -7,7 +7,7 @@
 
 /** Blocks across the portrait at each step, coarse to fine. */
 const STEPS = [5, 7, 10, 14, 20, 28, 40, 56, 80, 112, 160];
-const STEP_MS = 190;
+const STEP_MS = 80;
 const SETTLE_MS = 420;
 
 const IVORY = [245, 240, 233];

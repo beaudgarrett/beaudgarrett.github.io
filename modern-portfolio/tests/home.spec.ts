@@ -84,8 +84,8 @@ test('carries over the earlier site’s information', async ({ page }) => {
   await expect(page.locator('#frankr .desc')).toHaveText('Agentic coding harness');
   await expect(page.locator('#frankr .entry-body')).toContainText('Frankr coordinates terminal workflows');
   await expect(page.locator('#frankr .entry-meta li')).toHaveCount(8);
-  await expect(page.locator('#about')).toContainText('boundary between research and shipped product');
-  await expect(page.locator('#about img')).toHaveAttribute('src', '/images/headshot.webp');
+  await expect(page.locator('#about')).toContainText('I build AI agents that check their own work.');
+  await expect(page.locator('#about .portrait img')).toHaveAttribute('src', '/images/headshot.webp');
   await expect(page.locator('#resume')).toContainText('machine learning research');
   await expect(page.locator('#contact')).toContainText('always open to discussing new projects');
 });
@@ -173,10 +173,10 @@ test('screenshots are served intact and drawn uncropped', async ({ page, request
   }
 });
 
-test('opens on Who I am, then skills, then the projects, and leaves the school to the résumé', async ({ page }) => {
+test('opens on the portfolio, then skills, then the projects, and leaves the school to the résumé', async ({ page }) => {
   await expect(page.locator('main > :first-child')).toHaveAttribute('id', 'about');
-  await expect(page.locator('#about h2')).toHaveText('Who I am');
-  await expect(page.locator('#about h2')).toBeInViewport();
+  await expect(page.locator('#about h1')).toHaveText('Beau Garrett');
+  await expect(page.locator('#about h1')).toBeInViewport();
   await expect(page.locator('main > :nth-child(2)')).toHaveAttribute('id', 'stack');
   await expect(page.locator('main > :nth-child(3)')).toHaveAttribute('id', 'work');
   // The old four-row focus list is replaced by the skills section.
@@ -462,8 +462,10 @@ test('the introduction is written out token by token without moving anything', a
   await expect(about.locator('.tok').first()).toBeAttached();
 
   // The whole text is in place from the start, cut into tokens.
-  await expect(about.locator('.title')).toHaveText('Who I am');
-  expect(await about.locator('.title .tok').allTextContents()).toEqual(['Who', 'I', 'am']);
+  await expect(about.locator('.title')).toHaveText('Beau Garrett');
+  await expect(about.locator('.title .tok')).toHaveCount(0);
+  await expect(about.locator('.actions a').first()).toBeInViewport();
+  expect((await about.locator('.prose .tok').allTextContents()).slice(0, 4)).toEqual(['I', 'build', 'AI', 'agents']);
   const heightWhileWriting = await about.evaluate((el) => el.getBoundingClientRect().height);
 
   // Tokens come out in order: part way through, the written ones are a prefix.
@@ -474,10 +476,10 @@ test('the introduction is written out token by token without moving anything', a
 
   // When it finishes, the markup is exactly as it was written in index.html.
   await expect(about.locator('.tok')).toHaveCount(0);
-  await expect(about.locator('.title')).toHaveText('Who I am');
-  expect(await about.locator('.title').innerHTML()).toBe('Who I am');
+  await expect(about.locator('.title')).toHaveText('Beau Garrett');
+  expect(await about.locator('.title').innerHTML()).toBe('Beau Garrett');
   await expect(about.locator('.desc')).toHaveText('B.S. Computer Science & AI');
-  await expect(about.locator('.prose p').first()).toContainText('architecting multi-agent coding systems.');
+  await expect(about.locator('.prose p').first()).toContainText('Frankr helps coding agents find and fix mistakes.');
   await expect(page.locator('html')).not.toHaveClass(/intro-wait/);
   expect(await about.evaluate((el) => el.getBoundingClientRect().height)).toBe(heightWhileWriting);
 });
@@ -490,4 +492,32 @@ test('with reduced motion the introduction is simply shown', async ({ browser })
   await expect(page.locator('#about .tok')).toHaveCount(0);
   await expect(page.locator('html')).not.toHaveClass(/intro-wait/);
   await context.close();
+});
+
+test('each preview leads to its matching project', async ({ page }) => {
+  const links = page.locator('.catalog a');
+  await expect(links).toHaveCount(PROJECTS.length);
+  for (const [i, [id, name]] of PROJECTS.entries()) {
+    await expect(links.nth(i)).toHaveAccessibleName(name);
+    await expect(links.nth(i)).toHaveAttribute('href', '#' + id);
+    await expect(page.locator('#' + id)).toHaveCount(1);
+  }
+});
+
+test('pointer and keyboard both trigger the impact, with a reduced-motion opt-out', async ({ page }) => {
+  const nav = page.locator('.nav');
+  const waves = nav.locator('.impact span');
+  const running = () => waves.evaluateAll(nodes => nodes.some(n => n.getAnimations().some(a => a.playState === 'running')));
+  await nav.getByText('About').hover();
+  await expect.poll(running).toBe(true);
+  await expect.poll(running).toBe(false);
+  await page.keyboard.press('Tab');
+  await page.keyboard.press('Tab');
+  await page.keyboard.press('Tab');
+  await expect(nav.getByText('About')).toBeFocused();
+  await expect.poll(running).toBe(true);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await nav.getByText('Contact').hover();
+  await expect(nav.locator('.impact')).toBeHidden();
+  expect(await running()).toBe(false);
 });

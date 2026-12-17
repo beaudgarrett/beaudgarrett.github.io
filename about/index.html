@@ -5,7 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>About | Beau Garrett</title>
     <meta name="robots" content="noindex" />
-    <meta name="theme-color" content="#F5F0E9" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F5F0E9" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#141b19" />
     <!-- The About section lives on the homepage; this address is kept so old links still work. -->
     <meta http-equiv="refresh" content="0; url=/#about" />
     <link rel="canonical" href="https://beaudgarrett.github.io/#about" />
@@ -13,18 +14,17 @@
     <script>
       window.location.replace('/' + (window.location.hash || '#about'));
     </script>
-    <link rel="stylesheet" crossorigin href="/assets/styles-CizMgnLY.css">
+    <link rel="stylesheet" crossorigin href="/assets/styles-DqDnt9qU.css">
   </head>
   <body>
     <div class="page">
       <header class="masthead">
-        <p class="brand"><a href="/">BG/ Beau Garrett</a></p>
-        <p class="tagline">AI &amp; Software Engineering</p>
+        <p class="brand"><a href="/" aria-label="Beau Garrett home">BG<span>/</span></a></p>
         <nav class="nav" aria-label="Primary">
-          <a href="/#work">Work</a>
           <a href="/#about">About</a>
-          <a class="nav-wide" href="/#contact">Contact</a>
-          <a href="/resume.pdf">Résumé</a>
+          <a href="/#work">Work</a>
+          <a href="/#contact">Contact</a>
+          <a href="/resume.pdf">Résumé<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg></a>
         </nav>
       </header>
       <main class="notfound">

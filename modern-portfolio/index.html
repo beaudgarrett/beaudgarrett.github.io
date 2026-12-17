@@ -8,8 +8,9 @@
       name="description"
       content="AI and software engineering by Beau Garrett. Projects: Bultron, Frankr, CelestiML, gAIn, Blindside: Siege Strategy, The Line Is Still Open and Echo Runner."
     />
-    <meta name="theme-color" content="#F5F0E9" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F5F0E9" />
     <link rel="canonical" href="https://beaudgarrett.github.io/" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#141b19" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Beau Garrett" />
@@ -24,18 +25,17 @@
     <meta property="og:image:height" content="630" />
     <meta
       property="og:image:alt"
-      content="Beau Garrett, AI &amp; software engineering. “Who I am”, with a portrait and a short introduction."
+      content="Beau Garrett, AI &amp; software engineering. Portrait and selected projects."
     />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="stylesheet" href="/src/styles.css" />
     <script>
-      // Hold the introduction and the portrait back until main.ts animates
-      // them in. If that script never arrives, show them after a few seconds.
+      // The name, role and links are available even while the intro animates.
       if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
         document.documentElement.classList.add('intro-wait', 'portrait-wait');
         setTimeout(function () {
           document.documentElement.classList.remove('intro-wait', 'portrait-wait');
-        }, 4000);
+        }, 1000);
       }
     </script>
     <script type="module" src="/src/main.ts"></script>
@@ -44,22 +44,30 @@
     <a class="skip-link" href="#work">Skip to projects</a>
     <div class="page">
       <header class="masthead">
-        <h1 class="brand"><a href="/" aria-current="page">BG/ Beau Garrett</a></h1>
-        <p class="tagline">AI &amp; Software Engineering</p>
+        <p class="brand"><a href="/" aria-label="Beau Garrett home">BG<span>/</span></a></p>
         <nav class="nav" aria-label="Primary">
           <a href="#about">About</a>
           <a href="#work">Work</a>
-          <a class="nav-wide" href="#contact">Contact</a>
-          <a href="/resume.pdf">Résumé</a>
+          <a href="#contact">Contact</a>
+          <a href="/resume.pdf">Résumé<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg></a>
         </nav>
       </header>
 
       <main>
-        <section class="spread" id="about" aria-labelledby="h-about">
-          <div class="spread-head">
-            <p class="kicker">About</p>
-            <h2 class="title" id="h-about">Who I am</h2>
-            <p class="desc">B.S. Computer Science &amp; AI</p>
+        <section class="profile" id="about" aria-labelledby="h-about">
+          <div class="bio">
+            <h1 class="title" id="h-about">Beau Garrett</h1>
+            <p class="tagline">AI &amp; Software Engineering</p>
+            <div class="prose">
+              <p>I build AI agents that check their own work. Bultron tests competing explanations on my Mac Studio. Frankr helps coding agents find and fix mistakes.</p>
+            </div>
+            <div class="actions">
+              <a href="#work">View work <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2v15m-6-6 6 6 6-6"/></svg></a>
+              <a href="https://github.com/beaudgarrett" rel="me noopener">GitHub <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11"/></svg></a>
+            </div>
+          </div>
+          <div class="plate">
+            <svg class="signal" viewBox="0 0 600 400" aria-hidden="true" focusable="false"><!--signal--></svg>
             <div class="portrait">
               <img
                 src="/images/headshot.webp"
@@ -69,19 +77,28 @@
                 fetchpriority="high"
                 alt="Portrait of Beau Garrett in a dark suit and navy tie."
               />
+              <svg class="register" viewBox="0 0 320 400" aria-hidden="true" focusable="false">
+                <path d="M-19 -12h14m-7 -7v14M325 -12h14m-7 -7v14M-19 412h14m-7 -7v14M325 412h14m-7 -7v14"/>
+              </svg>
             </div>
+            <p class="desc">B.S. Computer Science &amp; AI</p>
           </div>
-          <div class="spread-body">
-            <div class="prose">
-              <p>
-                My work lives at the boundary between research and shipped product, from training
-                neural networks to architecting multi-agent coding systems.
-              </p>
-              <p>
-                I’m drawn to hard problems: autonomous agents, data-driven decision making, and
-                systems that make developers more productive.
-              </p>
-            </div>
+          <div class="catalog">
+            <h2>Selected work</h2>
+            <ul>
+              <li><a href="#bultron">
+                <svg class="model" viewBox="0 0 180 100" aria-hidden="true" focusable="false">
+                  <defs><g id="slab"><path d="M35 32 81 7 145 27 99 52Z"/><path d="M35 32v4l64 20 46-25v-4M99 52v4"/></g></defs>
+                  <use href="#slab" y="37"/><use href="#slab" y="25"/><use href="#slab" y="13"/><use href="#slab" y="1"/>
+                  <path d="M49 32 81 15 131 30 99 47Z M64 24l50 15M73 39l33-17" fill="none"/>
+                </svg>Bultron</a></li>
+              <li><a href="#frankr"><img src="/images/frankr.webp" width="180" height="100" alt="" />Frankr</a></li>
+              <li><a href="#celestiml"><img src="/images/celestiml.webp" width="180" height="100" alt="" />CelestiML</a></li>
+              <li><a href="#gain"><img src="/images/gain.webp" width="180" height="100" alt="" />gAIn</a></li>
+              <li><a href="#blindside"><img src="/assets/blindside.webp" width="180" height="100" alt="" />Blindside</a></li>
+              <li><a href="#the-line-is-still-open"><img src="/assets/dispatch.jpeg" width="180" height="100" alt="" />The Line Is Still Open</a></li>
+              <li><a href="#echo-runner"><img src="/images/echo_runner.webp" width="180" height="100" alt="" />Echo Runner</a></li>
+            </ul>
           </div>
         </section>
 
@@ -231,7 +248,7 @@
             <p class="entry-head"><span class="kicker">Selected software</span><span class="entry-no">02 / 07</span></p>
             <h3 class="title">Frankr</h3>
             <p class="desc">Agentic coding harness</p>
-            <p class="entry-body">Frankr coordinates terminal workflows, task planning, verifier-driven repair loops, hot logs, execution traces, and benchmark-focused coding agents inside a command-center interface. It is built to push agent reliability, debugging depth, and end-to-end task completion beyond a normal chatbot or simple coding assistant.</p>
+            <p class="entry-body">Frankr coordinates terminal workflows for coding agents. I can follow an agent’s plan, inspect the commands it ran and see what changed when a check failed. The agent can then try a repair and run the check again.</p>
             <ul class="entry-meta" aria-label="Capabilities"><li>Terminal Workflows</li><li>Task Planning</li><li>Verifier Loops</li><li>Repair Passes</li><li>Hot Logs</li><li>Execution Traces</li><li>Benchmark Agents</li><li>Approval Gates</li></ul>
             <p class="release">Coming soon</p>
           </div>
@@ -272,7 +289,7 @@
           <div class="entry-text">
             <p class="entry-head"><span class="kicker">Independent Games</span><span class="entry-no">05 / 07</span></p>
             <h3 class="title" aria-label="Blindside: Siege Strategy">Blindside</h3>
-            <p class="desc">Siege Strategy · iOS</p>
+            <p class="desc">Siege Strategy for iOS</p>
             <p class="release">Coming soon to the Apple App Store</p>
           </div>
           <figure class="entry-figure is-portrait">
@@ -318,9 +335,7 @@
 
         <section class="spread" id="resume" aria-labelledby="h-resume">
           <div class="spread-head">
-            <p class="kicker">Credentials</p>
             <h2 class="title" id="h-resume">Résumé</h2>
-            <p class="desc">Experience, education and projects</p>
           </div>
           <div class="spread-body">
             <div class="prose">
@@ -338,31 +353,26 @@
 
         <section class="spread" id="contact" aria-labelledby="h-contact">
           <div class="spread-head">
-            <p class="kicker">Connect</p>
-            <h2 class="title" id="h-contact">Let’s build<br />something</h2>
+            <h2 class="title" id="h-contact">Contact</h2>
           </div>
           <div class="spread-body">
             <div class="prose">
               <p>
-                I’m always open to discussing new projects, research collaborations, or
-                opportunities in AI and software engineering.
+                I’m always open to discussing new projects. If you’re working on a research agent, a developer tool or a game, I’d like to hear about it.
               </p>
             </div>
             <ul class="contact-list">
               <li>
                 <span class="contact-label">Email</span>
                 <a href="mailto:garrett.ai.automation@gmail.com">garrett.ai.automation@gmail.com</a>
-                <span class="contact-note">For project inquiries, collaborations, or opportunities.</span>
               </li>
               <li>
                 <span class="contact-label">GitHub</span>
                 <a href="https://github.com/beaudgarrett" rel="me noopener">github.com/beaudgarrett</a>
-                <span class="contact-note">Source code for my open source projects.</span>
               </li>
               <li>
                 <span class="contact-label">LinkedIn</span>
-                <a href="https://www.linkedin.com/in/beau-garrett-42675832b/" rel="me noopener">linkedin.com/in/beau-garrett-42675832b</a>
-                <span class="contact-note">Professional background and connections.</span>
+                <a href="https://www.linkedin.com/in/beau-garrett-42675832b/" rel="me noopener">Beau Garrett on LinkedIn</a>
               </li>
             </ul>
           </div>

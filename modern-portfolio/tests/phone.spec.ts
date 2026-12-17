@@ -38,3 +38,13 @@ test('touch scrolling separates the layers while the title stays in view', async
   await expect(page.locator('#bultron h3')).toBeInViewport();
   await expect(page.locator('.diagram')).toBeInViewport({ ratio: 0.95 });
 });
+
+test('smallest supported phone keeps contact and résumé inside the header', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  for (const link of await page.locator('.nav a').all()) {
+    await expect(link).toBeInViewport({ ratio: 1 });
+    expect((await link.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+  }
+  await page.locator('.nav a[href="#contact"]').tap();
+  await expect(page.locator('#contact')).toBeInViewport();
+});

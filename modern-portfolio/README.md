@@ -1,19 +1,19 @@
 # beaudgarrett.github.io source
 
 Source for <https://beaudgarrett.github.io/>. A small static site: plain HTML,
-CSS and TypeScript, bundled with Vite. No framework and no runtime dependencies.
+CSS and TypeScript, bundled with Vite. Motion Mini is bundled locally for brief pointer, touch and keyboard feedback.
 
 ## Pages
 
 | Page | Source | What it is |
 | --- | --- | --- |
-| `/` | `index.html`, `src/main.ts` | The whole site on one scrolling page: about, skills, seven projects, capability map, résumé, contact. |
+| `/` | `index.html`, `src/main.ts` | The whole site on one scrolling page: about and project previews, skills, seven projects, capability map, résumé, contact. |
 | `/about/` | `about/index.html` | Forwards old links to `/#about`. |
 | `/404.html` | `404.html` | Not-found page served by GitHub Pages. |
 
 All content is written directly in `index.html`. To add or edit a project, copy
 one of the `<article class="entry">` blocks in the `#work` section and update
-the `0N / 07` counters.
+the `0N / 07` counters and the matching preview link in `.catalog`.
 Screenshots go in `public/images/` (or `public/assets/` for the two supplied
 game images); set the image's `width`, `height` and `--ar` to its pixel size so
 the page reserves the right space before it loads.
@@ -30,7 +30,7 @@ it, edit the `LANGUAGES` list there: each language has one to three routes, and
 each route names the tool it passes through, the capability it reaches, and the
 sentence and link shown when it is selected.
 
-The introduction at the top is written out token by token when the page loads
+Only the short bio is written out token by token when the page loads
 (`src/intro.ts`), with the words cut into pieces the way a tokenizer cuts them.
 The pace is set where the schedule is built in `streamIntro`.
 

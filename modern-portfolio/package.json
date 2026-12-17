@@ -16,5 +16,8 @@
     "@types/node": "^24.12.2",
     "typescript": "~6.0.2",
     "vite": "^8.0.10"
+  },
+  "dependencies": {
+    "motion": "15.0.3"
   }
 }
